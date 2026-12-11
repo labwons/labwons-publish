@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>LAB￦ONS</title>
+    <link>https://labwons.com</link>
+    <description>SNO￦BALL YOUR ASSET</description>
+    <pubDate>Fri, 26 Jul 2024 12:00:00 +0900</pubDate>
+    <lastBuildDate>Sat, 12 Dec 2026 01:32:31 +0900</lastBuildDate>
+    <generator>Custom Python Script 1.0</generator>
+    <item>
+      <title>docs</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/index.html</link>
+      <description>docs</description>
+      <pubDate>Fri, 27 Feb 2026 16:32:11 +0900</pubDate>
+    </item>
+    <item>
+      <title>macro</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/macro/index.html</link>
+      <description>macro</description>
+      <pubDate>Fri, 27 Feb 2026 16:33:01 +0900</pubDate>
+    </item>
+    <item>
+      <title>bubble</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/bubble/index.html</link>
+      <description>bubble</description>
+      <pubDate>Fri, 27 Feb 2026 16:32:11 +0900</pubDate>
+    </item>
+    <item>
+      <title>브이티(018290) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/018290/index.html</link>
+      <description>브이티(018290) 12,080원, 1년 -40.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>효성중공업(298040) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/298040/index.html</link>
+      <description>효성중공업(298040) 2,219,000원, 1년 +16.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>LIG디펜스앤에어로스페이스(079550) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/079550/index.html</link>
+      <description>LIG디펜스앤에어로스페이스(079550) 426,500원, 1년 +11.4%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>HD현대일렉트릭(267260) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/267260/index.html</link>
+      <description>HD현대일렉트릭(267260) 533,000원, 1년 -31.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>현대차(005380) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/005380/index.html</link>
+      <description>현대차(005380) 278,000원, 1년 +6.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한화오션(042660) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/042660/index.html</link>
+      <description>한화오션(042660) 52,600원, 1년 -51.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>제주반도체(080220) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/080220/index.html</link>
+      <description>제주반도체(080220) 53,800원, 1년 +185.4%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>현대모비스(012330) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/012330/index.html</link>
+      <description>현대모비스(012330) 382,000원, 1년 +23.4%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한국카본(017960) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/017960/index.html</link>
+      <description>한국카본(017960) 13,200원, 1년 -51.6%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>기아(000270) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/000270/index.html</link>
+      <description>기아(000270) 98,200원, 1년 -13.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>슈프리마(236200) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/236200/index.html</link>
+      <description>슈프리마(236200) 64,300원, 1년 +92.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>세아홀딩스(058650) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/058650/index.html</link>
+      <description>세아홀딩스(058650) 132,000원, 1년 +10.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>롯데칠성(005300) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/005300/index.html</link>
+      <description>롯데칠성(005300) 106,500원, 1년 -11.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>HD현대중공업(329180) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/329180/index.html</link>
+      <description>HD현대중공업(329180) 265,000원, 1년 -50.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>HD한국조선해양(009540) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/009540/index.html</link>
+      <description>HD한국조선해양(009540) 253,500원, 1년 -38.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성중공업(010140) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/010140/index.html</link>
+      <description>삼성중공업(010140) 15,840원, 1년 -35.6%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>영풍(000670) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/000670/index.html</link>
+      <description>영풍(000670) 30,200원, 1년 -54.6%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>에스피지(058610) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/058610/index.html</link>
+      <description>에스피지(058610) 109,200원, 1년 +73.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>신세계푸드(031440) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/031440/index.html</link>
+      <description>신세계푸드(031440) 38,150원, 1년 +0.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>젬백스(082270) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/082270/index.html</link>
+      <description>젬백스(082270) 9,910원, 1년 -70.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한화에어로스페이스(012450) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/012450/index.html</link>
+      <description>한화에어로스페이스(012450) 722,000원, 1년 -15.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>세아베스틸지주(001430) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/001430/index.html</link>
+      <description>세아베스틸지주(001430) 37,900원, 1년 +35.8%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>에프에스티(036810) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/036810/index.html</link>
+      <description>에프에스티(036810) 26,900원, 1년 -4.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>현대로템(064350) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/064350/index.html</link>
+      <description>현대로템(064350) 68,300원, 1년 -61.1%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>두산에너빌리티(034020) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/034020/index.html</link>
+      <description>두산에너빌리티(034020) 49,950원, 1년 -34.6%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한화시스템(272210) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/272210/index.html</link>
+      <description>한화시스템(272210) 67,500원, 1년 +46.1%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>로보티즈(108490) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/108490/index.html</link>
+      <description>로보티즈(108490) 282,000원, 1년 +20.8%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>SK하이닉스(000660) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/000660/</link>
+      <description>SK하이닉스(000660) 1,268,000원, 1년 +139.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>파라다이스(034230) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/034230/</link>
+      <description>파라다이스(034230) 9,830원, 1년 -42.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한진칼(180640) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/180640/</link>
+      <description>한진칼(180640) 197,800원, 1년 +93.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>엔켐(348370) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/348370/</link>
+      <description>엔켐(348370) 6,710원, 1년 -91.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>안랩(053800) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/053800/</link>
+      <description>안랩(053800) 213,500원, 1년 +254.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>오름테라퓨틱(475830) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/475830/</link>
+      <description>오름테라퓨틱(475830) 16,130원, 1년 -71.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>LG이노텍(011070) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/011070/</link>
+      <description>LG이노텍(011070) 332,500원, 1년 +40.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>성호전자(043260) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/043260/</link>
+      <description>성호전자(043260) 20,400원, 1년 +732.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>펌텍코리아(251970) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/251970/</link>
+      <description>펌텍코리아(251970) 79,100원, 1년 +42.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>코미코(183300) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/183300/</link>
+      <description>코미코(183300) 16,000원, 1년 -7.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>주성엔지니어링(036930) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/036930/</link>
+      <description>주성엔지니어링(036930) 151,200원, 1년 +452.8%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>아이티센글로벌(124500) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/124500/</link>
+      <description>아이티센글로벌(124500) 24,350원, 1년 +18.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>카페24(042000) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/042000/</link>
+      <description>카페24(042000) 22,500원, 1년 -35.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>LG씨엔에스(064400) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/064400/</link>
+      <description>LG씨엔에스(064400) 95,400원, 1년 +64.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>산일전기(062040) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/062040/</link>
+      <description>산일전기(062040) 137,800원, 1년 -3.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼현(437730) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/437730/</link>
+      <description>삼현(437730) 83,300원, 1년 +106.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>에이비엘바이오(298380) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/298380/</link>
+      <description>에이비엘바이오(298380) 46,550원, 1년 -75.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>신성델타테크(065350) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/065350/</link>
+      <description>신성델타테크(065350) 38,150원, 1년 -30.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한올바이오파마(009420) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/009420/</link>
+      <description>한올바이오파마(009420) 61,700원, 1년 +31.8%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성전자(005930) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/005930/</link>
+      <description>삼성전자(005930) 186,900원, 1년 +86.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>SK스퀘어(402340) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/402340/</link>
+      <description>SK스퀘어(402340) 744,000원, 1년 +149.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>LG에너지솔루션(373220) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/373220/</link>
+      <description>LG에너지솔루션(373220) 340,000원, 1년 -16.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성전기(009150) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/009150/</link>
+      <description>삼성전기(009150) 975,000원, 1년 +288.4%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성바이오로직스(207940) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/207940/</link>
+      <description>삼성바이오로직스(207940) 1,460,000원, 1년 -9.1%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성생명(032830) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/032830/</link>
+      <description>삼성생명(032830) 280,500원, 1년 +83.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>KB금융(105560) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/105560/</link>
+      <description>KB금융(105560) 153,200원, 1년 +22.8%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>셀트리온(068270) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/068270/</link>
+      <description>셀트리온(068270) 220,500원, 1년 +24.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성물산(028260) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/028260/</link>
+      <description>삼성물산(028260) 311,000원, 1년 +38.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>신한지주(055550) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/055550/</link>
+      <description>신한지주(055550) 91,500원, 1년 +17.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>SK(034730) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/034730/</link>
+      <description>SK(034730) 602,000원, 1년 +126.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>삼성SDI(006400) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/006400/</link>
+      <description>삼성SDI(006400) 473,000원, 1년 +57.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>하나금융지주(086790) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/086790/</link>
+      <description>하나금융지주(086790) 125,500원, 1년 +34.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>DL(000210) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/000210/</link>
+      <description>DL(000210) 49,700원, 1년 +26.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>브이엠(089970) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/089970/</link>
+      <description>브이엠(089970) 35,750원, 1년 +43.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>코나아이(052400) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/052400/</link>
+      <description>코나아이(052400) 26,850원, 1년 -17.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>큐리옥스바이오시스템즈(445680) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/445680/</link>
+      <description>큐리옥스바이오시스템즈(445680) 44,600원, 1년 -53.5%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>에스원(012750) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/012750/</link>
+      <description>에스원(012750) 106,500원, 1년 +42.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>펩트론(087010) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/087010/</link>
+      <description>펩트론(087010) 68,300원, 1년 -79.9%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>한미사이언스(008930) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/008930/</link>
+      <description>한미사이언스(008930) 58,800원, 1년 +51.4%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>디앤디파마텍(347850) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/347850/</link>
+      <description>디앤디파마텍(347850) 31,950원, 1년 -66.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>NHN KCP(060250) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/060250/</link>
+      <description>NHN KCP(060250) 13,660원, 1년 -16.2%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>이엔에프테크놀로지(102710) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/102710/</link>
+      <description>이엔에프테크놀로지(102710) 45,750원, 1년 +2.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>대한광통신(010170) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/010170/</link>
+      <description>대한광통신(010170) 16,880원, 1년 +613.7%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>씨어스(458870) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/458870/</link>
+      <description>씨어스(458870) 17,530원, 1년 -61.0%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>에이프릴바이오(397030) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/397030/</link>
+      <description>에이프릴바이오(397030) 17,350원, 1년 -56.6%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+    <item>
+      <title>코스맥스(192820) 종목 분석</title>
+      <author>snob.labwons@gmail.com</author>
+      <link>https://labwons.com/stocks/192820/</link>
+      <description>코스맥스(192820) 342,500원, 1년 +106.3%</description>
+      <pubDate>Sat, 12 Dec 2026 01:32:31 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,34 @@
+name: DEPLOY LABWONS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docs/**'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Pages
+      uses: actions/configure-pages@v5
+
+    - name: Upload Pages Artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: docs
+
+    - name: Wait for artifact indexing
+      run: sleep 15
+      
+    - name: Deploy to GitHub Pages
+      uses: actions/deploy-pages@v4

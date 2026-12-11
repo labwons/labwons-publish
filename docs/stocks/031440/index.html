@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <meta name="description" content="신세계푸드(031440)의 주가·거래량·기술적 지표와 FnGuide 재무·컨센서스 데이터를 한 화면에 정리한 종목 분석 리포트입니다.">
+  <meta property="og:title" content="LAB￦ONS: 신세계푸드 종목 분석">
+  <meta property="og:image" content="/src/img/thumbnail-stock_1200x630.jpg">
+  <meta property="og:description" content="신세계푸드(031440) 38,150원, 1년 +0.9%">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://labwons.com/stocks/031440/">
+  <link rel="canonical" href="https://labwons.com/stocks/031440/">
+
+  <meta name="google-site-verification" content="bacQQ5KRvmfMs3AgsuRVh2Imw23ahtlIVVMZZhdBI7A" />
+  <meta name="google-adsense-account" content="ca-pub-7507574593260609">
+
+  <title>LAB￦ONS: 신세계푸드(031440) 종목 분석</title>
+
+  <!-- Favicons -->
+  <link href="/src/img/favicon.ico" rel="icon">
+
+  <!-- Dependencies -->
+  <script src="/src/js/jquery-3.6.1.min.js"></script>
+  <!-- 차트 라이브러리는 차트 스크립트가 화면 폭에 맞춰 동적으로 불러온다
+       (데스크톱: Plotly / 모바일: Lightweight Charts) -->
+  <script src="/src/js/labwons-1.0.0.min.js" defer></script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7507574593260609" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7CRJE72D4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-M7CRJE72D4');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KJFQ72Z8');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- CSS Files -->
+  <link href="/src/css/icon.min.css" rel="stylesheet">
+  <link href="/src/css/adsense.min.css" rel="stylesheet">
+  <link href="/src/css/style.min.css" rel="stylesheet">
+
+  <!-- Style Sheet -->
+  <style>
+.report{
+  font-family:var(--font-family);color:var(--default-color);
+  font-variant-numeric:tabular-nums;line-height:1.5;
+  min-width:0;max-width:100%;
+}
+/* 사이트 기본값(flex:1 0 auto)은 표의 min-content 폭까지 벌어져 잘리므로 줄어들 수 있게 한다 */
+.container-service > .content-main{flex:1 1 auto;min-width:0;width:100%}
+.report a{color:var(--nav-color)}
+body{font-family:var(--font-family);color:var(--default-color);background:#fff}
+
+/* hero */
+.r-hero{
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;
+  background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);
+  padding:26px 28px 22px;margin-top:12px;
+}
+.r-hero-main{min-width:0}
+.r-hero h1{margin:6px 0 0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.6px;color:var(--nav-color)}
+.r-hero h1 .code{font-size:.5em;font-weight:700;letter-spacing:0;color:#888;vertical-align:baseline;margin-left:8px}
+.r-hero .ids{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:#f3f5f9;color:var(--default-color);
+  border:1px solid #e3e8f0;
+}
+.chip.mkt{background:#eef2fa;color:var(--nav-color);border-color:#d8e0f0}
+.r-price{text-align:right;min-width:230px;margin-left:auto}
+.r-price .price-row{display:flex;justify-content:flex-end;align-items:baseline;gap:10px}
+.r-price .asof{font-size:12.5px;font-weight:600;color:lightgrey;white-space:nowrap;margin-top:4px}
+.r-price .price{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1;color:var(--nav-color)}
+.r-price .price span{font-size:17px;font-weight:700;margin-left:2px;color:var(--default-color)}
+.r-price .chg{font-size:14.5px;font-weight:700}
+.r-price .chg small{font-size:11.5px;font-weight:600;color:#888;margin-left:2px}
+.up{color:#C92A2A}.down{color:#1861A8}.flat{color:#888}
+
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;width:100%}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:4px;
+  background:#f7f8fb;border:1px solid #e6eaf2;font-size:12.5px;color:var(--default-color);
+}
+.badge b{color:var(--nav-color);font-weight:700}
+.badge .k{font-size:11.5px;color:#888;font-weight:600}
+.badge.accent{background:#eef2fa;border-color:#d8e0f0}
+
+.tiles{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;
+  margin-top:10px;border-top:1px solid #eef1f5;padding-top:9px;
+}
+.tile{padding:2px 0;min-width:0}
+.tile .k{font-size:11.5px;color:#888;font-weight:600;letter-spacing:.2px}
+.tile .v{font-size:15.5px;font-weight:700;color:var(--nav-color);margin-top:3px}
+.tile .s{font-size:11.5px;color:#888;margin-top:2px}
+
+/* section */
+.r-sec{margin-top:34px}
+.r-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 12px}
+.r-h h2{
+  font-size:17px;margin:0;line-height:1.25;color:var(--nav-color);font-weight:800;
+  border-left:4px solid var(--nav-color);padding-left:10px;
+}
+.r-h .hint{font-size:12px;color:#888}
+.r-card{background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1)}
+
+/* chart */
+.r-chart{padding:16px 16px 6px}
+.r-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#888;padding:2px 2px 8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+#chart{width:100%;height:60dvh}
+.chart-fallback{display:none;padding:40px;text-align:center;color:#888;font-size:13px}
+
+/* tech cards */
+.r-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r-tcard{padding:18px 18px 16px}
+.r-tcard .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.r-tcard .name{font-size:12.5px;font-weight:700;color:#888}
+.r-tcard .state{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3f5f9;color:var(--default-color);white-space:nowrap}
+.r-tcard .state.up{background:#fbeeee;color:#C92A2A}
+.r-tcard .state.down{background:#eaeff5;color:#1861A8}
+.r-tcard .value{font-size:23px;font-weight:800;color:var(--nav-color);margin:10px 0 2px;letter-spacing:-.4px}
+.r-tcard .desc{font-size:12.5px;color:var(--default-color);line-height:1.6}
+.r-tcard .desc em{font-style:normal;font-weight:700;color:var(--nav-color)}
+.r-tcard .desc em.pos{color:#C92A2A}
+.r-tcard .desc em.neg{color:#1861A8}
+.bar{height:6px;border-radius:999px;background:#eef0f5;position:relative;margin:12px 0 6px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#8ba0c9,var(--nav-color))}
+.bar b{position:absolute;top:-3px;width:2px;height:12px;background:#c3cad6}
+.rangerow{display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin:0 0 6px}
+
+/* 기술적 분석 요약: 수익률 섹션과 같은 톤의 6카드 압축 + 상세 팝오버 */
+.r-tech6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+/* 와이드 화면에서는 수익률 섹션처럼 6개를 한 줄로 */
+@media (min-width:1600px){.r-tech6{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
+.r-tc{
+  position:relative;display:flex;flex-direction:column;min-width:0;text-align:left;
+  background:#fff;border:1px solid #eef1f5;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);
+  padding:14px 16px 13px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  user-select:none;touch-action:manipulation;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.r-tc:hover,.r-tc:focus-visible,.r-tc[aria-expanded="true"]{
+  border-color:#cdd8ec;box-shadow:0 6px 22px rgba(1,41,112,.14);
+}
+.r-tc:focus-visible{outline:2px solid #4154f1;outline-offset:2px}
+.r-tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.r-tc-k{font-size:11.5px;color:#888;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-tc-tag{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:#f3f5f9;color:#5b6474;white-space:nowrap;font-style:normal;
+}
+.r-tc-tag.up{background:#fbeeee;color:#C92A2A}
+.r-tc-tag.down{background:#eaeff5;color:#1861A8}
+.r-tc-v{
+  font-size:20px;font-weight:800;color:var(--nav-color);letter-spacing:-.3px;
+  line-height:1.2;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.r-tc-s{font-size:11.5px;color:#8a93a6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-tc-bar{position:relative;height:5px;border-radius:999px;background:#eef0f5;margin-top:9px;overflow:hidden}
+.r-tc-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#8ba0c9,var(--nav-color))}
+.r-tc-bar b{position:absolute;top:-2px;width:1.5px;height:9px;background:#c9d1e0}
+/* 공용 팝오버 (body 끝에 하나만 둔다) */
+.r-tip{
+  position:fixed;left:0;top:0;z-index:1200;
+  width:min(320px,calc(100vw - 20px));box-sizing:border-box;
+  background:#0e1e3d;color:#fff;border-radius:8px;padding:12px 14px 13px;
+  box-shadow:0 14px 34px rgba(6,16,35,.34);
+  font-family:var(--font-family);font-size:12.5px;line-height:1.6;font-weight:400;
+  opacity:0;visibility:hidden;transform:translateY(-3px);pointer-events:none;
+  transition:opacity .13s ease,transform .13s ease,visibility .13s;
+}
+.r-tip.on{opacity:1;visibility:visible;transform:none}
+.r-tip::after{
+  content:"";position:absolute;width:9px;height:9px;background:#0e1e3d;
+  transform:rotate(45deg);left:var(--ax,24px);margin-left:-4.5px;bottom:-4px;
+}
+.r-tip.above::after{bottom:auto;top:-4px}
+.r-tip-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.r-tip-h b{font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.1px}
+.r-tip .r-tc-tag{background:rgba(255,255,255,.14);color:#dbe4f5}
+.r-tip .r-tc-tag.up{background:rgba(255,120,120,.22);color:#ffb9b9}
+.r-tip .r-tc-tag.down{background:rgba(90,160,255,.22);color:#a3c8ff}
+.r-tip-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
+.r-tip-rows span{color:#9fb0cf;font-size:11.5px;white-space:nowrap}
+.r-tip-rows b{color:#fff;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.r-tip-note{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);color:#c7d3e8;font-size:11.5px;line-height:1.6}
+.r-tip-note em{font-style:normal;font-weight:700;color:#fff}
+.hint-pc{display:inline}
+
+/* returns */
+.r-rets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.r-ret{background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);padding:14px 16px}
+.r-ret .k{font-size:11.5px;color:#888;font-weight:600}
+.r-ret .v{font-size:17px;font-weight:800;margin-top:4px}
+
+/* tables */
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;background:#fff;border-radius:6px;
+  box-shadow:0 0 30px rgba(0,0,0,.1);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  overscroll-behavior-x:contain}
+.tablewrap table{width:100%;min-width:max-content;border-collapse:collapse;font-family:var(--font-family);font-size:12.5px;background:#fff}
+.tablewrap thead th{
+  position:static;background:var(--nav-color);color:#fff;font-weight:600;font-size:12px;
+  padding:10px 12px;text-align:right;white-space:nowrap;border:1px solid #0b2c63;cursor:default;
+}
+.tablewrap thead th:first-child{text-align:left}
+.tablewrap tbody th{
+  text-align:left;font-weight:700;color:var(--nav-color);background:#e9ebef;
+  white-space:nowrap;padding:9px 12px;border:1px solid #ddd;
+}
+.tablewrap tbody td{
+  padding:9px 12px;text-align:right;white-space:nowrap;border:1px solid #ddd;color:var(--default-color);
+}
+.tablewrap tbody tr:hover td{background:#f7f9fc}
+.tablewrap tbody tr:hover th{background:#e3e6ec}
+.tablewrap thead th.est{background:#173b83;color:#fff}
+.tablewrap tbody td.est{background:#f4f6fa;color:#666}
+.tablewrap td.neg{color:#1861A8}
+.flag{font-size:9.5px;font-weight:800;color:#4154f1;margin-left:2px;vertical-align:super}
+.unit{font-size:10.5px;color:#999;font-weight:600;margin-left:4px}
+.r-note{font-size:11.5px;color:#888;margin:10px 2px 0;line-height:1.7}
+.r-note b,.r-note strong{color:var(--default-color)}
+
+/* valuation */
+.r-val{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);overflow:hidden}
+.r-val .cell{padding:16px;border-right:1px solid #eef1f5;border-bottom:1px solid #eef1f5;min-width:0}
+.r-val .cell:nth-child(4n){border-right:0}
+.r-val .cell .k{font-size:11.5px;color:#888;font-weight:600}
+.r-val .cell .v{font-size:18px;font-weight:800;color:var(--nav-color);margin-top:4px;letter-spacing:-.3px}
+.r-val .cell .s{font-size:11px;color:#999;margin-top:2px}
+.r-two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+/* 그리드/플렉스 아이템의 기본 min-width:auto 는 표의 min-content 폭까지 벌어져
+   .tablewrap 이 스크롤할 여지를 없애고 부모(.container overflow:hidden)에서 잘린다 */
+.r-two>div{min-width:0}
+.r-subhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+.r-subhead h3{font-size:14px;margin:0;color:var(--nav-color);font-weight:800}
+.r-subhead span{font-size:11.5px;color:#888}
+
+/* notice */
+.r-notice{
+  margin-top:32px;font-family:var(--font-family);font-size:12px;line-height:1.8;color:var(--default-color);
+  background:#f7f8fb;border:1px solid #e6eaf2;border-radius:6px;padding:14px 16px;
+}
+.r-notice b{color:var(--nav-color)}
+
+/* 모바일 차트: TradingView Lightweight Charts */
+#chart{position:relative;min-width:0}
+.lwc-root{display:flex;flex-direction:column;gap:6px;height:100%;min-height:0}
+.lwc-read{border:1px solid #eef1f5;background:#fafbfd;border-radius:6px;padding:7px 9px 8px}
+.lwc-read-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.lwc-date{font-size:11.5px;font-weight:700;color:#777;letter-spacing:.2px}
+.lwc-mark{display:flex;align-items:baseline;gap:6px}
+.lwc-close{font-size:15px;font-weight:800;color:var(--nav-color);letter-spacing:-.3px}
+.lwc-pct{font-size:11.5px;font-weight:700;font-style:normal}
+.lwc-pct.up{color:#C92A2A}.lwc-pct.down{color:#1861A8}.lwc-pct.flat{color:#888}
+.lwc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px}
+.lwc-grid span{display:flex;flex-direction:column;min-width:0}
+.lwc-grid .k{font-size:9.5px;color:#aab;font-weight:600;line-height:1.2}
+.lwc-grid .v{font-size:11.5px;font-weight:700;color:var(--default-color);line-height:1.3;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwc-ranges{display:flex;gap:5px}
+.lwc-ranges button{flex:1 1 0;height:30px;padding:0 2px;border-radius:5px;cursor:pointer;
+  border:1px solid #e2e8f2;background:#f4f6fb;color:var(--default-color);
+  font-family:var(--font-family);font-size:11.5px;font-weight:700}
+.lwc-ranges button[aria-pressed="true"]{background:var(--nav-color);border-color:var(--nav-color);color:#fff}
+.lwc-chart{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+/* 사이트 CSS 의 td 기본 line-height/인라인 기준선 때문에 차트 캔버스가 아래로 밀려
+   하단 시간축이 잘리므로, 캔버스를 블록으로 두고 줄 높이를 없앤다 */
+.lwc-chart canvas{display:block;max-width:none;vertical-align:top}
+/* 사이트 공통 style.min.css 의 table/th/td 규칙(테두리·패딩)이 라이트차트 내부 표 레이아웃을
+   밀어내 하단 시간축이 잘리므로, 차트 영역 안에서만 원래대로 되돌린다 */
+.lwc-chart table{width:auto;min-width:0;border-collapse:separate;border-spacing:0;table-layout:auto}
+.lwc-chart thead th{position:static;background:none;z-index:auto;cursor:default}
+.lwc-chart th,.lwc-chart td{border:0;padding:0;background:none;text-align:left;position:static;
+  font-family:var(--font-family);font-size:0;line-height:0;color:inherit;white-space:nowrap}
+.lwc-tag{position:absolute;left:5px;top:2px;z-index:2;pointer-events:none;
+  font-family:var(--font-family);font-size:9.5px;font-weight:700;color:#8f9aae;letter-spacing:.1px;
+  background:rgba(255,255,255,.78);padding:0 3px;border-radius:3px}
+.hint-touch{display:none;font-size:11px;color:#9aa3b5}
+
+@media (max-width:1023px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .r-tech{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-tech6{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .r-val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-val .cell:nth-child(4n){border-right:1px solid #eef1f5}
+  .r-val .cell:nth-child(2n){border-right:0}
+  #chart{height:60dvh}
+}
+@media (max-width:767px){
+  .r-hero{padding:20px 18px}
+  .r-hero h1{font-size:24px}
+  .r-price{text-align:left;min-width:0;margin-left:0;width:100%}
+  .r-price .price-row{justify-content:flex-start}
+  .r-price .price{font-size:28px}
+  .r-tech{grid-template-columns:1fr}
+  .r-tech6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .r-tc{padding:12px 12px 11px}
+  .r-tc-v{font-size:18px;margin-top:5px}
+  .r-tc-s{font-size:11px}
+  .r-tc-tag{font-size:10px;padding:2px 6px}
+  .hint-pc{display:none}
+  .r-rets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-val .cell:nth-child(2n){border-right:0}
+  .tablewrap table{font-size:11.5px}
+  .tablewrap thead th,.tablewrap tbody th,.tablewrap tbody td{padding:8px 9px}
+  /* 가로로 밀어도 항목 이름(첫 열)은 붙어 있게 (collapse 경계에서는 sticky 가 어긋나므로 separate) */
+  .tablewrap table{border-collapse:separate;border-spacing:0}
+  .tablewrap tbody td,.tablewrap tbody th{border-width:0 1px 1px 0}
+  .tablewrap thead th{border-width:0 1px 0 0}
+  .tablewrap thead th:first-child,.tablewrap tbody th{position:sticky;left:0;z-index:2}
+  .tablewrap thead th:first-child{z-index:3}
+  .tablewrap tbody th{box-shadow:1px 0 0 #d7dbe3}
+  .r-chart{padding:12px 10px 4px}
+  .hint-touch{display:inline}
+  #chart{height:60dvh}
+}
+</style>
+</head>
+
+<body>
+  <header id="header" class="header">
+    <div class="container container-header">
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <img src="/src/img/logo-text.png" alt="LAB￦ONS">
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/">시장 지도</a></li>
+          <li><a href="/bubble">종목 분포</a></li>
+        </ul>
+        <i class="mobile-nav-toggle bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container container-leaderboard">
+        <div class="ad ad-leaderboard">
+          <div class="ad-in-leaderboard">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:728px;height:90px"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="4759923926">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container-service">
+        <div class="ad ad-responsive">
+          <div class="ad-in-skyscraper">
+
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="8415406752">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+          <div class="ad-in-display-mobile">
+
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="9007042504"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+        </div>
+        <div class="content-main">
+          <div class="report">
+
+      <div class="r-hero">
+        <div class="r-hero-main">
+          <div class="ids">
+            <span class="chip mkt">KOSPI</span>
+            <span class="chip">호텔,레저 · 경기관련소비재</span>
+          </div>
+          <h1>신세계푸드<span class="code">031440</span></h1>
+        </div>
+        <div class="r-price">
+          <div class="price-row">
+            <div class="price">38,150<span>원</span></div>
+            <div class="chg flat">+0원 (+0.00%)</div>
+          </div>
+          <div class="asof">2026-08-11 15:30 기준</div>
+        </div>
+        <div class="tiles"><div class="tile"><div class="k">시가총액</div><div class="v">–</div></div><div class="tile"><div class="k">52주 최고 / 최저</div><div class="v">58,800원 / 35,250원</div></div><div class="tile"><div class="k">발행주식수</div><div class="v">–</div></div><div class="tile"><div class="k">거래량</div><div class="v">0.0백만주</div></div><div class="tile"><div class="k">외국인 지분율</div><div class="v">–</div></div><div class="tile"><div class="k">배당수익률</div><div class="v">–</div><div class="s">DPS –원</div></div></div>
+      </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>주가</h2></div>
+              <div class="r-card r-chart">
+                <div class="r-legend">
+                  <span><i class="dot" style="background:#C92A2A"></i>상승</span>
+                  <span><i class="dot" style="background:#1861A8"></i>하락</span>
+                  <span><i class="dot" style="background:#012970"></i>MA20</span>
+                  <span><i class="dot" style="background:#4154f1"></i>MA60</span>
+                  <span><i class="dot" style="background:#20c997"></i>MA120</span>
+                  <span><i class="dot" style="background:#c9d1e0"></i>볼린저밴드(20, 2σ)</span>
+                  <span class="hint-touch">차트를 좌우로 밀어 이동 · 두 손가락으로 확대</span>
+                </div>
+                <div id="chart"></div>
+                <div class="chart-fallback" id="chartFallback">차트를 표시할 수 없습니다. (Plotly 로드 실패)</div>
+              </div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>수익률</h2><span class="hint">종가 기준 · 거래일수 5 / 21 / 63 / 126 / 252일</span></div>
+              <div class="r-rets"><div class="r-ret"><div class="k">1W 수익률</div><div class="v flat">+0.00%</div></div><div class="r-ret"><div class="k">1M 수익률</div><div class="v down">-5.33%</div></div><div class="r-ret"><div class="k">3M 수익률</div><div class="v down">-32.24%</div></div><div class="r-ret"><div class="k">6M 수익률</div><div class="v down">-19.68%</div></div><div class="r-ret"><div class="k">1Y 수익률</div><div class="v up">+0.93%</div></div></div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>기술적 분석 요약</h2><span class="hint">신세계푸드 종가 38,150원(+0.00%) · 혼조·약세</span>
+                <span class="hint hint-pc">카드에 마우스를 올리면 상세</span>
+                <span class="hint hint-touch">카드를 누르면 상세</span></div>
+              <div class="r-tech6">
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">이동평균</span><span class="r-tc-tag">혼조</span></div><div class="r-tc-v">MA20 -0.5%</div><div class="r-tc-s">MA5 위</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>이동평균 추세</b><i class="r-tc-tag">혼조</i></div><div class="r-tip-rows"><span>MA5</span><b>38,150원</b><span>MA20</span><b>38,325원</b><span>MA60</span><b>41,511원</b><span>MA120</span><b>45,706원</b><span>현재가</span><b>38,150원</b><span>배열</span><b>역배열</b></div><p class="r-tip-note">MA5 위에 있습니다. 단기·장기 배열은 <em>역배열</em>입니다. MA20 대비 이격은 단기 과열·과매도의 참고 지표입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">RSI(14)</span><span class="r-tc-tag">약세</span></div><div class="r-tc-v">39.5</div><div class="r-tc-s">30 / 70 기준</div><div class="r-tc-bar"><i style="width:39.5%"></i><b style="left:30%"></b><b style="left:70%"></b></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>RSI(14)</b><i class="r-tc-tag">약세</i></div><div class="r-tip-rows"><span>RSI</span><b>39.5</b><span>판단</span><b>약세</b><span>기준</span><b>과매수 70 · 과매도 30</b></div><p class="r-tip-note">70 이상은 과매수, 30 이하는 과매도 구간입니다. 현재 <em>약세</em> 구간입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">MACD</span><span class="r-tc-tag up">골든크로스</span></div><div class="r-tc-v">-774</div><div class="r-tc-s">Hist 184</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>MACD(12, 26, 9)</b><i class="r-tc-tag up">골든크로스</i></div><div class="r-tip-rows"><span>MACD</span><b>-774</b><span>Signal</span><b>-957</b><span>Histogram</span><b>184</b><span>크로스</span><b>골든크로스 후 10거래일</b></div><p class="r-tip-note">MACD 가 Signal 을 위로 넘으면 골든크로스, 아래로 넘으면 데드크로스입니다. Histogram 이 양수면 상승 모멘텀이 커지는 구간입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">볼린저밴드</span><span class="r-tc-tag">중심권</span></div><div class="r-tc-v">%B 40%</div><div class="r-tc-s">밴드 폭 4.7%</div><div class="r-tc-bar"><i style="width:40.2%"></i><b style="left:20%"></b><b style="left:80%"></b></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>볼린저밴드(20, 2σ)</b><i class="r-tc-tag">중심권</i></div><div class="r-tip-rows"><span>%B (밴드 내 위치)</span><b>40.2%</b><span>밴드 폭</span><b>4.7%</b><span>상단</span><b>39,219원</b><span>하단</span><b>37,431원</b></div><p class="r-tip-note">%B 는 하단 0%, 상단 100% 기준의 위치입니다. 80% 이상은 상단 근접, 20% 이하는 하단 근접으로 봅니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">52주 범위</span><span class="r-tc-tag down">저점권</span></div><div class="r-tc-v">12%</div><div class="r-tc-s">고점 대비 -35.1%</div><div class="r-tc-bar"><i style="width:12.3%"></i></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>52주 범위</b><i class="r-tc-tag down">저점권</i></div><div class="r-tip-rows"><span>최고</span><b>58,800원</b><span>최저</span><b>35,250원</b><span>현재가</span><b>38,150원</b><span>범위 내 위치</span><b>12.3%</b><span>고점 대비</span><b>-35.1%</b></div><p class="r-tip-note">최근 1년 최저가 0%, 최고가 100% 기준으로 현재가의 위치를 나타냅니다. 고점 대비 낙폭이 -20% 를 넘으면 조정 국면으로 봅니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">거래량</span><span class="r-tc-tag">감소</span></div><div class="r-tc-v">–</div><div class="r-tc-s">20일 평균 0.0백만주</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>거래량</b><i class="r-tc-tag">감소</i></div><div class="r-tip-rows"><span>당일</span><b>0주</b><span>20일 평균</span><b>655주</b><span>평균 대비</span><b>–</b><span>20일 변동성</span><b>20.6%</b><span>ATR(14)</span><b>0.00%</b></div><p class="r-tip-note">당일 거래량을 20일 평균과 비교한 배율입니다. 2배 이상은 급증, 0.7배 이하는 감소로 봅니다. 20일 연환산 변동성 <em>20.6%</em>.</p></div></div>
+              </div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>기본적 분석 · 컨센서스</h2>
+                <span class="hint">FnGuide 스냅샷  ·  기준</span></div>
+              <div class="r-note">기본적 분석 데이터를 가져오지 못했습니다. (FnGuide 응답 없음)</div>
+              <div class="r-note">목표주가·투자의견은 증권사 컨센서스이며, PER/PBR/ROE 등은 최근 결산 실적 기준입니다.</div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-two">
+                <div>
+                  <div class="r-subhead"><h3>연간 실적</h3><span>최근 5개년</span></div>
+                  <div class="r-note">재무제표 데이터를 가져오지 못했습니다.</div>
+                </div>
+                <div>
+                  <div class="r-subhead"><h3>분기 실적</h3><span>최근 6개 분기</span></div>
+                  <div class="r-note">재무제표 데이터를 가져오지 못했습니다.</div>
+                </div>
+              </div>
+              <div class="r-note">
+                금액 단위 <b>억원</b>, 비율 <b>%</b>, EPS/BPS/DPS <b>원</b>, PER/PBR <b>배</b>.
+                <span class="flag">(E)</span> 추정치(컨센서스) · <span class="flag">(P)</span> 잠정실적.
+                <span class="hint-touch">표를 좌우로 밀면 지난 기간까지 볼 수 있습니다.</span>
+              </div>
+            </div>
+
+            <div class="r-notice">
+              <b>데이터 출처</b> · 일별 시세: KRX · 기업 개요/재무/컨센서스: FnGuide<br>
+              <b>기준</b> · 시세 2026-08-11 / 재무 - · 페이지 생성일 2026-12-12 01:31<br>
+              본 리포트는 공개 데이터를 정리한 참고 자료이며, 투자 권유나 매매 판단의 근거가 아닙니다. 모든 투자의 책임은 당사자에게 있습니다. 데이터의 정확성·완전성을 보장하지 않습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-flow">
+      <div class="container container-service margin-bottom-60px">
+        <div class="ad ad-content">
+          <div class="ad-in-display">
+
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="9705057757"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="footer-basis container" style="background: white url(/src/img/footer-bg.png) no-repeat right top;">
+      <div class="footer-container">
+        <div class="footer-info">
+          <a href="/" class="logo">
+            <img src="/src/img/logo-footer.png" alt="LAB￦ONS">
+          </a>
+          <p>본 홈페이지는 <b>개인 블로그</b>이며 여기서 취득한 어떤 정보도 법적인 효력을 갖지 못합니다. 모든 투자의 책임은 당사자에게 있습니다. 참고한 정보의 출처는 신뢰할 만하나, 열람 시점이나 제공처의 사정 따라 정보의 정확성이 달라질 수 있습니다.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-link">
+            <h4>주요 정보 출처</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="http://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd">한국거래소</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://dart.fss.or.kr/">전자공시시스템</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://finance.naver.com/">네이버증권</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://comp.fnguide.com/SVO2/ASP/SVD_main.asp?pGB=1&gicode=A005930&cID=&MenuYn=Y&ReportGB=&NewMenuID=11&stkGb=&strResearchYN=">에프앤가이드</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://news.einfomax.co.kr/">연합인포맥스</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-link">
+            <h4>서비스 바로가기</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i><a href="/">시장 지도</a></li>
+              <li><i class="bi bi-chevron-right"></i><a href="/bubble">종목 분포</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><strong><i class="bi bi-envelope-fill"></i></strong> snob.labwons@gmail.com </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; Copyright LAB<strong>￦</strong>ONS. All Rights Reserved
+      </div>
+      <div class="credits">Designed By. LAB￦ONS</div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
+
+<div class="r-tip" id="techTip" role="tooltip" aria-hidden="true"></div>
+
+</body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJFQ72Z8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<script>
+(function(){
+  var D = {"dates":["2024-10-02","2024-10-04","2024-10-07","2024-10-08","2024-10-10","2024-10-11","2024-10-14","2024-10-15","2024-10-16","2024-10-17","2024-10-18","2024-10-21","2024-10-22","2024-10-23","2024-10-24","2024-10-25","2024-10-28","2024-10-29","2024-10-30","2024-10-31","2024-11-01","2024-11-04","2024-11-05","2024-11-06","2024-11-07","2024-11-08","2024-11-11","2024-11-12","2024-11-13","2024-11-14","2024-11-15","2024-11-18","2024-11-19","2024-11-20","2024-11-21","2024-11-22","2024-11-25","2024-11-26","2024-11-27","2024-11-28","2024-11-29","2024-12-02","2024-12-03","2024-12-04","2024-12-05","2024-12-06","2024-12-09","2024-12-10","2024-12-11","2024-12-12","2024-12-13","2024-12-16","2024-12-17","2024-12-18","2024-12-19","2024-12-20","2024-12-23","2024-12-24","2024-12-26","2024-12-27","2024-12-30","2025-01-02","2025-01-03","2025-01-06","2025-01-07","2025-01-08","2025-01-09","2025-01-10","2025-01-13","2025-01-14","2025-01-15","2025-01-16","2025-01-17","2025-01-20","2025-01-21","2025-01-22","2025-01-23","2025-01-24","2025-01-31","2025-02-03","2025-02-04","2025-02-05","2025-02-06","2025-02-07","2025-02-10","2025-02-11","2025-02-12","2025-02-13","2025-02-14","2025-02-17","2025-02-18","2025-02-19","2025-02-20","2025-02-21","2025-02-24","2025-02-25","2025-02-26","2025-02-27","2025-02-28","2025-03-04","2025-03-05","2025-03-06","2025-03-07","2025-03-10","2025-03-11","2025-03-12","2025-03-13","2025-03-14","2025-03-17","2025-03-18","2025-03-19","2025-03-20","2025-03-21","2025-03-24","2025-03-25","2025-03-26","2025-03-27","2025-03-28","2025-03-31","2025-04-01","2025-04-02","2025-04-03","2025-04-04","2025-04-07","2025-04-08","2025-04-09","2025-04-10","2025-04-11","2025-04-14","2025-04-15","2025-04-16","2025-04-17","2025-04-18","2025-04-21","2025-04-22","2025-04-23","2025-04-24","2025-04-25","2025-04-28","2025-04-29","2025-04-30","2025-05-02","2025-05-07","2025-05-08","2025-05-09","2025-05-12","2025-05-13","2025-05-14","2025-05-15","2025-05-16","2025-05-19","2025-05-20","2025-05-21","2025-05-22","2025-05-23","2025-05-26","2025-05-27","2025-05-28","2025-05-29","2025-05-30","2025-06-02","2025-06-04","2025-06-05","2025-06-09","2025-06-10","2025-06-11","2025-06-12","2025-06-13","2025-06-16","2025-06-17","2025-06-18","2025-06-19","2025-06-20","2025-06-23","2025-06-24","2025-06-25","2025-06-26","2025-06-27","2025-06-30","2025-07-01","2025-07-02","2025-07-03","2025-07-04","2025-07-07","2025-07-08","2025-07-09","2025-07-10","2025-07-11","2025-07-14","2025-07-15","2025-07-16","2025-07-17","2025-07-18","2025-07-21","2025-07-22","2025-07-23","2025-07-24","2025-07-25","2025-07-28","2025-07-29","2025-07-30","2025-07-31","2025-08-01","2025-08-04","2025-08-05","2025-08-06","2025-08-07","2025-08-08","2025-08-11","2025-08-12","2025-08-13","2025-08-14","2025-08-18","2025-08-19","2025-08-20","2025-08-21","2025-08-22","2025-08-25","2025-08-26","2025-08-27","2025-08-28","2025-08-29","2025-09-01","2025-09-02","2025-09-03","2025-09-04","2025-09-05","2025-09-08","2025-09-09","2025-09-10","2025-09-11","2025-09-12","2025-09-15","2025-09-16","2025-09-17","2025-09-18","2025-09-22","2025-09-23","2025-09-24","2025-09-25","2025-09-26","2025-09-29","2025-09-30","2025-10-01","2025-10-02","2025-10-10","2025-10-13","2025-10-14","2025-10-15","2025-10-16","2025-10-17","2025-10-20","2025-10-21","2025-10-22","2025-10-23","2025-10-24","2025-10-27","2025-10-28","2025-10-29","2025-10-30","2025-10-31","2025-11-03","2025-11-04","2025-11-05","2025-11-06","2025-11-07","2025-11-10","2025-11-11","2025-11-12","2025-11-13","2025-11-14","2025-11-17","2025-11-18","2025-11-19","2025-11-20","2025-11-21","2025-11-24","2025-11-25","2025-11-26","2025-11-27","2025-11-28","2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11"],"open":[36100.0,36300.0,35600.0,35600.0,35550.0,35400.0,35300.0,35200.0,35650.0,35200.0,36300.0,35850.0,35700.0,34800.0,35000.0,34350.0,34450.0,34850.0,34850.0,34300.0,34500.0,34650.0,34700.0,35300.0,34450.0,34300.0,34550.0,33800.0,32950.0,31750.0,31400.0,31600.0,31900.0,32200.0,32000.0,31950.0,32800.0,32800.0,33450.0,33150.0,32500.0,32000.0,30850.0,30800.0,31000.0,30100.0,29350.0,29250.0,30500.0,31050.0,31450.0,31100.0,31050.0,31550.0,31900.0,31800.0,38000.0,37800.0,38900.0,40450.0,37200.0,35850.0,33600.0,33850.0,34100.0,34150.0,36150.0,35400.0,34800.0,34150.0,33950.0,34300.0,34100.0,34500.0,34250.0,32300.0,32900.0,32400.0,31750.0,31300.0,31000.0,31600.0,31900.0,31600.0,30650.0,30600.0,30700.0,30650.0,31050.0,31350.0,31500.0,31150.0,31600.0,31450.0,31850.0,32000.0,31850.0,31900.0,31650.0,31000.0,30400.0,31400.0,31400.0,31650.0,31500.0,31500.0,31850.0,31500.0,31250.0,31600.0,31500.0,31650.0,31950.0,32850.0,32800.0,31650.0,31400.0,31200.0,30000.0,29200.0,29800.0,29200.0,29550.0,30000.0,29550.0,29500.0,29300.0,29800.0,29950.0,30150.0,30550.0,30350.0,31000.0,31000.0,31000.0,31800.0,32900.0,31700.0,32150.0,32300.0,31800.0,32200.0,31600.0,32000.0,32300.0,32700.0,33700.0,33650.0,33400.0,34100.0,33350.0,33300.0,33300.0,33300.0,33800.0,33450.0,33950.0,34800.0,34900.0,35300.0,35000.0,35050.0,35900.0,36350.0,37200.0,36800.0,36650.0,35950.0,35000.0,35600.0,35550.0,36000.0,37750.0,39800.0,42600.0,41700.0,41350.0,39550.0,39000.0,39250.0,39700.0,39950.0,40000.0,39800.0,40200.0,40300.0,41600.0,42300.0,43100.0,42850.0,42900.0,42150.0,41900.0,41200.0,41800.0,40100.0,40000.0,39950.0,39100.0,37800.0,38000.0,37800.0,38850.0,36950.0,37500.0,36800.0,36800.0,37000.0,38700.0,39400.0,38400.0,36850.0,37050.0,37550.0,37850.0,36800.0,39750.0,39800.0,40500.0,42250.0,43200.0,43900.0,41400.0,40150.0,40000.0,39500.0,40500.0,42700.0,41500.0,42800.0,41850.0,41350.0,42100.0,42400.0,41350.0,40900.0,40950.0,43000.0,42450.0,41850.0,41600.0,41650.0,42200.0,40150.0,37800.0,38050.0,36700.0,36800.0,36400.0,37000.0,37300.0,36850.0,39000.0,37900.0,37950.0,37950.0,37500.0,37300.0,38000.0,36200.0,35950.0,35400.0,36450.0,35950.0,37900.0,36850.0,37300.0,38500.0,38750.0,39500.0,40050.0,42000.0,40900.0,39750.0,40150.0,41100.0,41500.0,41100.0,40800.0,40400.0,39750.0,40250.0,37950.0,38450.0,38550.0,38000.0,38000.0,37500.0,37600.0,38800.0,40550.0,47850.0,47900.0,47900.0,47850.0,47800.0,47800.0,47850.0,47900.0,47900.0,47950.0,47900.0,47750.0,47750.0,47650.0,47700.0,47600.0,46500.0,46800.0,46750.0,47150.0,47200.0,47200.0,47300.0,47450.0,47800.0,47600.0,47550.0,47500.0,47400.0,47600.0,47500.0,47600.0,47400.0,47350.0,47650.0,47800.0,48000.0,47700.0,48000.0,48000.0,48000.0,48000.0,47950.0,47800.0,47900.0,48000.0,49300.0,49900.0,52100.0,51500.0,50000.0,48050.0,48300.0,48400.0,48400.0,48850.0,49100.0,48000.0,48250.0,48600.0,48600.0,48250.0,49600.0,50200.0,49950.0,48800.0,48850.0,48850.0,48700.0,48550.0,49450.0,48750.0,48700.0,49000.0,48600.0,47850.0,47950.0,48250.0,48050.0,47600.0,49500.0,49050.0,51400.0,50800.0,51000.0,49500.0,50800.0,51100.0,52100.0,52600.0,52000.0,52800.0,53300.0,51600.0,50600.0,52800.0,56600.0,54700.0,51300.0,52200.0,56400.0,51000.0,48700.0,45650.0,44500.0,55000.0,45700.0,47500.0,43900.0,42950.0,42500.0,43950.0,43150.0,46350.0,44400.0,41000.0,43500.0,43200.0,44200.0,45050.0,44600.0,44400.0,44200.0,43200.0,43100.0,40700.0,40150.0,40500.0,40050.0,38650.0,41550.0,40500.0,42000.0,41400.0,41150.0,41800.0,42200.0,40000.0,39150.0,42000.0,41650.0,39950.0,38950.0,38850.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0],"high":[36550.0,36300.0,35750.0,35800.0,35600.0,35800.0,35400.0,35600.0,35650.0,36900.0,36550.0,35850.0,35700.0,35350.0,35100.0,34650.0,35050.0,34900.0,35200.0,34750.0,34800.0,34900.0,35300.0,35300.0,34850.0,34700.0,34550.0,34000.0,33250.0,32450.0,32100.0,32650.0,32600.0,32200.0,32150.0,33400.0,33200.0,33600.0,33700.0,33300.0,32500.0,32000.0,31350.0,31300.0,31200.0,30350.0,30150.0,31500.0,31300.0,31550.0,31600.0,31650.0,31250.0,34350.0,32950.0,32700.0,41600.0,44900.0,40350.0,43250.0,38550.0,35900.0,34250.0,34500.0,34350.0,39000.0,37200.0,35400.0,35550.0,34400.0,34250.0,34600.0,34500.0,34850.0,34250.0,33650.0,33000.0,32750.0,32200.0,32000.0,31600.0,32200.0,32150.0,31750.0,30950.0,31000.0,31250.0,30800.0,31250.0,31700.0,31700.0,31750.0,31950.0,32100.0,32400.0,32100.0,32450.0,32000.0,31900.0,31000.0,31300.0,31550.0,32300.0,32450.0,31900.0,31950.0,31950.0,31550.0,31750.0,31750.0,31650.0,32450.0,33050.0,32950.0,32800.0,32100.0,31750.0,31200.0,31000.0,30100.0,30300.0,29800.0,30900.0,30000.0,30050.0,29550.0,29950.0,29950.0,30250.0,30600.0,30750.0,30950.0,31000.0,31350.0,31800.0,31800.0,33200.0,32250.0,32350.0,32300.0,32800.0,32250.0,31850.0,32050.0,32900.0,33700.0,33700.0,33650.0,34050.0,34100.0,33550.0,33600.0,33600.0,33900.0,34600.0,33750.0,34650.0,35300.0,35150.0,35800.0,35250.0,35850.0,37050.0,37500.0,37200.0,37000.0,36650.0,36500.0,35800.0,35950.0,36250.0,38250.0,41300.0,42350.0,42900.0,43150.0,41350.0,40000.0,39650.0,40250.0,39950.0,40600.0,40500.0,40500.0,40500.0,42000.0,42700.0,43250.0,44500.0,43650.0,42900.0,42150.0,41900.0,41550.0,41800.0,40150.0,40550.0,39950.0,39600.0,38150.0,38050.0,38350.0,38850.0,39150.0,37550.0,37750.0,37950.0,38300.0,39950.0,39950.0,38400.0,37450.0,37700.0,37550.0,37850.0,40500.0,40550.0,40600.0,42700.0,44000.0,43750.0,44800.0,41400.0,40250.0,40300.0,41400.0,42200.0,42700.0,43600.0,42850.0,41900.0,42100.0,42700.0,42500.0,41750.0,42000.0,43850.0,43300.0,43150.0,42000.0,43000.0,43000.0,42550.0,40300.0,38900.0,38050.0,37500.0,37250.0,37250.0,37500.0,38000.0,40450.0,39000.0,38000.0,38000.0,38900.0,37550.0,37550.0,38000.0,36400.0,35950.0,36450.0,36700.0,37250.0,37900.0,37700.0,38800.0,39100.0,40000.0,40500.0,43500.0,42100.0,41250.0,40650.0,42100.0,41900.0,42650.0,41150.0,41100.0,40400.0,41700.0,40950.0,38600.0,39550.0,38550.0,38000.0,38050.0,38150.0,38000.0,40850.0,40550.0,47950.0,48100.0,47900.0,47900.0,47950.0,47900.0,47950.0,48100.0,48000.0,47950.0,47950.0,47900.0,47850.0,47700.0,47800.0,47600.0,47200.0,47200.0,47200.0,47350.0,47200.0,47300.0,47600.0,48000.0,47800.0,47850.0,47700.0,47500.0,47600.0,47600.0,47700.0,47750.0,47650.0,47650.0,48000.0,48000.0,48000.0,48050.0,48050.0,48000.0,48150.0,48000.0,48050.0,48000.0,48200.0,49500.0,50400.0,52000.0,52400.0,53850.0,50600.0,49700.0,48850.0,48400.0,48400.0,52200.0,50000.0,48750.0,48800.0,49500.0,48850.0,48650.0,51200.0,50200.0,49950.0,49750.0,49400.0,49550.0,49150.0,49500.0,49450.0,49400.0,48750.0,49000.0,48650.0,48650.0,48350.0,48400.0,48100.0,49500.0,49700.0,51200.0,51400.0,51400.0,51300.0,51300.0,51400.0,51900.0,53700.0,53000.0,53400.0,53200.0,53300.0,51600.0,53500.0,58800.0,56600.0,55000.0,54800.0,57900.0,56400.0,51000.0,51000.0,45650.0,48100.0,55100.0,48000.0,47950.0,44900.0,43500.0,44000.0,43950.0,47150.0,46450.0,44400.0,43700.0,43700.0,44250.0,46150.0,45900.0,45950.0,45100.0,44200.0,43200.0,43100.0,42100.0,41000.0,41350.0,40050.0,42100.0,42000.0,41450.0,42300.0,41500.0,42850.0,42550.0,42950.0,40050.0,41350.0,42950.0,41650.0,41100.0,40600.0,39100.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0],"low":[35850.0,35700.0,35350.0,35400.0,35250.0,34800.0,35050.0,35100.0,35150.0,35150.0,35250.0,34800.0,35000.0,34800.0,34250.0,33850.0,33800.0,34100.0,34250.0,34150.0,34500.0,34350.0,34550.0,34100.0,33700.0,34050.0,33750.0,32850.0,32000.0,31700.0,31250.0,31600.0,31900.0,31500.0,31600.0,31700.0,32500.0,30750.0,32850.0,32050.0,31300.0,30750.0,30850.0,30300.0,29950.0,29250.0,29200.0,29250.0,30450.0,31050.0,31200.0,30950.0,30850.0,31350.0,31550.0,31400.0,34250.0,34850.0,38050.0,37650.0,36000.0,33800.0,33500.0,33850.0,33750.0,33800.0,34750.0,33300.0,34300.0,33450.0,33750.0,33800.0,33850.0,33750.0,31700.0,32300.0,32050.0,31850.0,31650.0,30800.0,31000.0,31400.0,31550.0,30700.0,30400.0,30500.0,30700.0,30500.0,30750.0,31200.0,31200.0,31150.0,31450.0,31400.0,31650.0,31550.0,31600.0,31650.0,31000.0,30400.0,30400.0,31100.0,31100.0,31550.0,31250.0,31300.0,31150.0,31150.0,31250.0,31250.0,31300.0,31350.0,31850.0,32350.0,31500.0,31450.0,31200.0,30400.0,29250.0,29200.0,29300.0,29050.0,29100.0,28850.0,29550.0,28400.0,28900.0,29400.0,29950.0,30150.0,30200.0,30350.0,30400.0,30450.0,30750.0,30800.0,31500.0,31300.0,31550.0,31600.0,31600.0,31550.0,31500.0,31200.0,31450.0,32700.0,33050.0,33100.0,33350.0,33300.0,33050.0,32950.0,32900.0,33250.0,33600.0,33300.0,33400.0,34500.0,34600.0,34650.0,34600.0,35050.0,35250.0,36300.0,36000.0,36100.0,35800.0,34950.0,34500.0,34800.0,35200.0,35800.0,37750.0,39300.0,41750.0,40450.0,39350.0,38900.0,38900.0,39200.0,39100.0,39650.0,39000.0,39150.0,39850.0,39850.0,41300.0,41750.0,42050.0,41400.0,41000.0,41100.0,41100.0,40900.0,39800.0,39100.0,38500.0,38650.0,37800.0,37300.0,37500.0,37700.0,36500.0,36250.0,36700.0,36650.0,36800.0,36800.0,38250.0,37850.0,36600.0,36750.0,36550.0,35250.0,36000.0,36350.0,39600.0,39400.0,40100.0,42000.0,42500.0,40100.0,39650.0,39200.0,39350.0,39500.0,40500.0,41200.0,41500.0,41600.0,40700.0,40850.0,41700.0,41200.0,40650.0,40850.0,40750.0,42050.0,41750.0,40650.0,41250.0,41650.0,40300.0,37850.0,37550.0,36450.0,36400.0,36100.0,36400.0,37000.0,36700.0,36700.0,37350.0,37300.0,37500.0,37250.0,37000.0,36500.0,36050.0,35600.0,35250.0,35400.0,35600.0,35500.0,36600.0,36750.0,37300.0,38250.0,38500.0,39450.0,39850.0,39200.0,39700.0,39250.0,40150.0,41100.0,40850.0,40300.0,40000.0,39400.0,39500.0,37600.0,37400.0,38300.0,37450.0,37450.0,36850.0,36750.0,37050.0,37900.0,39250.0,47750.0,47800.0,47800.0,47800.0,47800.0,47800.0,47850.0,47850.0,47900.0,47900.0,47900.0,47550.0,47550.0,47550.0,47600.0,46500.0,46300.0,46800.0,46750.0,46850.0,46950.0,46900.0,47250.0,47300.0,47500.0,47500.0,47200.0,47300.0,47400.0,47400.0,47300.0,47150.0,47350.0,47250.0,47550.0,47600.0,47100.0,47700.0,47700.0,47700.0,47850.0,47850.0,47750.0,47700.0,47800.0,47800.0,49100.0,49600.0,50100.0,49750.0,47850.0,48000.0,48000.0,47800.0,47550.0,48850.0,48300.0,48000.0,48250.0,48400.0,48250.0,47700.0,48000.0,49100.0,48150.0,48500.0,48450.0,48350.0,48600.0,48500.0,48750.0,47500.0,48200.0,48300.0,48050.0,47650.0,47350.0,47600.0,47100.0,47600.0,48850.0,49050.0,49950.0,49200.0,49900.0,49500.0,50800.0,50900.0,51900.0,51500.0,52000.0,51900.0,50900.0,50000.0,50600.0,52800.0,55100.0,51300.0,50700.0,51800.0,50300.0,48500.0,45050.0,43250.0,44350.0,44950.0,45400.0,43500.0,42050.0,42100.0,40650.0,41800.0,43150.0,43750.0,40650.0,40500.0,41700.0,42000.0,43700.0,44200.0,43900.0,44150.0,42550.0,41500.0,40950.0,39700.0,39250.0,40000.0,38100.0,38650.0,40100.0,40400.0,38750.0,40100.0,41150.0,41250.0,39650.0,38200.0,39150.0,40300.0,39900.0,38950.0,38700.0,37400.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0],"close":[36300.0,35950.0,35600.0,35500.0,35400.0,35150.0,35200.0,35600.0,35200.0,36400.0,35550.0,35700.0,35300.0,35350.0,34650.0,34000.0,34850.0,34850.0,34450.0,34500.0,34650.0,34700.0,34750.0,34750.0,34650.0,34550.0,34200.0,33300.0,32400.0,31700.0,31950.0,31950.0,32000.0,32000.0,31900.0,32800.0,32600.0,33450.0,33150.0,32500.0,31500.0,30950.0,31300.0,30700.0,30100.0,30150.0,29200.0,30500.0,31050.0,31350.0,31400.0,31300.0,31250.0,32500.0,31800.0,32000.0,39550.0,38700.0,39050.0,38000.0,36000.0,33800.0,33700.0,34200.0,33900.0,36450.0,35100.0,34450.0,34450.0,33950.0,33800.0,34600.0,34000.0,34250.0,32550.0,32850.0,32800.0,32250.0,31900.0,31000.0,31500.0,31900.0,31600.0,30800.0,30800.0,30900.0,30750.0,30700.0,31150.0,31650.0,31300.0,31650.0,31700.0,31850.0,31900.0,31850.0,31850.0,31750.0,31000.0,30650.0,31300.0,31400.0,31600.0,31900.0,31750.0,31800.0,31300.0,31500.0,31500.0,31350.0,31500.0,32100.0,33000.0,32350.0,31500.0,31450.0,31200.0,31000.0,29400.0,29900.0,29750.0,29550.0,30400.0,29550.0,29700.0,28600.0,29850.0,29950.0,30150.0,30550.0,30350.0,30800.0,30800.0,30800.0,31250.0,31450.0,31900.0,32150.0,32100.0,32150.0,32050.0,31850.0,31800.0,32050.0,32600.0,33400.0,33400.0,33400.0,33950.0,33350.0,33200.0,33300.0,33500.0,33750.0,33700.0,33400.0,34450.0,34900.0,35000.0,35000.0,34700.0,35500.0,36350.0,36550.0,36250.0,36550.0,35900.0,35300.0,35550.0,35550.0,35500.0,36650.0,40000.0,42200.0,42000.0,40950.0,39600.0,39000.0,39200.0,39700.0,39950.0,40000.0,39750.0,40200.0,40300.0,41900.0,42300.0,42450.0,42800.0,42500.0,42100.0,41950.0,41200.0,41350.0,40150.0,39300.0,39000.0,39100.0,37800.0,37650.0,37850.0,38050.0,37000.0,36850.0,36800.0,36800.0,37000.0,37600.0,39400.0,37900.0,37250.0,36800.0,37550.0,37100.0,36850.0,40050.0,39800.0,40500.0,42200.0,43200.0,43500.0,41000.0,40150.0,40000.0,39950.0,40500.0,42200.0,41500.0,42800.0,41850.0,40850.0,42100.0,42200.0,41300.0,40800.0,41450.0,43000.0,43200.0,41950.0,41600.0,41600.0,42600.0,40300.0,37950.0,38050.0,36700.0,37150.0,36350.0,37000.0,37300.0,36850.0,38250.0,37550.0,37950.0,37950.0,37850.0,37300.0,37150.0,36450.0,35600.0,35300.0,36000.0,36250.0,36800.0,37100.0,37300.0,38650.0,38750.0,39850.0,40050.0,42350.0,40900.0,39750.0,40200.0,42000.0,41900.0,41100.0,40750.0,40400.0,39450.0,40250.0,37850.0,38450.0,38550.0,37800.0,37800.0,37500.0,37600.0,37850.0,40600.0,40100.0,47800.0,47900.0,47850.0,47850.0,47800.0,47850.0,47900.0,47900.0,47900.0,47900.0,47900.0,47750.0,47600.0,47700.0,47650.0,46500.0,47000.0,46900.0,47200.0,47200.0,47000.0,47300.0,47550.0,47600.0,47700.0,47600.0,47500.0,47400.0,47500.0,47500.0,47600.0,47400.0,47350.0,47500.0,47900.0,47750.0,47300.0,47900.0,48000.0,47900.0,48050.0,47950.0,47850.0,47750.0,48000.0,49300.0,49900.0,52000.0,51900.0,50300.0,47900.0,48300.0,48350.0,47900.0,47950.0,50000.0,48850.0,48250.0,48600.0,48500.0,48250.0,48450.0,50300.0,49150.0,48550.0,49200.0,48850.0,49350.0,49150.0,48700.0,48750.0,48700.0,48500.0,48650.0,48200.0,47950.0,47800.0,48100.0,47500.0,49300.0,49050.0,50700.0,50800.0,50900.0,50200.0,50800.0,51100.0,51500.0,52500.0,52400.0,52800.0,52300.0,51600.0,50600.0,52800.0,56400.0,56300.0,52000.0,51600.0,56700.0,51000.0,51000.0,45650.0,44500.0,48050.0,45700.0,46800.0,43900.0,42900.0,42800.0,43950.0,43050.0,46300.0,44750.0,40650.0,43150.0,43150.0,44200.0,43850.0,44550.0,44700.0,44200.0,43200.0,42000.0,40950.0,40050.0,40500.0,40000.0,38950.0,41550.0,40450.0,40450.0,41500.0,40650.0,41600.0,42200.0,40000.0,39000.0,40300.0,42000.0,39900.0,38950.0,39100.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0],"volume":[3898.0,2177.0,1264.0,1306.0,762.0,2679.0,2169.0,1718.0,1993.0,4923.0,3129.0,2217.0,1051.0,2838.0,3787.0,2832.0,2921.0,2769.0,1564.0,900.0,503.0,1741.0,2717.0,3339.0,4908.0,1837.0,3861.0,9207.0,3708.0,6029.0,4304.0,12532.0,4626.0,2745.0,4139.0,10349.0,2106.0,5960.0,1742.0,7854.0,15453.0,4316.0,2922.0,6567.0,16495.0,7025.0,7499.0,6278.0,1722.0,2707.0,1092.0,2957.0,1609.0,53845.0,8388.0,5371.0,1252896.0,2306464.0,298723.0,707967.0,92537.0,79266.0,47020.0,33732.0,34223.0,548481.0,96324.0,43527.0,32309.0,25480.0,20551.0,21340.0,12031.0,18981.0,37823.0,23610.0,17786.0,22941.0,14217.0,15691.0,6656.0,9622.0,6842.0,21272.0,10575.0,13579.0,15569.0,10386.0,7333.0,6455.0,8706.0,8776.0,11863.0,13000.0,8948.0,6159.0,9656.0,6541.0,11713.0,8518.0,29168.0,6544.0,16728.0,11232.0,8903.0,5390.0,7038.0,5637.0,5295.0,5744.0,4100.0,10956.0,15305.0,6427.0,8549.0,6046.0,12226.0,18062.0,20140.0,11584.0,4439.0,7238.0,6265.0,12165.0,5770.0,16287.0,7294.0,5498.0,3339.0,4874.0,7248.0,7719.0,6129.0,4635.0,9160.0,20772.0,133192.0,16669.0,11222.0,9797.0,17649.0,3892.0,2566.0,5650.0,12138.0,25476.0,5956.0,9764.0,17330.0,10000.0,8643.0,7748.0,5700.0,14178.0,17692.0,3343.0,19009.0,22814.0,7132.0,15878.0,6346.0,20599.0,23593.0,37681.0,12766.0,10807.0,10086.0,14671.0,11067.0,8525.0,13208.0,56367.0,157528.0,68674.0,28745.0,31971.0,29237.0,8411.0,6962.0,7134.0,6626.0,9145.0,12897.0,6152.0,6869.0,18274.0,10526.0,10813.0,32679.0,7807.0,9442.0,7305.0,5172.0,6562.0,12259.0,10027.0,10745.0,7593.0,10961.0,6167.0,4298.0,6152.0,7168.0,14404.0,6948.0,4165.0,5376.0,8109.0,24853.0,9947.0,12150.0,8085.0,13946.0,6476.0,10779.0,49455.0,10620.0,11952.0,36286.0,41169.0,19214.0,94099.0,16692.0,11234.0,8826.0,17131.0,21822.0,7961.0,21239.0,7578.0,7208.0,8123.0,9024.0,7350.0,5418.0,12124.0,40145.0,14542.0,9390.0,12006.0,9307.0,10405.0,20472.0,45797.0,20780.0,25385.0,19784.0,21148.0,9179.0,10020.0,6992.0,37229.0,10498.0,4470.0,3710.0,7092.0,11189.0,15601.0,19207.0,26284.0,11680.0,9696.0,8716.0,21960.0,7848.0,17486.0,28201.0,14250.0,17759.0,19708.0,66733.0,28404.0,11481.0,9406.0,14910.0,8376.0,9676.0,5259.0,10663.0,11747.0,22886.0,22433.0,10992.0,11335.0,14895.0,4825.0,10616.0,10907.0,7864.0,53664.0,349157.0,347613.0,146414.0,39174.0,28295.0,89353.0,33221.0,38824.0,40432.0,11277.0,28727.0,55603.0,28299.0,97357.0,26535.0,18446.0,54372.0,14835.0,7783.0,11786.0,9049.0,4193.0,5535.0,22078.0,17562.0,4285.0,4988.0,6390.0,4204.0,20770.0,6458.0,5742.0,6657.0,6490.0,4835.0,7434.0,16094.0,5841.0,18261.0,5957.0,1993.0,10795.0,2431.0,5245.0,10078.0,16088.0,12579.0,13826.0,19755.0,13730.0,20261.0,19226.0,4437.0,3366.0,2736.0,3960.0,102427.0,12002.0,8711.0,2245.0,2898.0,4549.0,4977.0,26887.0,7242.0,6753.0,4920.0,3551.0,2425.0,3295.0,5007.0,2216.0,9513.0,8860.0,3667.0,1752.0,2232.0,3045.0,1921.0,3542.0,6751.0,4101.0,20733.0,5856.0,3771.0,2392.0,3053.0,2815.0,3612.0,8267.0,3476.0,4885.0,3457.0,13017.0,7091.0,9943.0,34747.0,7501.0,29520.0,9878.0,31918.0,21368.0,6543.0,16880.0,7685.0,81682.0,97956.0,22649.0,19725.0,5841.0,7852.0,8923.0,4812.0,13166.0,16247.0,12783.0,8295.0,5870.0,4438.0,6995.0,3004.0,5446.0,1670.0,1714.0,5069.0,1806.0,4457.0,2268.0,3367.0,1601.0,2222.0,589.0,1240.0,4434.0,1149.0,870.0,847.0,2636.0,4104.0,1534.0,3794.0,1741.0,3493.0,5458.0,2402.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ma5":[null,null,null,null,35750.0,35520.0,35370.0,35370.0,35310.0,35510.0,35590.0,35690.0,35630.0,35660.0,35310.0,35000.0,34830.0,34740.0,34560.0,34530.0,34660.0,34630.0,34610.0,34670.0,34700.0,34680.0,34580.0,34290.0,33820.0,33230.0,32710.0,32260.0,32000.0,31920.0,31960.0,32130.0,32260.0,32550.0,32780.0,32900.0,32640.0,32310.0,31880.0,31390.0,30910.0,30640.0,30290.0,30130.0,30200.0,30450.0,30700.0,31120.0,31270.0,31560.0,31650.0,31770.0,33420.0,34910.0,36220.0,37460.0,38260.0,37110.0,36110.0,35140.0,34320.0,34410.0,34670.0,34820.0,34870.0,34880.0,34350.0,34250.0,34160.0,34120.0,33840.0,33650.0,33290.0,32940.0,32470.0,32160.0,31890.0,31710.0,31580.0,31360.0,31320.0,31200.0,30970.0,30790.0,30860.0,31030.0,31110.0,31290.0,31490.0,31630.0,31680.0,31790.0,31830.0,31840.0,31670.0,31420.0,31310.0,31220.0,31190.0,31370.0,31590.0,31690.0,31670.0,31650.0,31570.0,31490.0,31430.0,31590.0,31890.0,32060.0,32090.0,32080.0,31900.0,31500.0,30910.0,30590.0,30250.0,29920.0,29800.0,29830.0,29790.0,29560.0,29620.0,29530.0,29650.0,29820.0,30170.0,30360.0,30530.0,30660.0,30800.0,31020.0,31240.0,31510.0,31770.0,31950.0,32070.0,32060.0,31990.0,31980.0,32070.0,32340.0,32650.0,32970.0,33350.0,33500.0,33460.0,33440.0,33460.0,33420.0,33490.0,33530.0,33760.0,34040.0,34290.0,34550.0,34810.0,35020.0,35310.0,35620.0,35870.0,36240.0,36320.0,36110.0,35910.0,35770.0,35560.0,35710.0,36650.0,37980.0,39270.0,40360.0,40950.0,40750.0,40150.0,39690.0,39490.0,39570.0,39720.0,39920.0,40040.0,40430.0,40890.0,41430.0,41950.0,42390.0,42430.0,42360.0,42110.0,41820.0,41350.0,40790.0,40200.0,39780.0,39070.0,38570.0,38280.0,38090.0,37670.0,37480.0,37310.0,37100.0,36890.0,37010.0,37520.0,37740.0,37830.0,37790.0,37780.0,37320.0,37110.0,37670.0,38270.0,38860.0,39880.0,41150.0,41840.0,42080.0,42010.0,41570.0,40920.0,40320.0,40560.0,40830.0,41390.0,41770.0,41840.0,41820.0,41960.0,41660.0,41450.0,41570.0,41750.0,41950.0,42080.0,42240.0,42270.0,42190.0,41610.0,40810.0,40100.0,39120.0,38030.0,37240.0,37050.0,36900.0,36930.0,37150.0,37390.0,37580.0,37710.0,37910.0,37720.0,37640.0,37340.0,36870.0,36360.0,36100.0,35920.0,35990.0,36290.0,36690.0,37220.0,37720.0,38330.0,38920.0,39930.0,40380.0,40580.0,40650.0,41040.0,40950.0,40990.0,41190.0,41230.0,40720.0,40390.0,39740.0,39280.0,38910.0,38580.0,38090.0,38020.0,37850.0,37710.0,38270.0,38730.0,40790.0,42850.0,44850.0,46300.0,47840.0,47850.0,47850.0,47860.0,47870.0,47890.0,47900.0,47870.0,47810.0,47770.0,47720.0,47440.0,47290.0,47150.0,47050.0,46960.0,47060.0,47120.0,47250.0,47330.0,47430.0,47550.0,47590.0,47560.0,47540.0,47500.0,47500.0,47480.0,47470.0,47470.0,47550.0,47580.0,47560.0,47670.0,47770.0,47770.0,47830.0,47960.0,47950.0,47900.0,47920.0,48170.0,48560.0,49390.0,50220.0,50680.0,50400.0,50080.0,49350.0,48550.0,48080.0,48500.0,48610.0,48590.0,48730.0,48840.0,48490.0,48410.0,48820.0,48930.0,48940.0,49130.0,49210.0,49020.0,49020.0,49050.0,48960.0,48930.0,48760.0,48660.0,48560.0,48400.0,48220.0,48140.0,47910.0,48130.0,48350.0,48930.0,49470.0,50150.0,50330.0,50680.0,50760.0,50900.0,51220.0,51660.0,52060.0,52300.0,52320.0,51940.0,52020.0,52740.0,53540.0,53620.0,53820.0,54600.0,53520.0,52460.0,51190.0,49770.0,48040.0,46980.0,46140.0,45790.0,45470.0,44420.0,44070.0,43320.0,43800.0,44170.0,43740.0,43580.0,43600.0,43180.0,43000.0,43780.0,44090.0,44300.0,44100.0,43730.0,43010.0,42080.0,41340.0,40700.0,40090.0,40210.0,40290.0,40280.0,40580.0,40920.0,40930.0,41280.0,41190.0,40690.0,40620.0,40700.0,40240.0,40030.0,40050.0,39620.0,38850.0,38500.0,38340.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0,38150.0],"ma20":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,35275.0,35192.0,35130.0,35088.0,35050.0,35012.0,34982.0,34932.0,34818.0,34678.0,34442.0,34262.0,34075.0,33910.0,33742.0,33605.0,33545.0,33432.0,33362.0,33298.0,33198.0,33040.0,32852.0,32680.0,32478.0,32250.0,32030.0,31780.0,31640.0,31572.0,31555.0,31528.0,31495.0,31458.0,31482.0,31478.0,31438.0,31785.0,32048.0,32342.0,32618.0,32842.0,32985.0,33105.0,33280.0,33470.0,33785.0,34080.0,34278.0,34448.0,34578.0,34698.0,34862.0,35000.0,35088.0,35125.0,35168.0,34830.0,34508.0,34150.0,33800.0,33575.0,33480.0,33375.0,33205.0,33050.0,32772.0,32555.0,32368.0,32202.0,32088.0,31962.0,31815.0,31700.0,31580.0,31548.0,31498.0,31450.0,31425.0,31380.0,31362.0,31352.0,31328.0,31328.0,31382.0,31430.0,31475.0,31502.0,31542.0,31560.0,31545.0,31555.0,31578.0,31642.0,31668.0,31648.0,31628.0,31595.0,31558.0,31478.0,31440.0,31362.0,31270.0,31210.0,31092.0,30990.0,30830.0,30758.0,30680.0,30612.0,30572.0,30515.0,30450.0,30340.0,30262.0,30250.0,30250.0,30285.0,30342.0,30478.0,30590.0,30705.0,30820.0,30890.0,31015.0,31160.0,31400.0,31578.0,31750.0,31940.0,32080.0,32222.0,32348.0,32482.0,32630.0,32752.0,32850.0,32978.0,33115.0,33260.0,33402.0,33535.0,33718.0,33945.0,34170.0,34352.0,34510.0,34635.0,34730.0,34810.0,34920.0,35035.0,35202.0,35528.0,35950.0,36365.0,36742.0,37000.0,37205.0,37415.0,37650.0,37912.0,38138.0,38308.0,38490.0,38692.0,38960.0,39280.0,39638.0,40000.0,40348.0,40678.0,40942.0,41002.0,40960.0,40868.0,40785.0,40755.0,40760.0,40690.0,40588.0,40482.0,40385.0,40248.0,40080.0,39905.0,39650.0,39385.0,39142.0,38972.0,38742.0,38500.0,38242.0,38060.0,37848.0,37682.0,37720.0,37760.0,37830.0,38050.0,38328.0,38610.0,38758.0,38915.0,39072.0,39230.0,39415.0,39675.0,39870.0,40040.0,40238.0,40418.0,40682.0,40915.0,41125.0,41322.0,41392.0,41552.0,41688.0,41675.0,41595.0,41500.0,41580.0,41588.0,41485.0,41390.0,41200.0,40948.0,40690.0,40400.0,40172.0,39972.0,39780.0,39548.0,39380.0,39238.0,39058.0,38772.0,38470.0,38195.0,37895.0,37580.0,37250.0,37048.0,36990.0,36942.0,36972.0,37048.0,37168.0,37310.0,37448.0,37722.0,37855.0,37965.0,38078.0,38280.0,38482.0,38672.0,38852.0,39050.0,39242.0,39490.0,39582.0,39692.0,39780.0,39815.0,39840.0,39782.0,39725.0,39625.0,39652.0,39540.0,39885.0,40292.0,40675.0,40968.0,41262.0,41600.0,41958.0,42332.0,42755.0,43138.0,43640.0,44105.0,44558.0,45052.0,45545.0,45995.0,46465.0,46918.0,47248.0,47602.0,47562.0,47532.0,47518.0,47505.0,47500.0,47488.0,47468.0,47442.0,47422.0,47402.0,47388.0,47370.0,47358.0,47348.0,47360.0,47422.0,47438.0,47488.0,47528.0,47562.0,47615.0,47648.0,47662.0,47670.0,47685.0,47770.0,47890.0,48120.0,48340.0,48480.0,48495.0,48540.0,48590.0,48610.0,48612.0,48725.0,48802.0,48820.0,48850.0,48880.0,48890.0,48915.0,49038.0,49108.0,49135.0,49130.0,49078.0,48945.0,48808.0,48728.0,48770.0,48790.0,48798.0,48835.0,48848.0,48745.0,48692.0,48685.0,48630.0,48670.0,48710.0,48822.0,48848.0,48935.0,49018.0,49098.0,49210.0,49318.0,49485.0,49670.0,49872.0,50052.0,50208.0,50305.0,50535.0,50958.0,51382.0,51578.0,51782.0,52152.0,52250.0,52265.0,52008.0,51688.0,51580.0,51325.0,51110.0,50730.0,50250.0,49770.0,49328.0,48865.0,48600.0,48308.0,47700.0,47038.0,46380.0,45990.0,45602.0,44995.0,44680.0,44340.0,44218.0,44092.0,43738.0,43455.0,43140.0,42945.0,42748.0,42685.0,42510.0,42380.0,42140.0,41935.0,41982.0,41935.0,41778.0,41518.0,41340.0,41212.0,40972.0,40710.0,40505.0,40312.0,40172.0,40078.0,39960.0,39868.0,39828.0,39658.0,39542.0,39428.0,39260.0,39135.0,38962.0,38760.0,38668.0,38625.0,38518.0,38325.0],"ma60":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,33697.0,33692.0,33656.0,33624.0,33602.0,33578.0,33599.0,33598.0,33578.0,33566.0,33525.0,33496.0,33478.0,33456.0,33438.0,33402.0,33383.0,33349.0,33306.0,33263.0,33205.0,33152.0,33106.0,33053.0,32988.0,32923.0,32862.0,32805.0,32762.0,32741.0,32740.0,32729.0,32724.0,32719.0,32717.0,32717.0,32701.0,32688.0,32660.0,32624.0,32593.0,32590.0,32598.0,32602.0,32622.0,32650.0,32678.0,32712.0,32729.0,32737.0,32737.0,32738.0,32752.0,32781.0,32778.0,32773.0,32764.0,32625.0,32497.0,32336.0,32201.0,32097.0,32026.0,31971.0,31893.0,31823.0,31692.0,31605.0,31530.0,31458.0,31402.0,31344.0,31281.0,31228.0,31170.0,31148.0,31125.0,31110.0,31108.0,31112.0,31131.0,31140.0,31139.0,31142.0,31163.0,31193.0,31235.0,31279.0,31324.0,31371.0,31399.0,31431.0,31458.0,31488.0,31520.0,31550.0,31576.0,31619.0,31672.0,31738.0,31811.0,31868.0,31936.0,32015.0,32092.0,32168.0,32247.0,32323.0,32387.0,32454.0,32524.0,32591.0,32667.0,32783.0,32948.0,33122.0,33281.0,33421.0,33554.0,33718.0,33881.0,34051.0,34225.0,34381.0,34558.0,34735.0,34957.0,35164.0,35372.0,35583.0,35782.0,35978.0,36164.0,36338.0,36513.0,36662.0,36792.0,36911.0,37027.0,37122.0,37213.0,37310.0,37413.0,37500.0,37580.0,37650.0,37707.0,37767.0,37837.0,37928.0,38003.0,38071.0,38129.0,38197.0,38252.0,38305.0,38416.0,38505.0,38598.0,38718.0,38855.0,39002.0,39093.0,39157.0,39214.0,39276.0,39342.0,39447.0,39550.0,39671.0,39776.0,39865.0,39956.0,39992.0,39978.0,39958.0,39966.0,40022.0,40092.0,40138.0,40170.0,40198.0,40241.0,40250.0,40212.0,40175.0,40088.0,40002.0,39901.0,39804.0,39718.0,39630.0,39568.0,39508.0,39451.0,39414.0,39390.0,39362.0,39329.0,39307.0,39272.0,39230.0,39196.0,39183.0,39182.0,39188.0,39196.0,39223.0,39242.0,39250.0,39286.0,39371.0,39439.0,39476.0,39528.0,39613.0,39644.0,39666.0,39670.0,39640.0,39578.0,39523.0,39471.0,39442.0,39418.0,39382.0,39338.0,39259.0,39194.0,39112.0,39091.0,39078.0,39173.0,39268.0,39378.0,39495.0,39601.0,39682.0,39760.0,39859.0,39964.0,40069.0,40158.0,40282.0,40442.0,40603.0,40786.0,40942.0,41119.0,41284.0,41449.0,41622.0,41768.0,41930.0,42090.0,42251.0,42415.0,42587.0,42759.0,42942.0,43140.0,43343.0,43537.0,43722.0,43898.0,44072.0,44248.0,44400.0,44542.0,44677.0,44809.0,44902.0,45021.0,45158.0,45285.0,45381.0,45482.0,45619.0,45772.0,45965.0,46172.0,46340.0,46508.0,46672.0,46835.0,47003.0,47172.0,47381.0,47568.0,47742.0,47875.0,48015.0,48022.0,48032.0,48072.0,48094.0,48107.0,48129.0,48145.0,48169.0,48190.0,48203.0,48218.0,48233.0,48248.0,48264.0,48273.0,48298.0,48311.0,48331.0,48336.0,48371.0,48405.0,48462.0,48516.0,48571.0,48612.0,48666.0,48726.0,48794.0,48878.0,48959.0,49046.0,49128.0,49198.0,49250.0,49332.0,49476.0,49626.0,49694.0,49754.0,49901.0,49950.0,50001.0,49964.0,49910.0,49911.0,49851.0,49799.0,49664.0,49514.0,49389.0,49323.0,49236.0,49202.0,49149.0,49028.0,48913.0,48818.0,48751.0,48672.0,48606.0,48547.0,48476.0,48358.0,48238.0,48112.0,47959.0,47820.0,47664.0,47494.0,47375.0,47237.0,47099.0,46982.0,46849.0,46739.0,46643.0,46513.0,46362.0,46242.0,46120.0,45968.0,45772.0,45577.0,45364.0,45163.0,44952.0,44737.0,44514.0,44275.0,44038.0,43793.0,43558.0,43333.0,43126.0,42882.0,42578.0,42275.0,42044.0,41820.0,41511.0],"ma120":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,32949.0,32894.0,32841.0,32798.0,32748.0,32700.0,32646.0,32601.0,32554.0,32512.0,32463.0,32420.0,32379.0,32342.0,32304.0,32275.0,32254.0,32230.0,32207.0,32188.0,32168.0,32146.0,32122.0,32098.0,32075.0,32058.0,32049.0,32042.0,32043.0,32056.0,32070.0,32080.0,32091.0,32104.0,32118.0,32133.0,32138.0,32154.0,32166.0,32181.0,32202.0,32229.0,32267.0,32309.0,32358.0,32409.0,32462.0,32518.0,32558.0,32595.0,32630.0,32665.0,32709.0,32782.0,32863.0,32948.0,33022.0,33023.0,33025.0,33027.0,33041.0,33074.0,33125.0,33176.0,33226.0,33279.0,33325.0,33385.0,33451.0,33521.0,33592.0,33661.0,33722.0,33782.0,33842.0,33905.0,33959.0,34010.0,34068.0,34117.0,34172.0,34225.0,34276.0,34321.0,34372.0,34422.0,34471.0,34523.0,34580.0,34649.0,34701.0,34751.0,34794.0,34842.0,34886.0,34928.0,34996.0,35062.0,35135.0,35228.0,35333.0,35435.0,35515.0,35586.0,35653.0,35722.0,35794.0,35885.0,35968.0,36062.0,36150.0,36228.0,36311.0,36388.0,36462.0,36540.0,36623.0,36722.0,36823.0,36928.0,37025.0,37124.0,37233.0,37315.0,37385.0,37455.0,37522.0,37583.0,37637.0,37694.0,37750.0,37804.0,37866.0,37922.0,37982.0,38038.0,38091.0,38136.0,38178.0,38214.0,38243.0,38270.0,38305.0,38342.0,38381.0,38419.0,38451.0,38495.0,38540.0,38589.0,38645.0,38721.0,38784.0,38836.0,38890.0,38959.0,39030.0,39085.0,39134.0,39179.0,39216.0,39262.0,39282.0,39300.0,39316.0,39329.0,39340.0,39353.0,39372.0,39391.0,39433.0,39472.0,39565.0,39630.0,39678.0,39726.0,39783.0,39852.0,39926.0,39999.0,40067.0,40133.0,40199.0,40266.0,40328.0,40389.0,40437.0,40472.0,40510.0,40544.0,40583.0,40626.0,40668.0,40719.0,40770.0,40832.0,40902.0,40974.0,41044.0,41124.0,41206.0,41287.0,41366.0,41453.0,41540.0,41630.0,41722.0,41812.0,41892.0,41963.0,42048.0,42136.0,42230.0,42317.0,42406.0,42497.0,42563.0,42642.0,42721.0,42802.0,42875.0,42932.0,42989.0,43057.0,43127.0,43193.0,43255.0,43320.0,43381.0,43427.0,43483.0,43547.0,43598.0,43650.0,43725.0,43795.0,43854.0,43905.0,43952.0,44014.0,44077.0,44136.0,44188.0,44258.0,44345.0,44434.0,44530.0,44620.0,44715.0,44808.0,44892.0,44996.0,45086.0,45196.0,45303.0,45411.0,45514.0,45626.0,45742.0,45868.0,46009.0,46151.0,46291.0,46425.0,46548.0,46661.0,46790.0,46938.0,47084.0,47185.0,47282.0,47401.0,47485.0,47579.0,47625.0,47645.0,47697.0,47735.0,47785.0,47815.0,47843.0,47865.0,47915.0,47954.0,48018.0,48076.0,48100.0,48147.0,48193.0,48246.0,48273.0,48310.0,48285.0,48254.0,48215.0,48166.0,48109.0,48044.0,47982.0,47917.0,47842.0,47789.0,47727.0,47666.0,47615.0,47557.0,47506.0,47470.0,47412.0,47346.0,47289.0,47245.0,47186.0,47117.0,47046.0,46968.0,46888.0,46809.0,46731.0,46654.0,46576.0,46498.0,46420.0,46342.0,46266.0,46188.0,46107.0,46027.0,45950.0,45869.0,45787.0,45706.0],"bbu":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,36458.0,36306.0,36206.0,36153.0,36108.0,36071.0,36058.0,36055.0,36102.0,36324.0,36358.0,36393.0,36323.0,36256.0,36132.0,36084.0,36041.0,35886.0,35728.0,35611.0,35467.0,35322.0,35174.0,34923.0,34667.0,34435.0,34128.0,33974.0,33785.0,33702.0,33686.0,33652.0,33612.0,33564.0,33626.0,33617.0,33506.0,35870.0,37089.0,38228.0,39000.0,39367.0,39462.0,39542.0,39635.0,39659.0,39907.0,39848.0,39807.0,39775.0,39720.0,39646.0,39561.0,39420.0,39373.0,39307.0,39237.0,38489.0,37870.0,36984.0,36361.0,36114.0,36119.0,36135.0,36153.0,36157.0,35594.0,35294.0,35076.0,34782.0,34547.0,34313.0,33832.0,33450.0,32887.0,32787.0,32595.0,32389.0,32302.0,32247.0,32273.0,32261.0,32201.0,32201.0,32255.0,32273.0,32296.0,32259.0,32204.0,32197.0,32187.0,32187.0,32252.0,32559.0,32631.0,32608.0,32587.0,32566.0,32559.0,32836.0,32924.0,33019.0,33105.0,33076.0,33063.0,33025.0,33078.0,33033.0,32955.0,32866.0,32800.0,32703.0,32520.0,32061.0,31736.0,31685.0,31685.0,31840.0,32074.0,32312.0,32541.0,32715.0,32816.0,32920.0,33007.0,33170.0,33271.0,33500.0,33676.0,33946.0,34069.0,34100.0,34162.0,34216.0,34265.0,34321.0,34322.0,34538.0,34836.0,35099.0,35315.0,35422.0,35623.0,35964.0,36294.0,36532.0,36841.0,36983.0,37024.0,37101.0,37130.0,37110.0,37230.0,38305.0,39858.0,40936.0,41514.0,41805.0,41983.0,42156.0,42355.0,42515.0,42686.0,42830.0,43008.0,43154.0,43516.0,43830.0,44001.0,44144.0,44086.0,43752.0,43443.0,43467.0,43369.0,43252.0,43265.0,43305.0,43296.0,43461.0,43635.0,43748.0,43814.0,43975.0,44092.0,44161.0,44007.0,43710.0,43293.0,42774.0,42203.0,41652.0,41047.0,40526.0,39827.0,39400.0,39602.0,39778.0,40109.0,41020.0,42040.0,42943.0,43203.0,43323.0,43399.0,43442.0,43507.0,43781.0,43933.0,44291.0,44439.0,44394.0,44354.0,44345.0,44075.0,43539.0,43531.0,43669.0,43862.0,43841.0,43645.0,43354.0,43479.0,43465.0,43857.0,44124.0,44602.0,44742.0,44968.0,44849.0,44765.0,44773.0,44533.0,44258.0,44068.0,43917.0,43659.0,43058.0,42291.0,41758.0,41266.0,40673.0,39392.0,38710.0,38603.0,38482.0,38515.0,38755.0,38995.0,39476.0,39921.0,40971.0,41383.0,41584.0,41825.0,42397.0,42884.0,43180.0,43390.0,43495.0,43397.0,43246.0,43072.0,42881.0,42733.0,42655.0,42599.0,42682.0,42747.0,42755.0,42806.0,42452.0,44498.0,46077.0,47330.0,48309.0,49182.0,50022.0,50801.0,51510.0,52139.0,52703.0,53097.0,53409.0,53614.0,53648.0,53529.0,53078.0,52414.0,51364.0,50619.0,48405.0,48401.0,48363.0,48336.0,48310.0,48299.0,48272.0,48229.0,48178.0,48128.0,48074.0,48027.0,47988.0,47966.0,47940.0,47987.0,47932.0,47913.0,47936.0,48008.0,48044.0,48068.0,48099.0,48120.0,48128.0,48165.0,48619.0,49138.0,50282.0,51035.0,51275.0,51274.0,51275.0,51273.0,51266.0,51266.0,51413.0,51410.0,51407.0,51412.0,51411.0,51409.0,51406.0,51548.0,51548.0,51537.0,51531.0,51455.0,50917.0,50247.0,49994.0,49978.0,49980.0,49978.0,49945.0,49922.0,49749.0,49776.0,49782.0,49843.0,49916.0,49950.0,50328.0,50463.0,50780.0,50932.0,51164.0,51448.0,51768.0,52298.0,52728.0,53186.0,53481.0,53621.0,53646.0,53898.0,54975.0,55756.0,55689.0,55444.0,56210.0,56093.0,56086.0,56767.0,57456.0,57532.0,57803.0,57882.0,58190.0,58396.0,58466.0,58259.0,58086.0,57796.0,57602.0,57323.0,55974.0,54379.0,53607.0,52816.0,50109.0,48988.0,47527.0,47382.0,47396.0,46780.0,46754.0,46302.0,46366.0,46586.0,46559.0,46455.0,46416.0,45765.0,45406.0,45408.0,45321.0,45215.0,44969.0,44656.0,44206.0,43549.0,42968.0,42557.0,42486.0,42518.0,42583.0,42593.0,42615.0,42650.0,42454.0,42388.0,42303.0,42021.0,41859.0,41468.0,40797.0,40638.0,40602.0,40347.0,39219.0],"bbm":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,35275.0,35192.0,35130.0,35088.0,35050.0,35012.0,34982.0,34932.0,34818.0,34678.0,34442.0,34262.0,34075.0,33910.0,33742.0,33605.0,33545.0,33432.0,33362.0,33298.0,33198.0,33040.0,32852.0,32680.0,32478.0,32250.0,32030.0,31780.0,31640.0,31572.0,31555.0,31528.0,31495.0,31458.0,31482.0,31478.0,31438.0,31785.0,32048.0,32342.0,32618.0,32842.0,32985.0,33105.0,33280.0,33470.0,33785.0,34080.0,34278.0,34448.0,34578.0,34698.0,34862.0,35000.0,35088.0,35125.0,35168.0,34830.0,34508.0,34150.0,33800.0,33575.0,33480.0,33375.0,33205.0,33050.0,32772.0,32555.0,32368.0,32202.0,32088.0,31962.0,31815.0,31700.0,31580.0,31548.0,31498.0,31450.0,31425.0,31380.0,31362.0,31352.0,31328.0,31328.0,31382.0,31430.0,31475.0,31502.0,31542.0,31560.0,31545.0,31555.0,31578.0,31642.0,31668.0,31648.0,31628.0,31595.0,31558.0,31478.0,31440.0,31362.0,31270.0,31210.0,31092.0,30990.0,30830.0,30758.0,30680.0,30612.0,30572.0,30515.0,30450.0,30340.0,30262.0,30250.0,30250.0,30285.0,30342.0,30478.0,30590.0,30705.0,30820.0,30890.0,31015.0,31160.0,31400.0,31578.0,31750.0,31940.0,32080.0,32222.0,32348.0,32482.0,32630.0,32752.0,32850.0,32978.0,33115.0,33260.0,33402.0,33535.0,33718.0,33945.0,34170.0,34352.0,34510.0,34635.0,34730.0,34810.0,34920.0,35035.0,35202.0,35528.0,35950.0,36365.0,36742.0,37000.0,37205.0,37415.0,37650.0,37912.0,38138.0,38308.0,38490.0,38692.0,38960.0,39280.0,39638.0,40000.0,40348.0,40678.0,40942.0,41002.0,40960.0,40868.0,40785.0,40755.0,40760.0,40690.0,40588.0,40482.0,40385.0,40248.0,40080.0,39905.0,39650.0,39385.0,39142.0,38972.0,38742.0,38500.0,38242.0,38060.0,37848.0,37682.0,37720.0,37760.0,37830.0,38050.0,38328.0,38610.0,38758.0,38915.0,39072.0,39230.0,39415.0,39675.0,39870.0,40040.0,40238.0,40418.0,40682.0,40915.0,41125.0,41322.0,41392.0,41552.0,41688.0,41675.0,41595.0,41500.0,41580.0,41588.0,41485.0,41390.0,41200.0,40948.0,40690.0,40400.0,40172.0,39972.0,39780.0,39548.0,39380.0,39238.0,39058.0,38772.0,38470.0,38195.0,37895.0,37580.0,37250.0,37048.0,36990.0,36942.0,36972.0,37048.0,37168.0,37310.0,37448.0,37722.0,37855.0,37965.0,38078.0,38280.0,38482.0,38672.0,38852.0,39050.0,39242.0,39490.0,39582.0,39692.0,39780.0,39815.0,39840.0,39782.0,39725.0,39625.0,39652.0,39540.0,39885.0,40292.0,40675.0,40968.0,41262.0,41600.0,41958.0,42332.0,42755.0,43138.0,43640.0,44105.0,44558.0,45052.0,45545.0,45995.0,46465.0,46918.0,47248.0,47602.0,47562.0,47532.0,47518.0,47505.0,47500.0,47488.0,47468.0,47442.0,47422.0,47402.0,47388.0,47370.0,47358.0,47348.0,47360.0,47422.0,47438.0,47488.0,47528.0,47562.0,47615.0,47648.0,47662.0,47670.0,47685.0,47770.0,47890.0,48120.0,48340.0,48480.0,48495.0,48540.0,48590.0,48610.0,48612.0,48725.0,48802.0,48820.0,48850.0,48880.0,48890.0,48915.0,49038.0,49108.0,49135.0,49130.0,49078.0,48945.0,48808.0,48728.0,48770.0,48790.0,48798.0,48835.0,48848.0,48745.0,48692.0,48685.0,48630.0,48670.0,48710.0,48822.0,48848.0,48935.0,49018.0,49098.0,49210.0,49318.0,49485.0,49670.0,49872.0,50052.0,50208.0,50305.0,50535.0,50958.0,51382.0,51578.0,51782.0,52152.0,52250.0,52265.0,52008.0,51688.0,51580.0,51325.0,51110.0,50730.0,50250.0,49770.0,49328.0,48865.0,48600.0,48308.0,47700.0,47038.0,46380.0,45990.0,45602.0,44995.0,44680.0,44340.0,44218.0,44092.0,43738.0,43455.0,43140.0,42945.0,42748.0,42685.0,42510.0,42380.0,42140.0,41935.0,41982.0,41935.0,41778.0,41518.0,41340.0,41212.0,40972.0,40710.0,40505.0,40312.0,40172.0,40078.0,39960.0,39868.0,39828.0,39658.0,39542.0,39428.0,39260.0,39135.0,38962.0,38760.0,38668.0,38625.0,38518.0,38325.0],"bbl":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34092.0,34079.0,34054.0,34022.0,33992.0,33954.0,33907.0,33810.0,33533.0,33031.0,32527.0,32132.0,31827.0,31564.0,31353.0,31126.0,31049.0,30979.0,30997.0,30984.0,30928.0,30758.0,30531.0,30437.0,30288.0,30065.0,29932.0,29586.0,29495.0,29443.0,29424.0,29403.0,29378.0,29351.0,29339.0,29338.0,29369.0,27700.0,27006.0,26457.0,26235.0,26318.0,26508.0,26668.0,26925.0,27281.0,27663.0,28312.0,28748.0,29120.0,29435.0,29749.0,30164.0,30580.0,30802.0,30943.0,31098.0,31171.0,31145.0,31316.0,31239.0,31036.0,30841.0,30615.0,30257.0,29943.0,29951.0,29816.0,29659.0,29623.0,29628.0,29612.0,29798.0,29950.0,30273.0,30308.0,30400.0,30511.0,30548.0,30513.0,30452.0,30444.0,30454.0,30454.0,30510.0,30587.0,30654.0,30746.0,30881.0,30923.0,30903.0,30923.0,30903.0,30726.0,30704.0,30687.0,30668.0,30624.0,30556.0,30119.0,29956.0,29706.0,29435.0,29344.0,29122.0,28955.0,28582.0,28482.0,28405.0,28359.0,28345.0,28327.0,28380.0,28619.0,28789.0,28815.0,28815.0,28730.0,28611.0,28643.0,28639.0,28695.0,28824.0,28860.0,29023.0,29150.0,29529.0,29655.0,29824.0,29934.0,30091.0,30345.0,30533.0,30749.0,30995.0,31184.0,31378.0,31417.0,31394.0,31421.0,31490.0,31648.0,31812.0,31926.0,32046.0,32173.0,32179.0,32287.0,32436.0,32519.0,32710.0,32960.0,33175.0,32750.0,32042.0,31794.0,31971.0,32195.0,32427.0,32674.0,32945.0,33310.0,33589.0,33785.0,33972.0,34231.0,34404.0,34730.0,35274.0,35856.0,36609.0,37603.0,38442.0,38538.0,38551.0,38483.0,38305.0,38205.0,38224.0,37919.0,37540.0,37217.0,36956.0,36520.0,36068.0,35649.0,35293.0,35060.0,34992.0,35171.0,35282.0,35348.0,35438.0,35594.0,35868.0,35965.0,35838.0,35742.0,35551.0,35080.0,34615.0,34277.0,34312.0,34507.0,34746.0,35018.0,35323.0,35569.0,35807.0,35789.0,36036.0,36441.0,37011.0,37485.0,38175.0,39106.0,39254.0,39436.0,39513.0,39509.0,39545.0,39646.0,39681.0,39710.0,39113.0,38656.0,37798.0,37153.0,36412.0,35951.0,35580.0,35172.0,35027.0,34837.0,34692.0,34558.0,34456.0,34487.0,34649.0,34632.0,34524.0,34487.0,35108.0,35385.0,35377.0,35403.0,35430.0,35340.0,35340.0,35144.0,34974.0,34474.0,34327.0,34346.0,34330.0,34163.0,34081.0,34165.0,34315.0,34605.0,35088.0,35734.0,36093.0,36504.0,36827.0,36975.0,37081.0,36883.0,36703.0,36495.0,36499.0,36628.0,35272.0,34508.0,34020.0,33626.0,33343.0,33178.0,33114.0,33155.0,33371.0,33572.0,34183.0,34801.0,35501.0,36457.0,37561.0,38912.0,40516.0,42471.0,43876.0,46800.0,46724.0,46702.0,46699.0,46700.0,46701.0,46703.0,46706.0,46707.0,46717.0,46731.0,46748.0,46752.0,46749.0,46755.0,46733.0,46913.0,46962.0,47039.0,47047.0,47081.0,47162.0,47196.0,47205.0,47212.0,47205.0,46921.0,46642.0,45958.0,45645.0,45685.0,45716.0,45805.0,45907.0,45954.0,45959.0,46037.0,46195.0,46233.0,46288.0,46349.0,46371.0,46424.0,46527.0,46667.0,46733.0,46729.0,46700.0,46973.0,47368.0,47461.0,47562.0,47600.0,47617.0,47725.0,47773.0,47741.0,47609.0,47588.0,47417.0,47424.0,47470.0,47317.0,47232.0,47090.0,47103.0,47031.0,46972.0,46867.0,46672.0,46612.0,46559.0,46624.0,46794.0,46964.0,47172.0,46940.0,47009.0,47466.0,48121.0,48095.0,48407.0,48444.0,47248.0,45919.0,45628.0,44847.0,44338.0,43270.0,42104.0,41074.0,40396.0,39644.0,39404.0,39013.0,38077.0,38101.0,38381.0,38373.0,38389.0,39881.0,40372.0,41153.0,41053.0,40789.0,40695.0,40156.0,39978.0,39524.0,38909.0,38811.0,38565.0,38344.0,38515.0,38464.0,38557.0,38549.0,38340.0,38066.0,38024.0,38219.0,38396.0,38452.0,38453.0,38139.0,37827.0,37572.0,37327.0,37120.0,37005.0,36861.0,36697.0,36552.0,36499.0,36411.0,36457.0,36723.0,36697.0,36648.0,36688.0,37431.0],"rsi":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,34.58,30.58,40.31,40.31,37.44,38.03,39.87,40.51,41.18,41.18,40.13,39.06,35.5,28.35,23.29,20.26,24.06,24.06,24.89,24.89,24.27,38.91,37.19,47.75,44.88,39.36,32.7,29.72,33.85,30.54,27.62,28.24,24.06,37.65,42.36,44.8,45.22,44.49,44.11,54.57,49.04,50.58,77.84,72.96,73.69,67.77,58.18,49.83,49.48,51.31,50.14,58.77,53.49,51.11,51.11,49.16,48.56,51.92,49.32,50.43,43.43,44.88,44.68,42.37,40.92,37.39,40.47,42.89,41.52,38.05,38.05,38.79,38.06,37.8,41.63,45.63,43.39,46.24,46.65,47.94,48.39,47.94,47.94,46.94,40.17,37.45,44.9,45.97,48.13,51.28,49.66,50.22,44.8,47.25,47.25,45.5,47.6,55.06,63.46,55.4,47.0,46.55,44.28,42.5,31.55,37.01,36.08,34.82,43.79,38.14,39.62,33.32,44.18,44.95,46.54,49.68,48.16,51.74,51.74,51.74,55.57,57.2,60.69,62.52,61.9,62.3,60.91,58.13,57.42,60.04,65.12,70.91,70.91,70.91,74.54,65.01,62.85,63.71,65.45,67.54,66.67,61.55,70.18,72.98,73.57,73.57,68.35,73.71,77.98,78.85,74.12,75.69,66.3,59.02,60.95,60.95,60.29,68.65,81.12,85.27,83.47,74.6,65.02,61.26,62.05,64.02,65.0,65.2,63.22,65.27,65.73,72.06,73.38,73.88,75.06,72.06,68.15,66.69,59.79,60.67,51.08,45.58,43.79,44.57,37.31,36.57,38.32,40.11,34.46,33.73,33.48,33.48,35.73,42.07,56.06,46.07,42.54,40.23,45.53,43.06,41.71,59.31,57.84,60.77,66.8,69.75,70.59,56.46,52.61,51.93,51.7,54.18,60.88,57.17,61.82,56.96,52.29,57.03,57.39,53.03,50.73,53.55,59.52,60.23,53.87,52.21,52.21,56.64,46.06,38.21,38.69,34.77,37.06,34.72,38.13,39.7,38.14,45.33,42.66,44.66,44.66,44.22,41.73,41.06,37.96,34.56,33.42,38.51,40.27,44.06,46.07,47.42,55.55,56.09,61.63,62.55,71.16,61.55,55.19,57.06,63.6,63.03,58.48,56.55,54.62,49.65,53.49,42.92,45.8,46.29,43.16,43.16,41.85,42.48,44.1,58.12,55.4,74.89,75.05,74.8,74.8,74.52,74.62,74.73,74.73,74.73,74.73,74.73,73.35,71.92,72.31,71.77,60.68,63.33,62.42,64.09,64.09,61.97,63.9,65.47,65.79,66.46,65.08,63.67,62.21,63.12,63.12,64.12,60.57,59.68,61.51,65.94,63.01,55.1,61.96,62.97,61.21,62.89,61.0,59.09,57.16,60.62,72.89,76.52,84.41,82.98,64.24,47.07,49.49,49.8,47.01,47.37,59.33,52.17,48.85,50.81,50.22,48.69,50.0,60.15,52.96,49.62,53.07,51.04,53.76,52.5,49.69,50.01,49.67,48.26,49.42,46.07,44.28,43.19,46.05,41.55,55.56,53.64,62.8,63.27,63.77,57.87,61.18,62.76,64.81,69.36,68.41,70.17,65.27,59.04,51.49,62.77,73.6,72.96,52.14,50.69,64.31,48.27,48.27,37.96,36.17,44.81,40.87,43.38,38.71,37.22,37.07,40.13,38.55,46.7,43.72,37.0,42.78,42.78,45.22,44.54,46.29,46.68,45.5,43.15,40.45,38.2,36.33,37.96,36.83,34.51,43.94,41.23,41.23,44.98,42.61,46.04,48.14,41.72,39.16,43.97,49.58,43.75,41.38,41.92,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46,39.46],"macd":[0.0,-27.9,-77.4,-123.3,-165.8,-217.1,-250.9,-242.6,-265.2,-184.2,-186.4,-174.1,-194.3,-204.0,-265.1,-361.8,-365.6,-364.5,-391.3,-403.9,-397.2,-383.4,-364.2,-345.1,-334.1,-329.7,-350.4,-434.4,-567.1,-720.4,-812.4,-875.2,-910.4,-927.7,-938.6,-864.6,-812.8,-695.1,-618.9,-604.0,-665.3,-749.5,-779.1,-841.2,-928.2,-981.7,-1088.3,-1055.7,-974.2,-875.4,-784.0,-711.4,-650.4,-495.5,-424.3,-347.8,318.5,769.0,1141.1,1335.9,1313.8,1105.9,922.5,808.2,685.5,785.0,746.3,655.6,577.1,469.1,367.2,347.0,279.3,243.1,76.3,-31.3,-119.3,-230.7,-343.3,-499.3,-576.1,-597.7,-631.8,-715.1,-772.2,-800.2,-824.9,-838.9,-804.4,-728.3,-688.4,-621.3,-557.6,-489.5,-426.5,-376.3,-332.6,-302.6,-335.5,-385.4,-368.2,-342.5,-302.6,-243.9,-207.1,-172.0,-182.3,-172.4,-162.7,-165.2,-153.3,-94.4,24.7,65.8,29.5,-3.3,-48.9,-100.0,-266.6,-354.1,-430.7,-501.7,-483.8,-532.1,-551.9,-648.8,-617.7,-578.3,-524.9,-445.1,-393.5,-312.7,-245.8,-190.6,-109.3,-28.4,71.2,168.4,238.6,294.9,327.7,333.6,330.5,344.3,395.0,494.0,566.0,616.0,691.9,695.7,678.8,665.8,663.9,674.9,671.8,637.7,687.6,754.7,806.6,838.2,829.4,876.8,971.8,1051.2,1077.4,1109.6,1070.3,979.5,917.1,857.8,797.6,833.0,1118.5,1505.0,1774.7,1881.9,1836.9,1732.8,1647.4,1601.6,1567.5,1526.8,1457.6,1422.7,1387.1,1471.1,1552.0,1609.6,1664.4,1664.4,1613.5,1543.3,1410.9,1303.0,1107.9,874.7,658.0,488.7,246.8,42.5,-102.1,-198.2,-355.1,-485.9,-586.8,-659.2,-692.5,-662.8,-488.3,-465.8,-494.7,-547.5,-522.9,-533.5,-555.7,-311.5,-136.6,57.9,345.2,646.1,898.5,886.5,799.2,709.8,627.6,600.0,707.1,727.1,838.2,839.9,751.9,774.1,790.7,722.8,621.5,587.0,676.8,755.5,708.8,636.2,572.1,595.1,422.9,95.6,-153.8,-455.2,-650.3,-859.5,-961.8,-1007.0,-1066.9,-990.0,-974.3,-918.9,-865.1,-821.1,-821.1,-823.7,-872.2,-968.1,-1056.1,-1057.1,-1026.0,-946.0,-848.7,-746.7,-550.7,-382.9,-159.2,33.7,368.0,510.0,523.8,564.5,733.5,849.6,867.1,842.9,786.5,657.6,612.8,379.4,240.0,136.1,-6.8,-118.6,-228.8,-304.5,-340.5,-145.4,-30.7,673.7,1225.8,1640.5,1946.7,2160.4,2307.2,2399.9,2445.2,2452.8,2430.9,2385.9,2311.6,2215.0,2122.1,2021.1,1827.2,1694.4,1563.0,1466.2,1373.7,1269.6,1197.5,1147.3,1098.8,1056.4,1003.1,941.9,875.3,821.1,769.2,727.9,671.2,615.1,576.2,571.0,548.5,488.7,484.1,483.0,468.7,464.0,447.2,420.9,387.5,376.9,467.9,581.8,832.0,1010.5,1011.2,808.7,672.8,562.7,434.1,332.4,412.4,378.7,300.1,263.0,223.0,169.1,141.0,264.9,267.2,218.1,229.0,207.0,227.3,224.7,184.2,154.3,125.2,85.0,64.5,11.8,-49.6,-109.1,-130.5,-193.7,-97.4,-40.7,135.7,280.4,398.5,430.7,498.8,570.5,652.0,788.3,878.0,970.3,991.6,941.2,811.1,875.5,1203.2,1438.2,1262.9,1079.3,1330.0,1056.5,830.2,216.7,-358.2,-521.4,-830.7,-975.8,-1309.8,-1636.3,-1881.4,-1960.2,-2071.5,-1875.8,-1824.7,-2091.0,-2076.3,-2041.2,-1906.7,-1807.4,-1653.2,-1501.6,-1405.6,-1394.2,-1465.0,-1587.6,-1737.4,-1799.0,-1866.6,-1982.1,-1842.6,-1800.1,-1746.2,-1600.4,-1535.7,-1391.7,-1215.2,-1238.5,-1322.5,-1269.5,-1077.9,-1083.0,-1150.5,-1178.2,-1262.3,-1313.9,-1339.2,-1343.9,-1332.2,-1307.8,-1273.9,-1232.7,-1186.5,-1136.7,-1084.7,-1031.7,-978.3,-925.4,-873.4,-822.7,-773.6],"signal":[0.0,-5.6,-19.9,-40.6,-65.6,-95.9,-126.9,-150.1,-173.1,-175.3,-177.5,-176.8,-180.3,-185.1,-201.1,-233.2,-259.7,-280.7,-302.8,-323.0,-337.8,-346.9,-350.4,-349.3,-346.3,-343.0,-344.5,-362.5,-403.4,-466.8,-535.9,-603.8,-665.1,-717.6,-761.8,-782.4,-788.5,-769.8,-739.6,-712.5,-703.1,-712.3,-725.7,-748.8,-784.7,-824.1,-876.9,-912.7,-925.0,-915.1,-888.8,-853.3,-812.8,-749.3,-684.3,-617.0,-429.9,-190.1,76.1,328.1,525.2,641.4,697.6,719.7,712.9,727.3,731.1,716.0,688.2,644.4,588.9,540.5,488.3,439.2,366.6,287.1,205.8,118.5,26.1,-79.0,-178.4,-262.2,-336.1,-411.9,-484.0,-547.2,-602.8,-650.0,-680.9,-690.4,-690.0,-676.2,-652.5,-619.9,-581.2,-540.2,-498.7,-459.5,-434.7,-424.8,-413.5,-399.3,-380.0,-352.8,-323.6,-293.3,-271.1,-251.4,-233.6,-220.0,-206.6,-184.2,-142.4,-100.8,-74.7,-60.4,-58.1,-66.5,-106.5,-156.1,-211.0,-269.1,-312.0,-356.1,-395.2,-445.9,-480.3,-499.9,-504.9,-492.9,-473.0,-441.0,-401.9,-359.7,-309.6,-253.4,-188.5,-117.1,-46.0,22.2,83.3,133.4,172.8,207.1,244.7,294.5,348.8,402.3,460.2,507.3,541.6,566.4,585.9,603.7,617.3,621.4,634.6,658.7,688.3,718.2,740.5,767.7,808.6,857.1,901.1,942.8,968.3,970.6,959.9,939.5,911.1,895.5,940.1,1053.1,1197.4,1334.3,1434.8,1494.4,1525.0,1540.3,1545.8,1542.0,1525.1,1504.6,1481.1,1479.1,1493.7,1516.9,1546.4,1570.0,1578.7,1571.6,1539.5,1492.2,1415.3,1307.2,1177.4,1039.6,881.1,713.4,550.3,400.6,249.4,102.4,-35.5,-160.2,-266.7,-345.9,-374.4,-392.7,-413.1,-439.9,-456.5,-471.9,-488.7,-453.3,-389.9,-300.4,-171.2,-7.8,173.5,316.1,412.7,472.1,503.2,522.6,559.5,593.0,642.0,681.6,695.7,711.4,727.2,726.3,705.4,681.7,680.7,695.7,698.3,685.9,663.1,649.5,604.2,502.5,371.2,205.9,34.7,-144.2,-307.7,-447.6,-571.4,-655.1,-719.0,-759.0,-780.2,-788.4,-794.9,-800.7,-815.0,-845.6,-887.7,-921.6,-942.5,-943.2,-924.3,-888.8,-821.2,-733.5,-618.6,-488.2,-316.9,-151.5,-16.5,99.7,226.5,351.1,454.3,532.0,582.9,597.8,600.8,556.6,493.2,421.8,336.1,245.2,150.4,59.4,-20.6,-45.5,-42.6,100.7,325.7,588.7,860.3,1120.3,1357.7,1566.1,1742.0,1884.1,1993.5,2072.0,2119.9,2138.9,2135.6,2112.7,2055.6,1983.3,1899.3,1812.7,1724.9,1633.8,1546.5,1466.7,1393.1,1325.8,1261.2,1197.4,1132.9,1070.6,1010.3,953.8,897.3,840.9,787.9,744.5,705.3,662.0,626.4,597.7,571.9,550.4,529.7,507.9,483.8,462.5,463.5,487.2,556.2,647.0,719.8,737.6,724.7,692.3,640.6,579.0,545.7,512.3,469.8,428.5,387.4,343.7,303.2,295.5,289.8,275.5,266.2,254.4,249.0,244.1,232.1,216.6,198.3,175.6,153.4,125.1,90.1,50.3,14.1,-27.4,-41.4,-41.3,-5.9,51.4,120.8,182.8,246.0,310.9,379.1,460.9,544.4,629.5,702.0,749.8,762.1,784.8,868.4,982.4,1038.5,1046.7,1103.3,1094.0,1041.2,876.3,629.4,399.3,153.3,-72.6,-320.0,-583.3,-842.9,-1066.4,-1267.4,-1389.1,-1476.2,-1599.2,-1694.6,-1763.9,-1792.5,-1795.5,-1767.0,-1713.9,-1652.3,-1600.7,-1573.5,-1576.4,-1608.6,-1646.6,-1690.6,-1748.9,-1767.7,-1774.2,-1768.6,-1734.9,-1695.1,-1634.4,-1550.6,-1488.2,-1455.0,-1417.9,-1349.9,-1296.5,-1267.3,-1249.5,-1252.1,-1264.4,-1279.4,-1292.3,-1300.3,-1301.8,-1296.2,-1283.5,-1264.1,-1238.6,-1207.8,-1172.6,-1133.8,-1092.1,-1048.3,-1003.2,-957.3],"hist":[0.0,-22.3,-57.5,-82.6,-100.1,-121.2,-124.0,-92.5,-92.1,-8.9,-8.9,2.8,-14.0,-18.9,-64.0,-128.6,-105.9,-83.8,-88.5,-80.9,-59.3,-36.4,-13.8,4.3,12.2,13.3,-5.9,-72.0,-163.7,-253.6,-276.5,-271.4,-245.3,-210.1,-176.8,-82.3,-24.3,74.7,120.7,108.5,37.8,-37.2,-53.4,-92.4,-143.5,-157.7,-211.4,-143.0,-49.2,39.7,104.9,142.0,162.4,253.8,260.0,269.2,748.4,959.1,1065.0,1007.8,788.5,464.6,224.9,88.5,-27.4,57.7,15.2,-60.4,-111.1,-175.3,-221.8,-193.6,-209.0,-196.2,-290.4,-318.4,-325.1,-349.2,-369.4,-420.4,-397.7,-335.5,-295.6,-303.1,-288.2,-252.9,-222.2,-188.9,-123.5,-38.0,1.6,55.0,94.9,130.4,154.7,164.0,166.1,156.9,99.2,39.5,45.3,56.8,77.4,108.8,116.5,121.3,88.8,78.9,70.9,54.7,53.3,89.8,167.1,166.6,104.2,57.1,9.2,-33.5,-160.0,-198.1,-219.7,-232.6,-171.7,-176.0,-156.6,-202.9,-137.4,-78.4,-20.0,47.8,79.5,128.3,156.1,169.0,200.3,225.0,259.7,285.5,284.6,272.7,244.3,200.3,157.7,137.2,150.3,199.5,217.2,213.7,231.7,188.4,137.2,99.3,78.0,71.1,54.4,16.3,52.9,96.0,118.4,119.9,88.9,109.1,163.3,194.1,176.3,166.8,102.0,8.9,-42.7,-81.7,-113.5,-62.5,178.5,451.9,577.3,547.7,402.1,238.4,122.4,61.3,21.7,-15.1,-67.5,-81.9,-94.0,-8.0,58.3,92.8,118.0,94.4,34.8,-28.3,-128.6,-189.2,-307.4,-432.5,-519.4,-550.9,-634.2,-670.8,-652.3,-598.8,-604.5,-588.3,-551.4,-499.0,-425.8,-316.9,-114.0,-73.1,-81.6,-107.6,-66.4,-61.6,-67.0,141.7,253.4,358.2,516.4,653.9,725.0,570.4,386.5,237.6,124.4,77.4,147.6,134.1,196.2,158.3,56.2,62.7,63.4,-3.5,-83.8,-94.7,-3.9,59.8,10.5,-49.7,-91.0,-54.4,-181.3,-406.8,-525.0,-661.2,-685.0,-715.4,-654.1,-559.5,-495.5,-334.8,-255.3,-160.0,-84.9,-32.7,-26.2,-23.0,-57.2,-122.5,-168.4,-135.6,-83.5,-2.9,75.6,142.0,270.4,350.6,459.4,521.9,684.9,661.6,540.3,464.7,507.0,498.5,412.8,310.9,203.6,59.7,12.0,-177.2,-253.2,-285.8,-342.9,-363.7,-379.2,-363.9,-319.9,-99.8,11.8,573.0,900.1,1051.8,1086.4,1040.1,949.5,833.8,703.3,568.7,437.4,314.0,191.7,76.1,-13.5,-91.5,-228.3,-288.9,-336.2,-346.4,-351.2,-364.2,-349.1,-319.4,-294.3,-269.4,-258.2,-255.5,-257.7,-249.5,-241.1,-226.0,-226.1,-225.7,-211.7,-173.5,-156.8,-173.3,-142.3,-114.7,-103.3,-86.3,-82.6,-87.1,-96.4,-85.6,4.4,94.6,275.8,363.4,291.3,71.1,-51.8,-129.6,-206.6,-246.6,-133.3,-133.6,-169.8,-165.5,-164.4,-174.6,-162.2,-30.6,-22.6,-57.4,-37.2,-47.3,-21.6,-19.4,-47.9,-62.2,-73.1,-90.7,-88.9,-113.3,-139.7,-159.4,-144.6,-166.2,-55.9,0.5,141.6,229.0,277.7,247.9,252.9,259.6,272.9,327.3,333.7,340.7,289.6,191.4,49.1,90.8,334.7,455.8,224.4,32.6,226.6,-37.5,-211.0,-659.6,-987.6,-920.6,-984.0,-903.3,-989.8,-1053.0,-1038.5,-893.9,-804.1,-486.7,-348.5,-491.8,-381.7,-277.3,-114.2,-12.0,113.8,212.3,246.6,206.5,108.5,-11.3,-128.8,-152.3,-176.0,-233.2,-75.0,-25.9,22.3,134.5,159.4,242.7,335.4,249.6,132.5,148.4,272.0,213.5,116.9,71.3,-10.3,-49.4,-59.9,-51.6,-31.9,-6.1,22.3,50.8,77.6,101.9,123.1,140.9,155.4,166.7,175.0,180.5,183.7],"vol20":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2345.0,2175.0,2153.0,2226.0,2328.0,2535.0,2493.0,2577.0,2952.0,3038.0,3093.0,3152.0,3667.0,3846.0,3842.0,3859.0,4235.0,4194.0,4354.0,4363.0,4710.0,5458.0,5587.0,5597.0,5758.0,6338.0,6597.0,6779.0,6632.0,6533.0,6367.0,6206.0,5728.0,5577.0,8132.0,8344.0,8095.0,70635.0,185660.0,200509.0,235515.0,239369.0,243116.0,245321.0,246680.0,247566.0,274639.0,279080.0,280943.0,282472.0,283611.0,284584.0,285503.0,286024.0,284281.0,285752.0,286664.0,224909.0,110733.0,96507.0,61894.0,57599.0,54117.0,52108.0,51485.0,50303.0,23558.0,19520.0,17863.0,16614.0,15663.0,15071.0,14443.0,14434.0,14135.0,12691.0,11819.0,11412.0,10592.0,10467.0,10108.0,11234.0,11080.0,11574.0,11072.0,10989.0,10579.0,10153.0,9915.0,9814.0,9778.0,9548.0,9657.0,9829.0,9500.0,9480.0,9474.0,9603.0,10179.0,10600.0,10754.0,9517.0,9552.0,9029.0,9075.0,8919.0,9464.0,9476.0,9470.0,9372.0,9328.0,9486.0,9324.0,8865.0,8775.0,8806.0,9542.0,15590.0,15521.0,15075.0,14986.0,15646.0,15479.0,15294.0,14968.0,15286.0,15746.0,15679.0,15892.0,16592.0,16848.0,16918.0,16919.0,16898.0,17375.0,17802.0,16930.0,11221.0,11528.0,11324.0,11628.0,11063.0,11898.0,12949.0,14551.0,14582.0,13849.0,14055.0,14301.0,13988.0,13914.0,14142.0,16573.0,24164.0,26889.0,27442.0,28873.0,29385.0,28665.0,28656.0,28219.0,28233.0,27660.0,27125.0,25549.0,25254.0,25627.0,25649.0,25457.0,26537.0,26501.0,26313.0,23860.0,16242.0,13136.0,12312.0,11215.0,10290.0,10249.0,10449.0,10401.0,10285.0,10135.0,9849.0,10261.0,10265.0,9560.0,9302.0,9167.0,8776.0,8883.0,9018.0,9057.0,9496.0,9491.0,9417.0,11389.0,11383.0,11601.0,12867.0,14617.0,15363.0,19760.0,20236.0,20078.0,20172.0,20820.0,21642.0,21635.0,21454.0,21336.0,21089.0,21090.0,20844.0,20888.0,20620.0,18754.0,20230.0,20359.0,19014.0,17556.0,17061.0,12876.0,13065.0,14793.0,15391.0,15804.0,15702.0,16361.0,15758.0,15880.0,15870.0,17325.0,17399.0,17255.0,17169.0,16918.0,15470.0,15523.0,16014.0,16727.0,16846.0,16811.0,16223.0,15031.0,14384.0,13989.0,14410.0,14065.0,14494.0,14979.0,17966.0,17525.0,17574.0,17821.0,18381.0,18445.0,18369.0,17852.0,17425.0,16698.0,17258.0,17895.0,18009.0,17478.0,17830.0,17197.0,16318.0,16151.0,15656.0,17354.0,31475.0,47435.0,54182.0,55670.0,56340.0,60388.0,61566.0,63244.0,64732.0,64709.0,65001.0,66659.0,67525.0,71826.0,72408.0,73089.0,75277.0,75473.0,75469.0,73375.0,56370.0,39199.0,32155.0,31300.0,30763.0,26510.0,25098.0,23477.0,21665.0,22140.0,21026.0,18533.0,17451.0,12908.0,11823.0,11272.0,9358.0,8909.0,9433.0,9141.0,8788.0,9118.0,8963.0,8122.0,7747.0,8338.0,8717.0,9089.0,9866.0,9514.0,10205.0,10879.0,10768.0,10612.0,10507.0,10333.0,14650.0,14958.0,14480.0,14295.0,14340.0,14028.0,14155.0,15237.0,15095.0,14628.0,14245.0,13732.0,12865.0,12343.0,11581.0,10730.0,10984.0,11259.0,11305.0,11195.0,6185.0,5737.0,5398.0,5463.0,5655.0,5633.0,6421.0,5369.0,5196.0,4978.0,4884.0,4847.0,4907.0,5155.0,5079.0,5212.0,4909.0,5117.0,5288.0,5698.0,7324.0,7547.0,8926.0,9243.0,10502.0,11365.0,10656.0,11207.0,11402.0,15367.0,20112.0,21104.0,21909.0,21788.0,22007.0,22209.0,22277.0,22284.0,22742.0,22884.0,21561.0,21480.0,20226.0,20081.0,18636.0,17840.0,17596.0,16838.0,16707.0,12713.0,8038.0,7019.0,6201.0,5989.0,5708.0,5291.0,5112.0,4676.0,3921.0,3325.0,2953.0,2791.0,2774.0,2501.0,2541.0,2356.0,2447.0,2634.0,2501.0,2410.0,2187.0,2074.0,1906.0,1826.0,1715.0,1685.0,1623.0,1401.0,1344.0,1300.0,1258.0,1126.0,921.0,844.0,655.0],"name":"신세계푸드","ticker":"031440"};
+  var CFG = {
+    plotlyLocal: '/src/js/plotly-2.35.2-r0.1.min.js',
+    plotlyCdn: 'https://cdn.plot.ly/plotly-2.35.2.min.js',
+    lwcLocal: '/src/js/lightweight-charts-5.3.0.standalone.production.js',
+    lwcCdns: ['https://unpkg.com/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js', 'https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js'],
+    font: '"NanumGothic","Nanum Gothic","Open Sans",sans-serif'
+  };
+  var el = document.getElementById('chart');
+  var fb = document.getElementById('chartFallback');
+  if (!el) { return; }
+
+  var UP = '#C92A2A', DOWN = '#1861A8';
+  var MA1 = '#012970', MA2 = '#4154f1', MA3 = '#20c997';
+  var BB = '#c9d1e0', GRID = '#eef1f5', GRID2 = '#f5f7fb', AXIS = '#e6eaf2';
+  var N = (D.dates || []).length;
+
+  var mode = '';            // '' | 'plotly' | 'lwc'
+  var bootToken = 0;
+  var figLWC = null;
+  var figRO = null;
+  var resizeLWC = null;
+  var plotlyDrawn = false;
+  var retryTimer = null;
+
+  function isMobile(){ return window.matchMedia('(max-width: 767px)').matches; }
+
+  function showFallback(msg){
+    if (fb){ fb.style.display = 'block'; if (msg) { fb.textContent = msg; } }
+    el.style.display = 'none';
+  }
+
+  function reset(){
+    bootToken++;
+    if (figRO){ try { figRO.disconnect(); } catch(e){} }
+    figRO = null;
+    if (figLWC){ try { figLWC.remove(); } catch(e){} }
+    figLWC = null;
+    resizeLWC = null;
+    if (plotlyDrawn && window.Plotly){ try { Plotly.purge(el); } catch(e){} }
+    plotlyDrawn = false;
+    el.innerHTML = '';
+    el.style.display = '';
+    if (fb) { fb.style.display = 'none'; }
+  }
+
+  function loadScript(urls, ok, fail){
+    var i = 0;
+    function next(){
+      if (i >= urls.length){ fail(); return; }
+      var s = document.createElement('script');
+      s.src = urls[i++];
+      s.async = true;
+      s.onload = function(){ ok(); };
+      s.onerror = function(){
+        if (s.parentNode) { s.parentNode.removeChild(s); }
+        next();
+      };
+      document.head.appendChild(s);
+    }
+    next();
+  }
+
+  /* ---------------- 값 포맷 ---------------- */
+  function nf(v, d){
+    if (v === null || v === undefined || !isFinite(v)) { return '–'; }
+    var f = d || 0;
+    return Number(v).toLocaleString('ko-KR', {minimumFractionDigits: f, maximumFractionDigits: f});
+  }
+  function pct(v){
+    if (v === null || v === undefined || !isFinite(v)) { return '–'; }
+    return (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+  }
+  function tone(v){
+    if (v === null || v === undefined || !isFinite(v) || v === 0) { return 'flat'; }
+    return v > 0 ? 'up' : 'down';
+  }
+  function isNum(v){ return v !== null && v !== undefined && isFinite(v); }
+
+  /* ======================================================================
+     데스크톱(>= 768px): Plotly
+     ====================================================================== */
+  function drawPlotly(){
+    if (typeof Plotly === 'undefined') { render('lwc', 1); return; }
+    try {
+      plotlyDrawn = true;
+      var volMan = D.volume.map(function(v){ return v === null ? null : v / 10000; });
+      var volAvgMan = D.vol20.map(function(v){ return v === null ? null : v / 10000; });
+      var barColor = D.close.map(function(c, i){
+        var o = D.open[i];
+        if (c === null || o === null) { return '#c9cedb'; }
+        return c >= o ? UP : DOWN;
+      });
+      var histColor = D.hist.map(function(v){
+        if (v === null) { return '#c9cedb'; }
+        return v >= 0 ? UP : DOWN;
+      });
+
+      var traces = [
+        {type:'candlestick', x:D.dates, open:D.open, high:D.high, low:D.low, close:D.close,
+          name:'주가', xaxis:'x', yaxis:'y',
+          increasing:{line:{color:UP,width:1}, fillcolor:UP},
+          decreasing:{line:{color:DOWN,width:1}, fillcolor:DOWN},
+          hoverlabel:{namelength:0}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.bbu, name:'BB 상단', xaxis:'x', yaxis:'y',
+          line:{color:'#c9d1e0', width:1, dash:'dot'}, hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.bbl, name:'BB 하단', xaxis:'x', yaxis:'y',
+          line:{color:'#c9d1e0', width:1, dash:'dot'}, fill:'tonexty',
+          fillcolor:'rgba(1,41,112,0.05)', hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma20, name:'MA20', xaxis:'x', yaxis:'y',
+          line:{color:MA1, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma60, name:'MA60', xaxis:'x', yaxis:'y',
+          line:{color:MA2, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma120, name:'MA120', xaxis:'x', yaxis:'y',
+          line:{color:MA3, width:1.4}},
+        {type:'bar', x:D.dates, y:volMan, name:'거래량', xaxis:'x2', yaxis:'y2',
+          marker:{color:barColor}, hovertemplate:'%{x|%Y-%m-%d}<br>%{y:,.0f}만주<extra></extra>'},
+        {type:'scatter', mode:'lines', x:D.dates, y:volAvgMan, name:'20일 평균', xaxis:'x2', yaxis:'y2',
+          line:{color:'#8a90a6', width:1, dash:'dot'}, hovertemplate:'20일 평균 %{y:,.0f}만주<extra></extra>'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.rsi, name:'RSI(14)', xaxis:'x3', yaxis:'y3',
+          line:{color:'#7c4dff', width:1.4}},
+        {type:'bar', x:D.dates, y:D.hist, name:'MACD Hist', xaxis:'x4', yaxis:'y4',
+          marker:{color:histColor}, opacity:0.55, hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.macd, name:'MACD', xaxis:'x4', yaxis:'y4',
+          line:{color:MA1, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.signal, name:'Signal', xaxis:'x4', yaxis:'y4',
+          line:{color:'#eb6b34', width:1.4}}
+      ];
+
+      var isNarrow = window.innerWidth < 768;
+      var n = D.dates.length;
+      var from = isNarrow ? Math.max(0, n - 90) : Math.max(0, n - 140);
+      var xr = [D.dates[from], D.dates[n - 1]];
+      // #chart 의 CSS 높이(60dvh)를 그대로 쓴다. 높이가 0으로 읽히면 60dvh 로 계산.
+      var chartH = el.clientHeight || Math.round(window.innerHeight * 0.6);
+
+      var baseX = {type:'date', gridcolor:GRID, zeroline:false, showspikes:true,
+                    spikecolor:'#98a3b8', spikethickness:1, spikedash:'dot', spikemode:'across'};
+
+      var layout = {
+        height: chartH,
+        margin: {l: isNarrow ? 58 : 29, r:isNarrow ? 50 : 64, t:44, b:36},
+        paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+        font:{family:CFG.font, size:11, color:'#444444'},
+        showlegend:false,
+        dragmode: isNarrow ? false : 'pan',
+        hovermode:'x',
+        hoverlabel:{bgcolor:'#fff', bordercolor:'#d9dde8', font:{size:11, color:'#222222'}},
+        xaxis: Object.assign({}, baseX, {domain:[0,1], anchor:'y', showticklabels:false,
+          range:xr, rangeslider:{visible:false},
+          rangeselector:{x:0, y:1.06, xanchor:'left', yanchor:'top', font:{size:10},
+            bgcolor:'#f4f6fb', activecolor:'#e3e9f6', bordercolor:'#e2e8f2',
+            buttons:[{count:1,label:'1M',step:'month',stepmode:'backward'},
+                     {count:3,label:'3M',step:'month',stepmode:'backward'},
+                     {count:6,label:'6M',step:'month',stepmode:'backward'},
+                     {count:1,label:'1Y',step:'year',stepmode:'backward'},
+                     {step:'all',label:'전체'}]}}),
+        yaxis: {domain:[0.517,1], anchor:'x',
+          gridcolor:GRID, zeroline:false, tickformat:',.0f', side:'right', tickfont:{size:10}},
+        xaxis2: Object.assign({}, baseX, {domain:[0,1], anchor:'y2', matches:'x', showticklabels:false, range:xr}),
+        yaxis2: {domain:[0.3965,0.477], anchor:'x2',
+          gridcolor:GRID, zeroline:false, tickformat:',.0f', side:'right', tickfont:{size:10}},
+        xaxis3: Object.assign({}, baseX, {domain:[0,1], anchor:'y3', matches:'x', showticklabels:false, range:xr}),
+        yaxis3: {domain:[0.23575,0.3565], anchor:'x3',
+          gridcolor:GRID, zeroline:false, range:[0,100], tickvals:[0,30,50,70,100],
+          side:'right', tickfont:{size:10}},
+        xaxis4: Object.assign({}, baseX, {domain:[0,1], anchor:'y4', matches:'x', range:xr,
+          tickformat:'%y.%m', tickfont:{size:10}}),
+        yaxis4: {domain:[0.075,0.19575], anchor:'x4',
+          gridcolor:GRID, zeroline:false, side:'right', tickfont:{size:10}},
+        annotations: [
+          {xref:'paper', yref:'paper', x:0, y:1.004, xanchor:'left', yanchor:'bottom', text:'주가(원) · 일봉',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.481, xanchor:'left', yanchor:'bottom', text:'거래량(만주)',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.3605, xanchor:'left', yanchor:'bottom', text:'RSI(14)',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.19975, xanchor:'left', yanchor:'bottom', text:'MACD(12, 26, 9)',
+            showarrow:false, font:{size:10.5, color:'#888888'}}
+        ],
+        shapes: [
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y3', y0:70, y1:70,
+            line:{color:'#f0b8b5', width:1, dash:'dot'}},
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y3', y0:30, y1:30,
+            line:{color:'#b9d0f7', width:1, dash:'dot'}},
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y4', y0:0, y1:0,
+            line:{color:'#dfe3ec', width:1}}
+        ]
+      };
+
+      Plotly.newPlot(el, traces, layout,
+        {responsive:true, displaylogo:false, scrollZoom: !isNarrow,
+          modeBarButtonsToRemove:['select2d','lasso2d','autoScale2d','toggleSpikelines']});
+    } catch (e) {
+      console.error(e);
+      render('lwc', 1);
+    }
+  }
+
+  /* ======================================================================
+     모바일(< 768px): TradingView Lightweight Charts (Apache-2.0)
+     ====================================================================== */
+  var READOUT_HTML =
+    '<div class="lwc-read">' +
+      '<div class="lwc-read-top"><span class="lwc-date" data-k="date">–</span>' +
+        '<span class="lwc-mark"><b class="lwc-close" data-k="close">–</b>' +
+        '<i class="lwc-pct flat" data-k="pct">–</i></span></div>' +
+      '<div class="lwc-grid">' +
+        '<span><i class="k">시가</i><b class="v" data-k="open">–</b></span>' +
+        '<span><i class="k">고가</i><b class="v" data-k="high">–</b></span>' +
+        '<span><i class="k">저가</i><b class="v" data-k="low">–</b></span>' +
+        '<span><i class="k">거래량</i><b class="v" data-k="volume">–</b></span>' +
+        '<span><i class="k">MA20</i><b class="v" data-k="ma20">–</b></span>' +
+        '<span><i class="k">RSI14</i><b class="v" data-k="rsi">–</b></span>' +
+        '<span><i class="k">MACD</i><b class="v" data-k="macd">–</b></span>' +
+        '<span><i class="k">Signal</i><b class="v" data-k="signal">–</b></span>' +
+      '</div>' +
+    '</div>';
+
+  function drawLWC(){
+    var LWC = window.LightweightCharts;
+    if (!LWC) { render('plotly', 1); return; }
+
+    var root = document.createElement('div');
+    root.className = 'lwc-root';
+    root.innerHTML = READOUT_HTML;
+    var ranges = document.createElement('div');
+    ranges.className = 'lwc-ranges';
+    var host = document.createElement('div');
+    host.className = 'lwc-chart';
+    root.appendChild(ranges);
+    root.appendChild(host);
+    el.appendChild(root);
+
+    var nodes = {};
+    Array.prototype.forEach.call(root.querySelectorAll('[data-k]'), function(n){
+      nodes[n.getAttribute('data-k')] = n;
+    });
+
+    try {
+      figLWC = LWC.createChart(host, {
+        width: 320,
+        height: 400,
+        layout: {
+          background: {type:'solid', color:'#ffffff'},
+          textColor: '#666666',
+          fontSize: 10,
+          fontFamily: CFG.font,
+          attributionLogo: false,
+          panes: {separatorColor:'#e8ecf4', separatorHoverColor:'#cfd8e8', enableResize:false}
+        },
+        grid: {vertLines:{color:GRID2}, horzLines:{color:GRID}},
+        crosshair: {
+          mode: 1,
+          vertLine: {color:'#98a3b8', width:1, style:2, labelBackgroundColor:'#5b6b86'},
+          horzLine: {color:'#98a3b8', width:1, style:2, labelBackgroundColor:'#5b6b86'}
+        },
+        rightPriceScale: {borderColor:AXIS, scaleMargins:{top:0.12, bottom:0.08}, entireTextOnly:true},
+        timeScale: {borderColor:AXIS, rightOffset:2, barSpacing:5, minBarSpacing:0.8,
+                    fixLeftEdge:true, lockVisibleTimeRangeOnResize:true},
+        handleScroll: {mouseWheel:true, pressedMouseMove:true, horzTouchDrag:true, vertTouchDrag:true},
+        handleScale: {axisPressedMouseMove:{time:true, price:false}, mouseWheel:true, pinch:true},
+        kineticScroll: {touch:true, mouse:true},
+        localization: {
+          locale: 'ko-KR',
+          priceFormatter: function(p){
+            return Number(p).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          }
+        }
+      });
+    } catch (e) {
+      console.error(e);
+      render('plotly', 1);
+      return;
+    }
+
+    var chart = figLWC;
+    var total = D.dates.length;
+
+    /* ---- 데이터 준비 ---- */
+    var ohlc = [], volData = [], ma20d = [], ma60d = [], ma120d = [],
+        bbUd = [], bbLd = [], rsiD = [], macdD = [], sigD = [], histD = [];
+    var i;
+    for (i = 0; i < total; i++) {
+      var t = D.dates[i];
+      var o = D.open[i], h = D.high[i], l = D.low[i], c = D.close[i];
+      if (isNum(o) && isNum(h) && isNum(l) && isNum(c)) {
+        ohlc.push({time:t, open:o, high:h, low:l, close:c});
+      }
+      if (isNum(D.volume[i])) {
+        volData.push({time:t, value: D.volume[i] / 10000,
+          color: (isNum(o) && isNum(c) && c < o) ? 'rgba(24,97,168,0.55)' : 'rgba(201,42,42,0.55)'});
+      }
+      if (isNum(D.ma20[i]))  { ma20d.push({time:t, value:D.ma20[i]}); }
+      if (isNum(D.ma60[i]))  { ma60d.push({time:t, value:D.ma60[i]}); }
+      if (isNum(D.ma120[i])) { ma120d.push({time:t, value:D.ma120[i]}); }
+      if (isNum(D.bbu[i]))   { bbUd.push({time:t, value:D.bbu[i]}); }
+      if (isNum(D.bbl[i]))   { bbLd.push({time:t, value:D.bbl[i]}); }
+      if (isNum(D.rsi[i]))   { rsiD.push({time:t, value:D.rsi[i]}); }
+      if (isNum(D.macd[i]))  { macdD.push({time:t, value:D.macd[i]}); }
+      if (isNum(D.signal[i])){ sigD.push({time:t, value:D.signal[i]}); }
+      if (isNum(D.hist[i]))  {
+        histD.push({time:t, value:D.hist[i],
+          color: D.hist[i] >= 0 ? 'rgba(201,42,42,0.45)' : 'rgba(24,97,168,0.45)'});
+      }
+    }
+
+    var IDX = {};
+    for (i = 0; i < total; i++) { IDX[D.dates[i]] = i; }
+
+    /* ---- 0: 캔들 + 이평 + 볼린저 ---- */
+    var sCandle = chart.addSeries(LWC.CandlestickSeries, {
+      upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN,
+      wickUpColor: UP, wickDownColor: DOWN,
+      priceLineVisible: false, lastValueVisible: true
+    }, 0);
+    sCandle.setData(ohlc);
+
+    function line(seriesDef, data, color, width, style, title){
+      var s = chart.addSeries(seriesDef, {
+        color: color, lineWidth: width, lineStyle: style || 0,
+        priceLineVisible: false, lastValueVisible: false,
+        crosshairMarkerVisible: false, title: title || ''
+      }, 0);
+      s.setData(data);
+      return s;
+    }
+    line(LWC.LineSeries, bbUd, BB, 1, 1, '');
+    line(LWC.LineSeries, bbLd, BB, 1, 1, '');
+    line(LWC.LineSeries, ma20d, MA1, 2, 0, '');
+    line(LWC.LineSeries, ma60d, MA2, 2, 0, '');
+    line(LWC.LineSeries, ma120d, MA3, 2, 0, '');
+
+    /* ---- 1: 거래량 ---- */
+    var sVol = chart.addSeries(LWC.HistogramSeries, {
+      priceFormat: {type:'custom', formatter: function(v){ return nf(v, 0); }, minMove: 0.01},
+      priceLineVisible: false, lastValueVisible: false, base: 0
+    }, 1);
+    sVol.setData(volData);
+
+    /* ---- 2: RSI(14) ---- */
+    var sRsi = chart.addSeries(LWC.LineSeries, {
+      color: '#7c4dff', lineWidth: 2,
+      priceFormat: {type:'price', precision:1, minMove:0.1},
+      priceLineVisible: false, lastValueVisible: true,
+      crosshairMarkerRadius: 3,
+      autoscaleInfoProvider: function(){ return {priceRange: {minValue: 0, maxValue: 100}}; }
+    }, 2);
+    sRsi.setData(rsiD);
+    sRsi.createPriceLine({price:70, color:'#f0b8b5', lineWidth:1, lineStyle:1,
+      axisLabelVisible:false, title:''});
+    sRsi.createPriceLine({price:30, color:'#b9d0f7', lineWidth:1, lineStyle:1,
+      axisLabelVisible:false, title:''});
+
+    /* ---- 3: MACD ---- */
+    var macdFmt = {type:'price', precision:0, minMove:1};
+    var sHist = chart.addSeries(LWC.HistogramSeries, {
+      priceFormat: macdFmt, priceLineVisible: false, lastValueVisible: false, base: 0
+    }, 3);
+    sHist.setData(histD);
+    var sMacd = chart.addSeries(LWC.LineSeries, {
+      color: MA1, lineWidth: 2, priceFormat: macdFmt,
+      priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+    }, 3);
+    sMacd.setData(macdD);
+    var sSig = chart.addSeries(LWC.LineSeries, {
+      color: '#eb6b34', lineWidth: 2, priceFormat: macdFmt,
+      priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+    }, 3);
+    sSig.setData(sigD);
+
+    /* ---- 패널 제목 (커서 오버레이) ---- */
+    function tagPane(idx, label){
+      try {
+        var p = chart.panes()[idx];
+        if (!p || !p.getHTMLElement) { return; }
+        var pe = p.getHTMLElement();
+        if (!pe || pe.querySelector('.lwc-tag')) { return; }
+        if (getComputedStyle(pe).position === 'static') { pe.style.position = 'relative'; }
+        var tg = document.createElement('span');
+        tg.className = 'lwc-tag';
+        tg.textContent = label;
+        pe.appendChild(tg);
+      } catch (e) { /* noop */ }
+    }
+    function tagPanes(){
+      tagPane(1, '거래량(만주)');
+      tagPane(2, 'RSI(14)');
+      tagPane(3, 'MACD(12, 26, 9)');
+    }
+    tagPanes();
+
+    /* ---- 패널 비율 ---- */
+    try {
+      var panes = chart.panes();
+      var stretch = [3.05, 0.75, 0.78, 0.95];
+      for (i = 0; i < panes.length && i < stretch.length; i++) {
+        if (panes[i].setStretchFactor) { panes[i].setStretchFactor(stretch[i]); }
+      }
+    } catch (e) { /* 구버전 무시 */ }
+
+    /* ---- 값 표시 바 ---- */
+    function paint(idx){
+      if (!total) { return; }
+      if (idx === null || idx === undefined || idx < 0 || idx >= total) { idx = total - 1; }
+      var c = D.close[idx], o = D.open[idx], h = D.high[idx], l = D.low[idx];
+      var prev = idx > 0 ? D.close[idx - 1] : null;
+      var ch = (isNum(prev) && isNum(c) && prev !== 0) ? (c - prev) / prev * 100 : null;
+      nodes.date.textContent = D.dates[idx].replace(/-/g, '.');
+      nodes.close.textContent = isNum(c) ? nf(c) + '원' : '–';
+      nodes.pct.textContent = pct(ch);
+      nodes.pct.className = 'lwc-pct ' + tone(ch);
+      nodes.open.textContent = nf(o);
+      nodes.high.textContent = nf(h);
+      nodes.low.textContent = nf(l);
+      nodes.volume.textContent = isNum(D.volume[idx]) ? nf(D.volume[idx] / 10000, 0) + '만' : '–';
+      nodes.ma20.textContent = nf(D.ma20[idx]);
+      nodes.rsi.textContent = isNum(D.rsi[idx]) ? nf(D.rsi[idx], 1) : '–';
+      nodes.macd.textContent = nf(D.macd[idx]);
+      nodes.signal.textContent = nf(D.signal[idx]);
+    }
+
+    function timeKey(t){
+      if (t === null || t === undefined) { return null; }
+      if (typeof t === 'string') { return t; }
+      if (typeof t === 'number') { return new Date(t * 1000).toISOString().slice(0, 10); }
+      if (t && t.year) {
+        var mm = t.month < 10 ? '0' + t.month : '' + t.month;
+        var dd = t.day < 10 ? '0' + t.day : '' + t.day;
+        return t.year + '-' + mm + '-' + dd;
+      }
+      return null;
+    }
+
+    chart.subscribeCrosshairMove(function(param){
+      var idx = null;
+      if (param && param.time) {
+        var k = timeKey(param.time);
+        if (k !== null && IDX[k] !== undefined) { idx = IDX[k]; }
+      }
+      paint(idx === null ? total - 1 : idx);
+    });
+
+    /* ---- 기간 버튼 ---- */
+    function cutoff(months){
+      if (!months || !total) { return 0; }
+      var last = D.dates[total - 1].split('-');
+      var d = new Date(+last[0], +last[1] - 1, +last[2]);
+      d.setMonth(d.getMonth() - months);
+      for (var k = 0; k < total; k++) {
+        var p = D.dates[k].split('-');
+        if (new Date(+p[0], +p[1] - 1, +p[2]) >= d) { return k; }
+      }
+      return 0;
+    }
+
+    var RANGES = [['1M', 1, '최근 1개월'], ['3M', 3, '최근 3개월'], ['6M', 6, '최근 6개월'],
+                  ['1Y', 12, '최근 1년'], ['전체', 0, '전체 기간']];
+    function setRange(months, btn){
+      try {
+        if (!months) {
+          chart.timeScale().fitContent();
+        } else {
+          var i0 = cutoff(months);
+          chart.timeScale().setVisibleLogicalRange({from: i0 - 0.5, to: total - 0.5 + 2});
+        }
+      } catch (e) { console.error(e); }
+      Array.prototype.forEach.call(ranges.children, function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      paint(total - 1);
+    }
+
+    RANGES.forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = r[0];
+      b.setAttribute('aria-pressed', 'false');
+      if (r[2]) { b.setAttribute('aria-label', r[2]); }
+      b.addEventListener('click', function(){ setRange(r[1], b); });
+      ranges.appendChild(b);
+    });
+
+    /* 컨테이너 크기 추적: 라이트차트는 패널 구분선 높이까지 더해 배치하므로
+       (패널수-1)px 만큼 여유를 두고 맞춘다. 폰트 로딩·회전에도 시간축이 잘리지 않는다. */
+    var fitRaf = null;
+    function fit(){
+      var w = Math.max(220, host.clientWidth || el.clientWidth || 320);
+      var h = Math.max(220, (host.clientHeight || 480) - 1);
+      try { chart.applyOptions({width: w, height: h}); } catch (e) {}
+    }
+    function scheduleFit(){
+      if (fitRaf) { return; }
+      fitRaf = window.requestAnimationFrame(function(){ fitRaf = null; fit(); tagPanes(); });
+    }
+    resizeLWC = function(){ fit(); tagPanes(); };
+    try {
+      figRO = new ResizeObserver(scheduleFit);
+      figRO.observe(host);
+    } catch (e) {
+      window.addEventListener('resize', scheduleFit);
+    }
+    fit();
+
+    var firstBtn = ranges.children[1] || ranges.children[0];
+    setRange(3, firstBtn);
+
+    /* 크로스헤어 기본 위치: 최근 봉 */
+    setTimeout(function(){
+      try { chart.timeScale().scrollToRealTime(); } catch (e) {}
+    }, 30);
+  }
+
+  /* ======================================================================
+     모드 선택 / 반응형
+     ====================================================================== */
+  function render(kind, depth){
+    depth = depth || 0;
+    if (depth > 1) {
+      showFallback('차트를 표시할 수 없습니다. (차트 라이브러리를 불러오지 못했습니다)');
+      return;
+    }
+    reset();
+    mode = kind;
+    var token = bootToken;
+
+    if (kind === 'plotly') {
+      if (window.Plotly) { drawPlotly(); return; }
+      loadScript([CFG.plotlyLocal, CFG.plotlyCdn], function(){
+        if (token !== bootToken) { return; }
+        if (window.Plotly) { drawPlotly(); } else { render('lwc', depth + 1); }
+      }, function(){
+        if (token === bootToken) { render('lwc', depth + 1); }
+      });
+      return;
+    }
+
+    if (window.LightweightCharts) { drawLWC(); return; }
+    loadScript([CFG.lwcLocal].concat(CFG.lwcCdns), function(){
+      if (token !== bootToken) { return; }
+      if (window.LightweightCharts) { drawLWC(); } else { render('plotly', depth + 1); }
+    }, function(){
+      if (token === bootToken) { render('plotly', depth + 1); }
+    });
+  }
+
+  function currentMode(){ return mode; }
+
+  function onBreakpointChange(){
+    var want = isMobile() ? 'lwc' : 'plotly';
+    if (want !== currentMode()) { render(want); }
+  }
+
+  var mq = window.matchMedia('(max-width: 767px)');
+  if (mq.addEventListener) { mq.addEventListener('change', onBreakpointChange); }
+  else if (mq.addListener) { mq.addListener(onBreakpointChange); }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(function(){
+      if (isMobile() !== (mode === 'lwc')) { onBreakpointChange(); return; }
+      if (mode === 'lwc' && resizeLWC) { resizeLWC(); }
+      else if (mode === 'plotly' && window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
+    }, 180);
+  });
+
+  render(isMobile() ? 'lwc' : 'plotly');
+})();
+</script>
+
+
+<script>
+(function(){
+  var root = document.querySelector('.r-tech6');
+  var tip = document.getElementById('techTip');
+  if (!root || !tip) return;
+
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.r-tc'));
+  var active = null, pinned = false, pressTimer = 0, swallowClick = false;
+  var M = 8, GAP = 10;  // 화면 가장자리 여백 / 카드와 팝오버 사이 간격
+
+  function place(card){
+    tip.style.left = '0px';
+    tip.style.top = '0px';
+    var r = card.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var cx = r.left + r.width / 2;
+    var left = Math.max(M, Math.min(cx - tw / 2, vw - tw - M));
+    var top = r.bottom + GAP, above = false;
+    if (top + th > vh - M){
+      var up = r.top - GAP - th;
+      if (up >= M){ top = up; above = true; }
+      else { top = Math.max(M, vh - th - M); }
+    }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.setProperty('--ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
+    tip.classList.toggle('above', above);
+  }
+
+  function show(card, pin){
+    var src = card.querySelector('.r-tc-tp');
+    if (!src) return;
+    if (active && active !== card) active.setAttribute('aria-expanded', 'false');
+    tip.innerHTML = src.innerHTML;
+    tip.classList.add('on');
+    tip.setAttribute('aria-hidden', 'false');
+    card.setAttribute('aria-expanded', 'true');
+    active = card;
+    pinned = !!pin;
+    place(card);
+  }
+
+  function hide(){
+    if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    if (!active) return;
+    active.setAttribute('aria-expanded', 'false');
+    active = null;
+    pinned = false;
+    swallowClick = false;
+    tip.classList.remove('on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('pointerenter', function(e){
+      if (e.pointerType === 'mouse') show(card, false);
+    });
+    card.addEventListener('pointerleave', function(e){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+      if (e.pointerType === 'mouse' && !pinned) hide();
+    });
+    card.addEventListener('focus', function(){
+      if (active !== card) show(card, pinned);
+    });
+    card.addEventListener('blur', function(){
+      if (!pinned) hide();
+    });
+    // 모바일: 꾹 누르기(380ms) 만으로도 열린다. 짧은 탭은 아래 click 이 토글한다.
+    card.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse') return;
+      if (pressTimer) clearTimeout(pressTimer);
+      pressTimer = setTimeout(function(){
+        pressTimer = 0;
+        show(card, true);
+        swallowClick = true;  // 꾹 누르기 뒤에 오는 click 이 곧바로 닫지 않게
+        setTimeout(function(){ swallowClick = false; }, 800);
+        if (navigator.vibrate){ try { navigator.vibrate(8); } catch (err) {} }
+      }, 380);
+    });
+    card.addEventListener('pointerup', function(){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    });
+    card.addEventListener('pointercancel', function(){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    });
+    card.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    card.addEventListener('click', function(){
+      if (swallowClick){ swallowClick = false; return; }
+      if (active === card && pinned) hide(); else show(card, true);
+    });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+        e.preventDefault();
+        if (active === card && pinned) hide(); else show(card, true);
+      } else if (e.key === 'Escape'){
+        hide();
+      }
+    });
+  });
+
+  // 바깥을 누르면 닫기 (카드 안 클릭은 카드 핸들러가 처리)
+  document.addEventListener('click', function(e){
+    if (!active) return;
+    var el = e.target;
+    if (el && el.closest && el.closest('.r-tc')) return;
+    if (el === tip) return;
+    hide();
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') hide();
+  });
+
+  function reposition(){ if (active) place(active); }
+  window.addEventListener('scroll', reposition, { passive: true });
+  window.addEventListener('resize', reposition);
+  window.addEventListener('orientationchange', function(){ setTimeout(reposition, 220); });
+})();
+</script>
+
+</html>

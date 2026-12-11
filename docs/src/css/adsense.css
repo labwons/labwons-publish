@@ -1,0 +1,183 @@
+/* === Breakpoints ===
+  - mobile:   max-width 767px
+  - tablet:   768px ~ 1023px
+  - labtop:  1024px ~ 1439px
+  - desktop: 1440px ~
+  =================== */
+
+.ad {
+  padding: 10px;
+  background: rgba(242, 244, 249, 0.9);      
+}
+
+@media (max-width: 767px) {
+  .ad {
+    padding: 0;
+  }
+}
+
+.ad-leaderboard {
+  width: 100%;
+  max-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1023px) {
+  .ad-leaderboard {
+    display: none !important;
+  }
+}
+
+.ad-responsive {
+  flex: 0 0 auto;
+  margin: 0 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1023px) {
+  .ad-responsive {
+    margin: 0 0 10px 0;
+  }
+}
+
+/* === labtop (1024px ~ 1439px) 광고 공백 해소 ===
+   기존 규칙은 이 구간에서 .ad-responsive 를 통째로 숨겨, 좌측 스카이스크래퍼와
+   모바일/태블릿용 반응형 배너가 함께 사라지고 리더보드만 남았다.
+   이 구간은 좌측 160px 사이드를 붙이면 본문 폭(시장지도/버블 최소 폭)이 모자라므로
+   사이드는 계속 숨기되, 이미 페이지에 있는 반응형 배너(.ad-in-display-mobile)를
+   상단 리더보드 자리로 올려 상단 광고가 비지 않게 한다.
+
+   @media (min-width: 1024px) and (max-width: 1439px) {   // _deprecated: 아래 'labtop 광고 배치' 블록으로 대체
+     .ad-responsive {
+       display: none;
+     }
+   }
+   ============================================= */
+
+.ad-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-infeed {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-in-leaderboard {
+  min-width: 468px;
+  max-width: 730px;
+  width: 728px;
+  min-height: 60px;
+  max-height: 90px;
+  height: 90px;
+  margin: 10px;
+}
+
+.ad-in-skyscraper {
+  max-width: 160px;
+  width: 160px;
+  min-height: 600px;
+  height: 600px;
+  margin: 10px;
+}
+
+.ad-in-display-mobile {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .ad-in-skyscraper {
+    display: none;
+  }
+
+  .ad-in-display-mobile {
+    display: block;
+    width: 100%;
+    min-height: 250px;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .ad-in-skyscraper {
+    width: 160px;
+  }
+}
+
+.ad-in-display {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 250px;  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ad-in-display > .adsbygoogle {
+  min-width: 760px;
+}
+
+@media (max-width: 1023px) {
+  .ad-in-display > .adsbygoogle {
+    min-width: 100%;
+    width: 100%;
+  }
+}
+
+.ad-in-infeed {
+  flex: 1 0 auto;
+  max-height: 360px;
+}
+
+/* === labtop (1024px ~ 1439px) 광고 배치 ===
+   노트북 구간에서 "상단·사이드 광고가 모두 빠지는" 공백을 없앤다.
+   - 사이드(160×600)는 이 구간에 끼우면 본문 최소 폭이 모자라 계속 숨긴다.
+   - 대신 페이지에 이미 있는 반응형 배너(.ad-in-display-mobile, data-ad-format=auto)를
+     본문 위로 올려 상단 광고 자리를 대신하게 한다.
+   - 상단이 비지 않도록 같은 자리의 728×90 리더보드는 이 구간에서 내린다.
+   ※ 위쪽 기본 규칙(display:none/block)보다 뒤에 와야 하므로 파일 끝에 둔다.
+   ====================================================================== */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  /* style.css 가 나중에 로드되며 .container-* 의 display/flex-wrap 을 다시 선언하므로
+     선택자를 한 단계 구체적으로 쓴다. */
+  .container.container-leaderboard {
+    display: none;
+  }
+
+  .container.container-service {
+    flex-wrap: wrap;
+  }
+
+  .container-service > .ad-responsive {
+    order: -1;
+    flex: 1 0 100%;
+    box-sizing: border-box;
+    margin: 0 0 10px 0;
+  }
+
+  .container-service .ad-in-skyscraper {
+    display: none;
+  }
+
+  .container-service .ad-in-display-mobile {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+  }
+
+  /* 본문이 남은 폭으로 줄어들 수 있어야 가로 스크롤이 생기지 않는다 */
+  .container.container-service > .content-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

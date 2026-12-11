@@ -1,0 +1,329 @@
+{% extends "layout-1.0.0.html" %}
+{% set NOTICE = "모든 투자의 책임은 당사자에게 있습니다. 
+본 자료는 법적 효력이 없으며 열람 시점에 따라 정보가 상이할 수 있습니다.
+모바일 환경에서는 일부 기능이 제한되거나 사용이 불편할 수 있습니다. 
+태블릿PC, 노트북 또는 데스크톱PC에 특화되어있습니다." %}
+{% set faq = [
+  {'q': '사용법을 모르겠어요.', 
+   'a': '영상을 통해 사용법을 확인하세요. (영상 준비 중)'},
+  {'q': '자료 출처가 어디인가요?', 
+   'a': '한국은행 경제통계시스템과 미국 연방준비경제데이터 시스템 입니다. 일부 데이터(YoY, MoM)은 가공되었습니다.'},
+  {'q': '언제 업데이트 되나요?', 
+   'a': '주가 지수는 정규장 시간 마감(15:30) 이후 15분~30분 내, 기타 데이터는 한국 시간 저녁 9시 이후에 업데이트 됩니다.'},
+  {'q': '사용하다 불편한 점이 있어요. 고쳐주세요.',
+   'a': '고장 신고, 정보 정정 및 기타 문의는 snob.labwons@gmail.com 으로 연락주세요!<i class="bi bi-emoji-smile-fill"></i>'},
+  {'q': '정보 수정이 필요해요.',
+   'a': '고장 신고, 정보 정정 및 기타 문의는 snob.labwons@gmail.com 으로 연락주세요!<i class="bi bi-emoji-smile-fill"></i>'},
+] %}
+
+
+{% block meta %}
+  <meta name="description" content="거시 경제 지표를 비교하며 시장 상황을 점검할 수 있습니다. 리스크 관리를 위해 필요합니다.">
+  <meta property="og:title" content="LAB￦ONS: 경제 지표">
+  <meta property="og:image" content="/src/img/thumbnail-macro_1200x630.jpg">
+  <meta property="og:description" content="거시 경제 지표를 비교하며 시장 상황을 점검할 수 있습니다. 리스크 관리를 위해 필요합니다.">
+  <meta property="og:type" content="website">
+{% endblock %}
+
+{% block dependencies %}
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/src/js/jquery-3.6.1.min.js"></script>
+  <script src="/src/js/select2.min.js"></script>
+  <script src="/src/js/purecounter-1.0.5.min.js"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> -->
+  <script src="/src/js/plotly-2.35.2-r0.1.min.js"></script>
+{% endblock %}
+
+{% block style %}
+  <style>
+    .service-nav {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-bottom: 6px;
+      padding: 0 2px 0 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .service-nav .nav-container {
+      flex: 0 0 auto;
+      width: 33.3333%;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+
+    .service-nav .nav-container .axis-name {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      color: #fff;
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 700;
+      background-color: var(--nav-color);
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+
+    .service-nav .nav-container > select {
+      flex: 1 0 auto;
+      height: 28px;
+      margin: 0;      
+      padding: 0px 8px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      box-sizing: border-box;
+      cursor: pointer;
+      font-family: var(--font-family);
+      font-size: 14px;
+      background-color: #fff !important;
+    }
+
+    .selection {
+      font-family: var(--font-family) !important;
+      font-size: 13px !important;
+    }
+
+    .select2-container,
+    .select2-container .select2-selection--single,
+    .select2-container .select2-selection--multiple,
+    .select2-container .select2-results__option,
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+      font-family: var(--font-family) !important;
+      font-size: 13px !important;
+      color: var(--nav-color) !important;
+    }
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+      color: #fff !important;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+      border: 1px solid #aaa !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+      font-size: 13px !important;
+      background-color: var(--nav-color) !important; 
+      border: 1px solid var(--nav-color) !important;
+      color: #fff !important;
+    }
+
+    @media (max-width: 767px) {
+      .select2-container,
+      .select2-container .select2-selection--single,
+      .select2-container .select2-selection--multiple,
+      .select2-container .select2-results__option,
+      .select2-container--default .select2-selection--multiple .select2-selection__choice,
+      .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        font-size: 11px !important;
+      }
+    }
+
+    @media (max-width: 767px){
+      .service-nav {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 4px;
+      }
+
+      .service-nav .nav-container {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+    }
+
+    .service-app {
+      flex: 1 0 auto;
+      height: 75vh;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+    }
+
+    @media (max-width: 767px) {
+      .service-app {
+        height: 55vh;
+      } 
+    }
+
+    .service-app .plot {
+      flex: 1 0 auto;
+    }
+
+    .service-footer {
+      flex: 0 0 auto;
+    }
+
+    .service-footer .notice {
+      font-family: var(--font-family);
+      font-size: 12px;
+      color: var(--default-color);
+    }
+
+    .js-plotly-plot .plotly .modebar-group {
+      padding-left: 0 !important;
+    }
+
+    .js-plotly-plot .plotly .modebar-group .modebar-btn > i {
+      opacity: 0.3;
+      font-weight: 700;
+    }
+
+    @media (max-width: 767px) {
+      .js-plotly-plot .plotly .modebar-group .modebar-btn > i {
+        opacity: 0.8;
+      }
+    }
+
+    #swal2-title {
+      font-size: 18px !important;
+    }
+
+    .content-number {
+      flex: 1 0 auto;
+      width: 20%;
+      padding: 20px 30px;
+      background-color: #fff;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 767px) {
+      .content-number {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .content-number {
+        width: 45%;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1439px) {
+      .content-number {
+        width: 30%;
+      }
+    }
+
+    .content-number-icon {
+      font-size: 42px;
+    }
+
+    .content-number-item {
+      flex: 1 0 auto;
+    }
+
+    .content-number-item .content-number-name {
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: 14px;
+      color: var(--default-color);
+    }
+
+    .content-number-item .content-number-value > span {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--nav-color)
+    }
+
+    @media (max-width: 767px) {
+      .content-number-item .content-number-value > span {
+        font-size: 24px;
+      }
+    }
+
+    .content-number-item .content-number-unit {
+      font-size: 18px !important;
+    }
+
+    .content-number-item .content-number-change {
+      font-family: var(--font-family);
+      font-size: 16px !important;
+    }
+
+  </style>
+{% endblock %}
+
+{% block data %}
+  <script type="text/javascript">
+    const SERVICE = "macro";
+    const srcIndicatorOpt = {{ srcIndicatorOpt }};
+    const srcIndicator = {{ srcIndicator }};
+  </script>
+{% endblock %}
+
+{% block content %}
+          <!-- MACRO -->
+          <div class="service-nav">
+            <div class="nav-container">
+              <span class="axis-name" title="좌축 지표 선택. 최대 3개">Y1</span>
+              <select name="y1" class="y1" multiple="multiple"></select>
+            </div>
+            <div class="nav-container" style="justify-content: flex-end;">
+              <span class="axis-name" title="우축 지표 선택. 최대 3개">Y2</span>
+              <select name="y2" class="y2" multiple="multiple"></select>
+            </div>
+          </div>
+  
+          <div class="service-app">
+            <div class="plot" id="plotly"></div>
+          </div>
+  
+          <div class="service-footer">
+            <div class="notice">{{ NOTICE }}</div>
+          </div>
+          <!-- END MACRO -->
+{% endblock %}
+
+{% block content_addon %}
+    <section class="section section-flow">
+      <div class="container container-title">
+        <h2 class="main-title">STATUS</h2>
+        <p class="sub-title">{{ tradingDate }}</p>
+      </div>
+
+      <div class="container container-content">{% for item in srcStatus %}
+        <div class="content-number" data-symbol="{{ item['code'] }}" title="기준 일자: {{ item['date'] }}">
+          <i class="bi {{ item['icon'] }} content-number-icon" style="color:{{ item['color'] }};"></i>
+          <div class="content-number-item">
+            <div class="content-number-label">
+              <span class="content-number-name">{{ item['name'] }}</span>
+            </div>
+            <div class="content-number-value">{% if item['code'] in ['901Y056S23A', '901Y056S23E', '901Y056S23F'] %}
+              <span>{{ item['value'] }}</span>{% else %}
+              <span 
+                data-purecounter-start="0" 
+                data-purecounter-end="{{ item['value'] }}" 
+                data-purecounter-decimals="{{ item['digit'] }}"
+                data-purecounter-duration="1.5"
+                class="purecounter">
+              </span>{% endif %}
+              <span class="content-number-unit">{{ item['unit'] }}</span>
+            </div>
+            <div class="content-number-change" style="color:{{ item['color'] }};">{{ item['change'] }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+        
+      </div>
+    </section>
+{% endblock %}
