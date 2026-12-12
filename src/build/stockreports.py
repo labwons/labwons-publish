@@ -2733,9 +2733,18 @@ def publish_feeds(docs: Path, info: TickerInfo, headline: str) -> list[str]:
 # --------------------------------------------------------------------------- #
 # 시세 조회 — KRX 정규장(15:30) 마감가 단일화
 # --------------------------------------------------------------------------- #
-# 시장지도(`https://labwons.com/`)가 쓰는 정규장 종가 표. labwons-manager 공개 저장소에 있다.
-MARKET_PRICES_URL = "https://raw.githubusercontent.com/labwons/labwons-manager/main/data/src/prices.parquet"
+# 시장지도(`https://labwons.com/`)가 쓰는 정규장 종가 표.
+# 원본은 `labwons/labwons-manager`(private)의 `data/src/prices.parquet` 이고, `BUILD LABWONS` 가
+# 같은 파일을 이 저장소의 `data/src/prices.parquet` 로 복사해 함께 푸시한다(2026-12-12).
+# manager 가 private 이라 무인증 raw 요청은 404 이므로(기존 `MARKET_PRICES_URL`),
+# 아래 경로는 토큰이 있을 때만 쓰는 마지막 수단으로 남겨 둔다.
+MARKET_PRICES_REPO_URL = (
+    "https://raw.githubusercontent.com/labwons/labwons-manager/main/data/src/prices.parquet"
+)
+MARKET_PRICES_URL = MARKET_PRICES_REPO_URL  # 기존 이름 (호환용)
+MARKET_PRICES_API_URL = "https://api.github.com/repos/labwons/labwons-manager/contents/data/src/prices.parquet"
 MARKET_PRICES_ENV = "LABWONS_PRICES_PARQUET"
+MARKET_PRICES_TOKEN_ENVS = ("LABWONS_GITHUB_TOKEN", "PAT_LABWONS")
 OHLCV_COLUMNS = ["시가", "고가", "저가", "종가", "거래량", "거래대금"]
 
 _market_prices_cache: pd.DataFrame | None = None
@@ -2769,12 +2778,15 @@ def fetch_ohlcv_deprecated(ticker: str, days: int = 800) -> pd.DataFrame:
     raise RuntimeError(f"{ticker} 일별 시세를 가져오지 못했습니다.")
 
 
-def market_prices() -> pd.DataFrame:
-    """시장지도 종가 표(`prices.parquet`). 한 번만 읽고 실패하면 빈 DataFrame.
+def market_prices_deprecated() -> pd.DataFrame:
+    """기존 구현 (보존용). 호출하지 않는다.
 
-    읽는 순서: ① `LABWONS_PRICES_PARQUET` 환경 변수 경로 ② 같은 워크스페이스의
-    `labwons-manager/data/src/prices.parquet` ③ 원격 `MARKET_PRICES_URL`.
-    `BUILD STOCKS` 러너에는 ②가 없으므로 ③으로 받는다(labwons-manager 공개 저장소).
+    읽는 순서가 ① `LABWONS_PRICES_PARQUET` 환경 변수 경로 ② 같은 워크스페이스의
+    `labwons-manager/data/src/prices.parquet` ③ 원격 `MARKET_PRICES_URL` 이었다.
+    ③은 `labwons-manager` 가 공개 저장소이던 시절의 전제라서, private 으로 바뀐 뒤로는
+    `BUILD STOCKS`·`BUILD LABWONS` 러너 모두 404 로 실패했다. ②도 러너 레이아웃
+    (`<workspace>/repo`)에서는 `<workspace>/labwons-manager/...` 가 없어 늘 건너뛰었다.
+    그래서 새 `market_prices` 가 이 저장소에 함께 커밋되는 사본을 먼저 읽는다.
     """
     global _market_prices_cache, _market_prices_loaded
     if _market_prices_loaded:
@@ -2807,6 +2819,96 @@ def market_prices() -> pd.DataFrame:
             return table
         except Exception as e:  # noqa: BLE001 - 원천이 하나 더 있으므로 계속 시도
             print(f"[warn] prices.parquet 읽기 실패({src}): {type(e).__name__}: {e}", file=sys.stderr)
+    _market_prices_cache = None
+    return pd.DataFrame()
+
+
+def _github_token() -> str | None:
+    """`labwons-manager`(private)를 읽을 수 있는 토큰. 없으면 None.
+
+    `BUILD STOCKS` 러너에는 시크릿이 연결돼 있지 않아 보통 None 이고, 그때는 토큰이 필요한
+    원천을 건너뛴다. 나중에 `build-stocks.yml` 실행 스텝에
+    `env: LABWONS_GITHUB_TOKEN: ${{ secrets.PAT_LABWONS }}` 한 줄을 넣으면 자동으로 쓰인다.
+    """
+    for name in MARKET_PRICES_TOKEN_ENVS:
+        value = (os.environ.get(name) or "").strip()
+        if value:
+            return value
+    return None
+
+
+def _read_parquet_url(url: str, token: str | None = None, api: bool = False) -> pd.DataFrame:
+    """URL 에서 parquet 을 읽는다. `api=True` 면 GitHub contents API(raw) 응답으로 읽는다."""
+    import requests
+
+    headers = {"Accept": "application/vnd.github.raw"} if api else {}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    resp = requests.get(url, headers=headers, timeout=30)
+    resp.raise_for_status()
+    return pd.read_parquet(io.BytesIO(resp.content))
+
+
+def market_prices() -> pd.DataFrame:
+    """시장지도 종가 표(`prices.parquet`). 한 번만 읽고 실패하면 빈 DataFrame.
+    (기존 구현은 `market_prices_deprecated`)
+
+    읽는 순서: ① `LABWONS_PRICES_PARQUET` 환경 변수 경로
+    ② 이 저장소의 `data/src/prices.parquet` — `BUILD LABWONS` 가 manager 원본을 복사해 함께
+      커밋한다. `BUILD STOCKS` 는 이 사본을 로컬에서 읽으므로 네트워크·인증이 필요 없다.
+    ③ 같은 워크스페이스의 `labwons-manager/data/src/prices.parquet` (로컬 개발용)
+    ④ 토큰이 있을 때만 GitHub contents API 로 manager 원본
+    ⑤ (마지막 수단) 무인증 raw `MARKET_PRICES_URL` — manager 가 private 이면 404.
+
+    `labwons-manager` 가 private 으로 바뀐 뒤 ⑤만 남아 404 경고가 났고, 그 때문에
+    `_overlay_market_close`·`_append_market_rows` 가 통째로 건너뛰어졌다. ②가 그 자리를 맡는다.
+    """
+    global _market_prices_cache, _market_prices_loaded
+    if _market_prices_loaded:
+        return _market_prices_cache if _market_prices_cache is not None else pd.DataFrame()
+    _market_prices_loaded = True
+
+    env_path = (os.environ.get(MARKET_PRICES_ENV) or "").strip()
+    local_paths: list[str] = []
+    if env_path and not env_path.startswith("http"):
+        local_paths.append(env_path)
+    local_paths.append(str(REPO_ROOT / "data" / "src" / "prices.parquet"))
+    local_paths.append(str(REPO_ROOT.parent / "labwons-manager" / "data" / "src" / "prices.parquet"))
+
+    for src in local_paths:
+        if not Path(src).is_file():
+            continue
+        try:
+            table = pd.read_parquet(src)
+        except Exception as e:  # noqa: BLE001 - 원격 원천도 있으므로 계속 시도
+            print(f"[warn] prices.parquet 읽기 실패({src}): {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        if table.empty:
+            continue
+        _market_prices_cache = table
+        print(f"[info] 시장지도 종가 표: {src}")
+        return table
+
+    token = _github_token()
+    remote: list[tuple[str, str | None, bool]] = []
+    if env_path.startswith("http"):
+        remote.append((env_path, None, False))
+    if token:
+        remote.append((MARKET_PRICES_API_URL, token, True))
+    remote.append((MARKET_PRICES_URL, None, False))
+
+    for url, url_token, api in remote:
+        try:
+            table = _read_parquet_url(url, url_token, api=api)
+        except Exception as e:  # noqa: BLE001 - 원천이 하나 더 있으므로 계속 시도
+            print(f"[warn] prices.parquet 읽기 실패({url}): {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        if table.empty:
+            continue
+        _market_prices_cache = table
+        print(f"[info] 시장지도 종가 표: {url}")
+        return table
+
     _market_prices_cache = None
     return pd.DataFrame()
 
