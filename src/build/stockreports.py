@@ -84,6 +84,28 @@ def _listing() -> pd.DataFrame:
     return df
 
 
+def _as_name(value: Any) -> str | None:
+    """상장 목록·pykrx 조회가 DataFrame/Series 를 돌려줘도 종목명 문자열만 꺼낸다.
+
+    `pykrx.stock.get_market_ticker_name` 이 조회 실패 시 빈 DataFrame 을 돌려주는 경우가 있어
+    `if not name:` 에서 `ValueError: The truth value of a DataFrame is ambiguous` 가 났다
+    (2026-12-12 `BUILD STOCKS` 에서 STATUS 외 기존 종목 61개가 이 오유로 실패).
+    빈 값이면 None 을 돌려준다.
+    """
+    if value is None:
+        return None
+    if isinstance(value, pd.DataFrame):
+        if value.empty:
+            return None
+        value = value.iloc[0, 0]
+    elif isinstance(value, pd.Series):
+        if value.empty:
+            return None
+        value = value.iloc[0]
+    text = str(value).strip()
+    return text or None
+
+
 def resolve_ticker(query: str) -> TickerInfo:
     q = str(query).strip()
     if not q:
@@ -95,13 +117,13 @@ def resolve_ticker(query: str) -> TickerInfo:
         ticker = q
         name, market = None, None
         if not listing.empty and ticker in listing.index:
-            name = str(listing.loc[ticker, "종목"])
+            name = _as_name(listing.loc[ticker, "종목"])
             market = MARKET_KO.get(str(listing.loc[ticker, "시장"]), str(listing.loc[ticker, "시장"]))
         if name is None:
             from pykrx import stock
 
             try:
-                name = stock.get_market_ticker_name(ticker)
+                name = _as_name(stock.get_market_ticker_name(ticker))
             except Exception:
                 name = None
             if not listing.empty:
@@ -3149,6 +3171,7 @@ STATUS_RE = re.compile(r'<div class="service-status-value" data-ticker="(\d{6})"
 STATUS_LINKED_RE = re.compile(r'<a class="service-status-value" data-ticker="(\d{6})"[^>]*>(.*?)</a>', re.S)
 STATUS_NAME_RE = re.compile(r"<span>(.*?)</span>", re.S)
 TICKER_DIR_RE = re.compile(r"\d{6}")
+REPORT_TITLE_RE = re.compile(r"<title>(.*?)\((\d{6})\)", re.S)
 
 
 def status_items(html_text: str) -> list[tuple[str, str]]:
@@ -3186,6 +3209,32 @@ def existing_stock_items(docs: Path) -> list[tuple[str, str]]:
         for child in sorted(stocks.iterdir(), key=lambda p: p.name)
         if child.is_dir() and TICKER_DIR_RE.fullmatch(child.name) and (child / "index.html").is_file()
     ]
+
+
+def _report_name(path: Path) -> str:
+    """이밌 생성된 종목 리포트의 `<title>` 에서 종목명만 꿈어낸다. 없으면 빈 문자열."""
+    try:
+        head = path.read_text(encoding="utf-8", errors="ignore")[:4000]
+    except OSError:
+        return ""
+    match = REPORT_TITLE_RE.search(head)
+    if not match:
+        return ""
+    name = re.sub(r"^\s*LAB[^:]*:\s*", "", match.group(1))
+    return _unescape(name).strip()
+
+
+def existing_stock_items_with_names(docs: Path) -> list[tuple[str, str]]:
+    """`docs/stocks/` 에 이미 생성된 종목 (티커, 종목명). 이름은 기존 리포트에서 읽는다.
+
+    `existing_stock_items` 는 이름을 비워 두고 상장 목록·`pykrx` 해석에 맡기는데, 그 조회가
+    실패하면 `resolve_or_fallback` 이 예외를 던져 리포트를 갱신하지 못한다(2026-12-12
+    `BUILD STOCKS` 에서 STATUS 외 기존 종목 61개가 실패). 기존 리포트의 `<title>` 에
+    종목명이 있으므로 네트워크 없이 그값을 쓴다.
+    """
+    stocks = docs / "stocks"
+    return [(ticker, _report_name(stocks / ticker / "index.html"))
+            for ticker, _ in existing_stock_items(docs)]
 
 
 def linkify_status(index: Path) -> int:
@@ -3333,7 +3382,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         # STATUS 에서 빠진 기존 종목(docs/stocks/{ticker}/)도 함께 갱신한다.
         # 중복은 STATUS 항목을 우선하고(종목명 유지), 새 종목은 티커 순으로 뒤에 붙인다.
         known = {ticker for ticker, _name in items}
-        added = [item for item in existing_stock_items(docs) if item[0] not in known]
+        added = [item for item in existing_stock_items_with_names(docs) if item[0] not in known]
         if added:
             print(f"[status] STATUS 외 기존 종목 {len(added)}개 추가: " + ", ".join(t for t, _ in added))
         items = items + added
