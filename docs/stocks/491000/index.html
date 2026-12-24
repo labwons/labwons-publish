@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <meta name="description" content="리브스메드(491000)의 주가·거래량·기술적 지표와 FnGuide 재무·컨센서스 데이터를 한 화면에 정리한 종목 분석 리포트입니다.">
+  <meta property="og:title" content="LAB￦ONS: 리브스메드 종목 분석">
+  <meta property="og:image" content="/src/img/thumbnail-stock_1200x630.jpg">
+  <meta property="og:description" content="리브스메드(491000) 29,650원, 1년 –">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://labwons.com/stocks/491000/">
+  <link rel="canonical" href="https://labwons.com/stocks/491000/">
+
+  <meta name="google-site-verification" content="bacQQ5KRvmfMs3AgsuRVh2Imw23ahtlIVVMZZhdBI7A" />
+  <meta name="google-adsense-account" content="ca-pub-7507574593260609">
+
+  <title>LAB￦ONS: 리브스메드(491000) 종목 분석</title>
+
+  <!-- Favicons -->
+  <link href="/src/img/favicon.ico" rel="icon">
+
+  <!-- Dependencies -->
+  <script src="/src/js/jquery-3.6.1.min.js"></script>
+  <!-- 차트 라이브러리는 차트 스크립트가 화면 폭에 맞춰 동적으로 불러온다
+       (데스크톱: Plotly / 모바일: Lightweight Charts) -->
+  <script src="/src/js/labwons-1.0.0.min.js" defer></script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7507574593260609" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7CRJE72D4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-M7CRJE72D4');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KJFQ72Z8');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- CSS Files -->
+  <link href="/src/css/icon.min.css" rel="stylesheet">
+  <link href="/src/css/adsense.min.css" rel="stylesheet">
+  <link href="/src/css/style.min.css" rel="stylesheet">
+
+  <!-- Style Sheet -->
+  <style>
+.report{
+  font-family:var(--font-family);color:var(--default-color);
+  font-variant-numeric:tabular-nums;line-height:1.5;
+  min-width:0;max-width:100%;
+}
+/* 사이트 기본값(flex:1 0 auto)은 표의 min-content 폭까지 벌어져 잘리므로 줄어들 수 있게 한다 */
+.container-service > .content-main{flex:1 1 auto;min-width:0;width:100%}
+.report a{color:var(--nav-color)}
+body{font-family:var(--font-family);color:var(--default-color);background:#fff}
+
+/* hero */
+.r-hero{
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;
+  background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);
+  padding:26px 28px 22px;margin-top:12px;
+}
+.r-hero-main{min-width:0}
+.r-hero h1{margin:6px 0 0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.6px;color:var(--nav-color)}
+.r-hero h1 .code{font-size:.5em;font-weight:700;letter-spacing:0;color:#888;vertical-align:baseline;margin-left:8px}
+.r-hero .ids{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:#f3f5f9;color:var(--default-color);
+  border:1px solid #e3e8f0;
+}
+.chip.mkt{background:#eef2fa;color:var(--nav-color);border-color:#d8e0f0}
+.r-price{text-align:right;min-width:230px;margin-left:auto}
+.r-price .price-row{display:flex;justify-content:flex-end;align-items:baseline;gap:10px}
+.r-price .asof{font-size:12.5px;font-weight:600;color:lightgrey;white-space:nowrap;margin-top:4px}
+.r-price .price{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1;color:var(--nav-color)}
+.r-price .price span{font-size:17px;font-weight:700;margin-left:2px;color:var(--default-color)}
+.r-price .chg{font-size:14.5px;font-weight:700}
+.r-price .chg small{font-size:11.5px;font-weight:600;color:#888;margin-left:2px}
+.up{color:#C92A2A}.down{color:#1861A8}.flat{color:#888}
+
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;width:100%}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:4px;
+  background:#f7f8fb;border:1px solid #e6eaf2;font-size:12.5px;color:var(--default-color);
+}
+.badge b{color:var(--nav-color);font-weight:700}
+.badge .k{font-size:11.5px;color:#888;font-weight:600}
+.badge.accent{background:#eef2fa;border-color:#d8e0f0}
+
+.tiles{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;
+  margin-top:10px;border-top:1px solid #eef1f5;padding-top:9px;
+}
+.tile{padding:2px 0;min-width:0}
+.tile .k{font-size:11.5px;color:#888;font-weight:600;letter-spacing:.2px}
+.tile .v{font-size:15.5px;font-weight:700;color:var(--nav-color);margin-top:3px}
+.tile .s{font-size:11.5px;color:#888;margin-top:2px}
+
+/* section */
+.r-sec{margin-top:34px}
+.r-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 12px}
+.r-h h2{
+  font-size:17px;margin:0;line-height:1.25;color:var(--nav-color);font-weight:800;
+  border-left:4px solid var(--nav-color);padding-left:10px;
+}
+.r-h .hint{font-size:12px;color:#888}
+.r-card{background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1)}
+
+/* chart */
+.r-chart{padding:16px 16px 6px}
+.r-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#888;padding:2px 2px 8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+#chart{width:100%;height:60dvh}
+.chart-fallback{display:none;padding:40px;text-align:center;color:#888;font-size:13px}
+
+/* tech cards */
+.r-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r-tcard{padding:18px 18px 16px}
+.r-tcard .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.r-tcard .name{font-size:12.5px;font-weight:700;color:#888}
+.r-tcard .state{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3f5f9;color:var(--default-color);white-space:nowrap}
+.r-tcard .state.up{background:#fbeeee;color:#C92A2A}
+.r-tcard .state.down{background:#eaeff5;color:#1861A8}
+.r-tcard .value{font-size:23px;font-weight:800;color:var(--nav-color);margin:10px 0 2px;letter-spacing:-.4px}
+.r-tcard .desc{font-size:12.5px;color:var(--default-color);line-height:1.6}
+.r-tcard .desc em{font-style:normal;font-weight:700;color:var(--nav-color)}
+.r-tcard .desc em.pos{color:#C92A2A}
+.r-tcard .desc em.neg{color:#1861A8}
+.bar{height:6px;border-radius:999px;background:#eef0f5;position:relative;margin:12px 0 6px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#8ba0c9,var(--nav-color))}
+.bar b{position:absolute;top:-3px;width:2px;height:12px;background:#c3cad6}
+.rangerow{display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin:0 0 6px}
+
+/* 기술적 분석 요약: 수익률 섹션과 같은 톤의 6카드 압축 + 상세 팝오버 */
+.r-tech6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+/* 와이드 화면에서는 수익률 섹션처럼 6개를 한 줄로 */
+@media (min-width:1600px){.r-tech6{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
+.r-tc{
+  position:relative;display:flex;flex-direction:column;min-width:0;text-align:left;
+  background:#fff;border:1px solid #eef1f5;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);
+  padding:14px 16px 13px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  user-select:none;touch-action:manipulation;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.r-tc:hover,.r-tc:focus-visible,.r-tc[aria-expanded="true"]{
+  border-color:#cdd8ec;box-shadow:0 6px 22px rgba(1,41,112,.14);
+}
+.r-tc:focus-visible{outline:2px solid #4154f1;outline-offset:2px}
+.r-tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.r-tc-k{font-size:11.5px;color:#888;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-tc-tag{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:#f3f5f9;color:#5b6474;white-space:nowrap;font-style:normal;
+}
+.r-tc-tag.up{background:#fbeeee;color:#C92A2A}
+.r-tc-tag.down{background:#eaeff5;color:#1861A8}
+.r-tc-v{
+  font-size:20px;font-weight:800;color:var(--nav-color);letter-spacing:-.3px;
+  line-height:1.2;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.r-tc-s{font-size:11.5px;color:#8a93a6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-tc-bar{position:relative;height:5px;border-radius:999px;background:#eef0f5;margin-top:9px;overflow:hidden}
+.r-tc-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,#8ba0c9,var(--nav-color))}
+.r-tc-bar b{position:absolute;top:-2px;width:1.5px;height:9px;background:#c9d1e0}
+/* 공용 팝오버 (body 끝에 하나만 둔다) */
+.r-tip{
+  position:fixed;left:0;top:0;z-index:1200;
+  width:min(320px,calc(100vw - 20px));box-sizing:border-box;
+  background:#0e1e3d;color:#fff;border-radius:8px;padding:12px 14px 13px;
+  box-shadow:0 14px 34px rgba(6,16,35,.34);
+  font-family:var(--font-family);font-size:12.5px;line-height:1.6;font-weight:400;
+  opacity:0;visibility:hidden;transform:translateY(-3px);pointer-events:none;
+  transition:opacity .13s ease,transform .13s ease,visibility .13s;
+}
+.r-tip.on{opacity:1;visibility:visible;transform:none}
+.r-tip::after{
+  content:"";position:absolute;width:9px;height:9px;background:#0e1e3d;
+  transform:rotate(45deg);left:var(--ax,24px);margin-left:-4.5px;bottom:-4px;
+}
+.r-tip.above::after{bottom:auto;top:-4px}
+.r-tip-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.r-tip-h b{font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.1px}
+.r-tip .r-tc-tag{background:rgba(255,255,255,.14);color:#dbe4f5}
+.r-tip .r-tc-tag.up{background:rgba(255,120,120,.22);color:#ffb9b9}
+.r-tip .r-tc-tag.down{background:rgba(90,160,255,.22);color:#a3c8ff}
+.r-tip-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
+.r-tip-rows span{color:#9fb0cf;font-size:11.5px;white-space:nowrap}
+.r-tip-rows b{color:#fff;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.r-tip-note{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);color:#c7d3e8;font-size:11.5px;line-height:1.6}
+.r-tip-note em{font-style:normal;font-weight:700;color:#fff}
+.hint-pc{display:inline}
+
+/* returns */
+.r-rets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.r-ret{background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);padding:14px 16px}
+.r-ret .k{font-size:11.5px;color:#888;font-weight:600}
+.r-ret .v{font-size:17px;font-weight:800;margin-top:4px}
+
+/* tables */
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;background:#fff;border-radius:6px;
+  box-shadow:0 0 30px rgba(0,0,0,.1);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  overscroll-behavior-x:contain}
+.tablewrap table{width:100%;min-width:max-content;border-collapse:collapse;font-family:var(--font-family);font-size:12.5px;background:#fff}
+.tablewrap thead th{
+  position:static;background:var(--nav-color);color:#fff;font-weight:600;font-size:12px;
+  padding:10px 12px;text-align:right;white-space:nowrap;border:1px solid #0b2c63;cursor:default;
+}
+.tablewrap thead th:first-child{text-align:left}
+.tablewrap tbody th{
+  text-align:left;font-weight:700;color:var(--nav-color);background:#e9ebef;
+  white-space:nowrap;padding:9px 12px;border:1px solid #ddd;
+}
+.tablewrap tbody td{
+  padding:9px 12px;text-align:right;white-space:nowrap;border:1px solid #ddd;color:var(--default-color);
+}
+.tablewrap tbody tr:hover td{background:#f7f9fc}
+.tablewrap tbody tr:hover th{background:#e3e6ec}
+.tablewrap thead th.est{background:#173b83;color:#fff}
+.tablewrap tbody td.est{background:#f4f6fa;color:#666}
+.tablewrap td.neg{color:#1861A8}
+.flag{font-size:9.5px;font-weight:800;color:#4154f1;margin-left:2px;vertical-align:super}
+.unit{font-size:10.5px;color:#999;font-weight:600;margin-left:4px}
+.r-note{font-size:11.5px;color:#888;margin:10px 2px 0;line-height:1.7}
+.r-note b,.r-note strong{color:var(--default-color)}
+
+/* valuation */
+.r-val{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,.1);overflow:hidden}
+.r-val .cell{padding:16px;border-right:1px solid #eef1f5;border-bottom:1px solid #eef1f5;min-width:0}
+.r-val .cell:nth-child(4n){border-right:0}
+.r-val .cell .k{font-size:11.5px;color:#888;font-weight:600}
+.r-val .cell .v{font-size:18px;font-weight:800;color:var(--nav-color);margin-top:4px;letter-spacing:-.3px}
+.r-val .cell .s{font-size:11px;color:#999;margin-top:2px}
+.r-two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+/* 그리드/플렉스 아이템의 기본 min-width:auto 는 표의 min-content 폭까지 벌어져
+   .tablewrap 이 스크롤할 여지를 없애고 부모(.container overflow:hidden)에서 잘린다 */
+.r-two>div{min-width:0}
+.r-subhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+.r-subhead h3{font-size:14px;margin:0;color:var(--nav-color);font-weight:800}
+.r-subhead span{font-size:11.5px;color:#888}
+
+/* notice */
+.r-notice{
+  margin-top:32px;font-family:var(--font-family);font-size:12px;line-height:1.8;color:var(--default-color);
+  background:#f7f8fb;border:1px solid #e6eaf2;border-radius:6px;padding:14px 16px;
+}
+.r-notice b{color:var(--nav-color)}
+
+/* 모바일 차트: TradingView Lightweight Charts */
+#chart{position:relative;min-width:0}
+.lwc-root{display:flex;flex-direction:column;gap:6px;height:100%;min-height:0}
+.lwc-read{border:1px solid #eef1f5;background:#fafbfd;border-radius:6px;padding:7px 9px 8px}
+.lwc-read-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.lwc-date{font-size:11.5px;font-weight:700;color:#777;letter-spacing:.2px}
+.lwc-mark{display:flex;align-items:baseline;gap:6px}
+.lwc-close{font-size:15px;font-weight:800;color:var(--nav-color);letter-spacing:-.3px}
+.lwc-pct{font-size:11.5px;font-weight:700;font-style:normal}
+.lwc-pct.up{color:#C92A2A}.lwc-pct.down{color:#1861A8}.lwc-pct.flat{color:#888}
+.lwc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px}
+.lwc-grid span{display:flex;flex-direction:column;min-width:0}
+.lwc-grid .k{font-size:9.5px;color:#aab;font-weight:600;line-height:1.2}
+.lwc-grid .v{font-size:11.5px;font-weight:700;color:var(--default-color);line-height:1.3;
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwc-ranges{display:flex;gap:5px}
+.lwc-ranges button{flex:1 1 0;height:30px;padding:0 2px;border-radius:5px;cursor:pointer;
+  border:1px solid #e2e8f2;background:#f4f6fb;color:var(--default-color);
+  font-family:var(--font-family);font-size:11.5px;font-weight:700}
+.lwc-ranges button[aria-pressed="true"]{background:var(--nav-color);border-color:var(--nav-color);color:#fff}
+.lwc-chart{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+/* 사이트 CSS 의 td 기본 line-height/인라인 기준선 때문에 차트 캔버스가 아래로 밀려
+   하단 시간축이 잘리므로, 캔버스를 블록으로 두고 줄 높이를 없앤다 */
+.lwc-chart canvas{display:block;max-width:none;vertical-align:top}
+/* 사이트 공통 style.min.css 의 table/th/td 규칙(테두리·패딩)이 라이트차트 내부 표 레이아웃을
+   밀어내 하단 시간축이 잘리므로, 차트 영역 안에서만 원래대로 되돌린다 */
+.lwc-chart table{width:auto;min-width:0;border-collapse:separate;border-spacing:0;table-layout:auto}
+.lwc-chart thead th{position:static;background:none;z-index:auto;cursor:default}
+.lwc-chart th,.lwc-chart td{border:0;padding:0;background:none;text-align:left;position:static;
+  font-family:var(--font-family);font-size:0;line-height:0;color:inherit;white-space:nowrap}
+.lwc-tag{position:absolute;left:5px;top:2px;z-index:2;pointer-events:none;
+  font-family:var(--font-family);font-size:9.5px;font-weight:700;color:#8f9aae;letter-spacing:.1px;
+  background:rgba(255,255,255,.78);padding:0 3px;border-radius:3px}
+.hint-touch{display:none;font-size:11px;color:#9aa3b5}
+
+@media (max-width:1023px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .r-tech{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-tech6{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .r-val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-val .cell:nth-child(4n){border-right:1px solid #eef1f5}
+  .r-val .cell:nth-child(2n){border-right:0}
+  #chart{height:60dvh}
+}
+@media (max-width:767px){
+  .r-hero{padding:20px 18px}
+  .r-hero h1{font-size:24px}
+  .r-price{text-align:left;min-width:0;margin-left:0;width:100%}
+  .r-price .price-row{justify-content:flex-start}
+  .r-price .price{font-size:28px}
+  .r-tech{grid-template-columns:1fr}
+  .r-tech6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .r-tc{padding:12px 12px 11px}
+  .r-tc-v{font-size:18px;margin-top:5px}
+  .r-tc-s{font-size:11px}
+  .r-tc-tag{font-size:10px;padding:2px 6px}
+  .hint-pc{display:none}
+  .r-rets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-val .cell:nth-child(2n){border-right:0}
+  .tablewrap table{font-size:11.5px}
+  .tablewrap thead th,.tablewrap tbody th,.tablewrap tbody td{padding:8px 9px}
+  /* 가로로 밀어도 항목 이름(첫 열)은 붙어 있게 (collapse 경계에서는 sticky 가 어긋나므로 separate) */
+  .tablewrap table{border-collapse:separate;border-spacing:0}
+  .tablewrap tbody td,.tablewrap tbody th{border-width:0 1px 1px 0}
+  .tablewrap thead th{border-width:0 1px 0 0}
+  .tablewrap thead th:first-child,.tablewrap tbody th{position:sticky;left:0;z-index:2}
+  .tablewrap thead th:first-child{z-index:3}
+  .tablewrap tbody th{box-shadow:1px 0 0 #d7dbe3}
+  .r-chart{padding:12px 10px 4px}
+  .hint-touch{display:inline}
+  #chart{height:60dvh}
+}
+</style>
+</head>
+
+<body>
+  <header id="header" class="header">
+    <div class="container container-header">
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <img src="/src/img/logo-text.png" alt="LAB￦ONS">
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/">시장 지도</a></li>
+          <li><a href="/bubble">종목 분포</a></li>
+        </ul>
+        <i class="mobile-nav-toggle bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container container-leaderboard">
+        <div class="ad ad-leaderboard">
+          <div class="ad-in-leaderboard">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:728px;height:90px"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="4759923926">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container-service">
+        <div class="ad ad-responsive">
+          <div class="ad-in-skyscraper">
+
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="8415406752">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+          <div class="ad-in-display-mobile">
+
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="9007042504"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+        </div>
+        <div class="content-main">
+          <div class="report">
+
+      <div class="r-hero">
+        <div class="r-hero-main">
+          <div class="ids">
+            <span class="chip mkt">KOSDAQ</span>
+            <span class="chip">업종 미분류</span>
+          </div>
+          <h1>리브스메드<span class="code">491000</span></h1>
+        </div>
+        <div class="r-price">
+          <div class="price-row">
+            <div class="price">29,650<span>원</span></div>
+            <div class="chg down">-900원 (-2.95%)</div>
+          </div>
+          <div class="asof">2026-12-24 15:30 기준</div>
+        </div>
+        <div class="tiles"><div class="tile"><div class="k">시가총액</div><div class="v">7488억원</div></div><div class="tile"><div class="k">52주 최고 / 최저</div><div class="v">95,900원 / 27,100원</div></div><div class="tile"><div class="k">발행주식수</div><div class="v">25.3백만주</div><div class="s">유동주식비율 58.0%</div></div><div class="tile"><div class="k">거래량</div><div class="v">0.7백만주</div><div class="s">회전율 4.56% (적정)</div></div><div class="tile"><div class="k">외국인 지분율</div><div class="v">3.12%</div></div><div class="tile"><div class="k">배당수익률</div><div class="v">0.00%</div><div class="s">DPS 0원</div></div></div>
+      </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>주가</h2></div>
+              <div class="r-card r-chart">
+                <div class="r-legend">
+                  <span><i class="dot" style="background:#C92A2A"></i>상승</span>
+                  <span><i class="dot" style="background:#1861A8"></i>하락</span>
+                  <span><i class="dot" style="background:#012970"></i>MA20</span>
+                  <span><i class="dot" style="background:#4154f1"></i>MA60</span>
+                  <span><i class="dot" style="background:#20c997"></i>MA120</span>
+                  <span><i class="dot" style="background:#c9d1e0"></i>볼린저밴드(20, 2σ)</span>
+                  <span class="hint-touch">차트를 좌우로 밀어 이동 · 두 손가락으로 확대</span>
+                </div>
+                <div id="chart"></div>
+                <div class="chart-fallback" id="chartFallback">차트를 표시할 수 없습니다. (Plotly 로드 실패)</div>
+              </div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>수익률</h2><span class="hint">종가 기준 · 거래일수 5 / 21 / 63 / 126 / 252일</span></div>
+              <div class="r-rets"><div class="r-ret"><div class="k">1W 수익률</div><div class="v down">-30.56%</div></div><div class="r-ret"><div class="k">1M 수익률</div><div class="v down">-30.40%</div></div><div class="r-ret"><div class="k">3M 수익률</div><div class="v up">+2.07%</div></div><div class="r-ret"><div class="k">6M 수익률</div><div class="v down">-17.29%</div></div><div class="r-ret"><div class="k">1Y 수익률</div><div class="v flat">–</div></div></div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>기술적 분석 요약</h2><span class="hint">리브스메드 종가 29,650원(-2.95%) · 완전 역배열·약세 · 컨센서스 목표가 80,000원</span>
+                <span class="hint hint-pc">카드에 마우스를 올리면 상세</span>
+                <span class="hint hint-touch">카드를 누르면 상세</span></div>
+              <div class="r-tech6">
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">이동평균</span><span class="r-tc-tag down">완전 역배열</span></div><div class="r-tc-v">MA20 -33.6%</div><div class="r-tc-s">이평선 전체 아래</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>이동평균 추세</b><i class="r-tc-tag down">완전 역배열</i></div><div class="r-tip-rows"><span>MA5</span><b>36,610원</b><span>MA20</span><b>44,645원</b><span>MA60</span><b>40,392원</b><span>MA120</span><b>38,332원</b><span>현재가</span><b>29,650원</b><span>배열</span><b>혼조</b></div><p class="r-tip-note">이평선 전체 아래에 있습니다. 단기·장기 배열은 <em>혼조</em>입니다. MA20 대비 이격은 단기 과열·과매도의 참고 지표입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">RSI(14)</span><span class="r-tc-tag">약세</span></div><div class="r-tc-v">31.8</div><div class="r-tc-s">30 / 70 기준</div><div class="r-tc-bar"><i style="width:31.8%"></i><b style="left:30%"></b><b style="left:70%"></b></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>RSI(14)</b><i class="r-tc-tag">약세</i></div><div class="r-tip-rows"><span>RSI</span><b>31.8</b><span>판단</span><b>약세</b><span>기준</span><b>과매수 70 · 과매도 30</b></div><p class="r-tip-note">70 이상은 과매수, 30 이하는 과매도 구간입니다. 현재 <em>약세</em> 구간입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">MACD</span><span class="r-tc-tag down">데드크로스</span></div><div class="r-tc-v">-1,793</div><div class="r-tc-s">Hist -2,054</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>MACD(12, 26, 9)</b><i class="r-tc-tag down">데드크로스</i></div><div class="r-tip-rows"><span>MACD</span><b>-1,793</b><span>Signal</span><b>261</b><span>Histogram</span><b>-2,054</b><span>크로스</span><b>데드크로스 후 9거래일</b></div><p class="r-tip-note">MACD 가 Signal 을 위로 넘으면 골든크로스, 아래로 넘으면 데드크로스입니다. Histogram 이 양수면 상승 모멘텀이 커지는 구간입니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">볼린저밴드</span><span class="r-tc-tag down">하단 이탈</span></div><div class="r-tc-v">%B -13%</div><div class="r-tc-s">밴드 폭 53.6%</div><div class="r-tc-bar"><i style="width:0.0%"></i><b style="left:20%"></b><b style="left:80%"></b></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>볼린저밴드(20, 2σ)</b><i class="r-tc-tag down">하단 이탈</i></div><div class="r-tip-rows"><span>%B (밴드 내 위치)</span><b>-12.7%</b><span>밴드 폭</span><b>53.6%</b><span>상단</span><b>56,604원</b><span>하단</span><b>32,686원</b></div><p class="r-tip-note">%B 는 하단 0%, 상단 100% 기준의 위치입니다. 80% 이상은 상단 근접, 20% 이하는 하단 근접으로 봅니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">52주 범위</span><span class="r-tc-tag down">저점권</span></div><div class="r-tc-v">4%</div><div class="r-tc-s">고점 대비 -69.1%</div><div class="r-tc-bar"><i style="width:3.7%"></i></div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>52주 범위</b><i class="r-tc-tag down">저점권</i></div><div class="r-tip-rows"><span>최고</span><b>95,900원</b><span>최저</span><b>27,100원</b><span>현재가</span><b>29,650원</b><span>범위 내 위치</span><b>3.7%</b><span>고점 대비</span><b>-69.1%</b></div><p class="r-tip-note">최근 1년 최저가 0%, 최고가 100% 기준으로 현재가의 위치를 나타냅니다. 고점 대비 낙폭이 -20% 를 넘으면 조정 국면으로 봅니다.</p></div></div>
+<div class="r-tc" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true"><div class="r-tc-top"><span class="r-tc-k">거래량</span><span class="r-tc-tag">평균권</span></div><div class="r-tc-v">1.09배</div><div class="r-tc-s">20일 평균 0.6백만주</div><div class="r-tc-tp" hidden><div class="r-tip-h"><b>거래량</b><i class="r-tc-tag">평균권</i></div><div class="r-tip-rows"><span>당일</span><b>668,978주</b><span>20일 평균</span><b>612,508주</b><span>평균 대비</span><b>1.09배</b><span>20일 변동성</span><b>135.1%</b><span>ATR(14)</span><b>16.16%</b></div><p class="r-tip-note">당일 거래량을 20일 평균과 비교한 배율입니다. 2배 이상은 급증, 0.7배 이하는 감소로 봅니다. 20일 연환산 변동성 <em>135.1%</em>.</p></div></div>
+              </div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-h"><h2>기본적 분석 · 컨센서스</h2>
+                <span class="hint">FnGuide 스냅샷 2026-12-23 · 연결 기준</span></div>
+              <div class="r-val"><div class="cell"><div class="k">PER</div><div class="v">–</div><div class="s">2025 결산 EPS 기준</div></div><div class="cell"><div class="k">Fwd PER</div><div class="v">–</div><div class="s">추정 12개월 EPS 기준</div></div><div class="cell"><div class="k">업종 PER</div><div class="v">163.11</div><div class="s">동종 업종 평균</div></div><div class="cell"><div class="k">PBR</div><div class="v">4.17</div><div class="s">BPS 7,328원</div></div><div class="cell"><div class="k">ROE</div><div class="v">-20.75%</div><div class="s">ROA -17.93%</div></div><div class="cell"><div class="k">배당수익률</div><div class="v">0.00%</div><div class="s">DPS 0원 · 성향 –</div></div><div class="cell"><div class="k">목표주가</div><div class="v">80,000원</div><div class="s">현재가 대비 +169.8%</div></div><div class="cell"><div class="k">투자의견 / 추정기관</div><div class="v">4.0 / 1곳</div><div class="s">5점 척도 · 컨센서스</div></div><div class="cell"><div class="k">시가총액</div><div class="v">7488억원</div><div class="s">종가 29,650원 기준</div></div><div class="cell"><div class="k">발행주식수</div><div class="v">25.3백만주</div><div class="s">유동주식비율 58.0%</div></div><div class="cell"><div class="k">외국인 지분율</div><div class="v">3.12%</div><div class="s">52주 베타 0.88</div></div><div class="cell"><div class="k">부채비율</div><div class="v">11.65%</div><div class="s">자본총계 1809억원</div></div><div class="cell"><div class="k">EPS</div><div class="v">-1,025</div><div class="s">2025 결산</div></div><div class="cell"><div class="k">BPS</div><div class="v">7,328</div><div class="s">2025 결산</div></div><div class="cell"><div class="k">추정 EPS</div><div class="v">-1,589</div><div class="s">추정 PER -19.20</div></div><div class="cell"><div class="k">최근 12M 매출</div><div class="v">483억원</div><div class="s">영업이익률 -76.6% (TTM)</div></div></div>
+              <div class="r-note">목표주가·투자의견은 증권사 컨센서스이며, PER/PBR/ROE 등은 최근 결산 실적 기준입니다.</div>
+            </div>
+
+            <div class="r-sec">
+              <div class="r-two">
+                <div>
+                  <div class="r-subhead"><h3>연간 실적</h3><span>최근 5개년</span></div>
+                  <div class="tablewrap"><table><thead><tr><th>항목</th><th>2024/12</th><th>2025/12</th><th class="est">2026/12<span class="flag">(E)</span></th><th class="est">2027/12<span class="flag">(E)</span></th><th class="est">2028/12<span class="flag">(E)</span></th></tr></thead><tbody><tr><th>매출액<span class="unit">억원</span></th><td>271</td><td>512</td><td class="est">438</td><td class="est">696</td><td class="est">1,407</td></tr><tr><th>영업이익<span class="unit">억원</span></th><td class="neg">-265</td><td class="neg">-226</td><td class="est neg">-399</td><td class="est neg">-287</td><td class="est">14</td></tr><tr><th>당기순이익<span class="unit">억원</span></th><td class="neg">-256</td><td class="neg">-229</td><td class="est neg">-399</td><td class="est neg">-257</td><td class="est">11</td></tr><tr><th>영업이익률<span class="unit">%</span></th><td class="neg">-97.72</td><td class="neg">-44.23</td><td class="est neg">-91.10</td><td class="est neg">-41.27</td><td class="est">1.00</td></tr><tr><th>순이익률<span class="unit">%</span></th><td class="neg">-94.34</td><td class="neg">-44.68</td><td class="est neg">-91.10</td><td class="est neg">-36.95</td><td class="est">0.78</td></tr><tr><th>ROE<span class="unit">%</span></th><td>–</td><td class="neg">-20.75</td><td class="est neg">-24.81</td><td class="est neg">-20.26</td><td class="est">–</td></tr><tr><th>ROA<span class="unit">%</span></th><td class="neg">-45.02</td><td class="neg">-17.93</td><td class="est neg">-21.80</td><td class="est neg">-16.60</td><td class="est">0.69</td></tr><tr><th>EPS<span class="unit">원</span></th><td>-1,209</td><td>-1,025</td><td class="est">-1,589</td><td class="est">-1,018</td><td class="est">44</td></tr><tr><th>BPS<span class="unit">원</span></th><td>1,847</td><td>7,328</td><td class="est">5,575</td><td class="est">4,470</td><td class="est">–</td></tr><tr><th>DPS<span class="unit">원</span></th><td>0</td><td>0</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>부채비율<span class="unit">%</span></th><td>34.48</td><td>11.65</td><td class="est">16.42</td><td class="est">26.15</td><td class="est">44.44</td></tr><tr><th>유보율<span class="unit">%</span></th><td>150.49</td><td>1,221.6</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>배당수익률<span class="unit">%</span></th><td>–</td><td>0.00</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>PER<span class="unit">배</span></th><td>–</td><td>–</td><td class="est">–</td><td class="est">–</td><td class="est">701.41</td></tr><tr><th>PBR<span class="unit">배</span></th><td>0.00</td><td>7.06</td><td class="est">5.48</td><td class="est">6.83</td><td class="est">–</td></tr></tbody></table></div>
+                </div>
+                <div>
+                  <div class="r-subhead"><h3>분기 실적</h3><span>최근 6개 분기</span></div>
+                  <div class="tablewrap"><table><thead><tr><th>항목</th><th>2026/03</th><th>2026/06</th><th>2026/09</th><th class="est">2026/12<span class="flag">(E)</span></th><th class="est">2027/03<span class="flag">(E)</span></th><th class="est">2027/06<span class="flag">(E)</span></th></tr></thead><tbody><tr><th>매출액<span class="unit">억원</span></th><td>103</td><td>125</td><td>89</td><td class="est">121</td><td class="est">145</td><td class="est">165</td></tr><tr><th>영업이익<span class="unit">억원</span></th><td class="neg">-84</td><td class="neg">-122</td><td class="neg">-104</td><td class="est neg">-90</td><td class="est neg">-88</td><td class="est neg">-81</td></tr><tr><th>당기순이익<span class="unit">억원</span></th><td class="neg">-59</td><td class="neg">-110</td><td class="neg">-155</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>영업이익률<span class="unit">%</span></th><td class="neg">-81.52</td><td class="neg">-97.46</td><td class="neg">-116.78</td><td class="est neg">-73.97</td><td class="est neg">-60.69</td><td class="est neg">-49.09</td></tr><tr><th>순이익률<span class="unit">%</span></th><td class="neg">-57.27</td><td class="neg">-88.18</td><td class="neg">-174.00</td><td class="est neg">-60.33</td><td class="est neg">-46.90</td><td class="est neg">-38.18</td></tr><tr><th>ROE<span class="unit">%</span></th><td>–</td><td class="neg">-24.04</td><td class="neg">-36.71</td><td class="est neg">-4.95</td><td class="est">–</td><td class="est">–</td></tr><tr><th>ROA<span class="unit">%</span></th><td>–</td><td class="neg">-20.22</td><td class="neg">-27.37</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>EPS<span class="unit">원</span></th><td>-236</td><td>-441</td><td>-615</td><td class="est">-289</td><td class="est">-269</td><td class="est">-249</td></tr><tr><th>BPS<span class="unit">원</span></th><td>7,005</td><td>6,557</td><td>6,100</td><td class="est">5,575</td><td class="est">–</td><td class="est">–</td></tr><tr><th>DPS<span class="unit">원</span></th><td>0</td><td>–</td><td>–</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>부채비율<span class="unit">%</span></th><td>13.19</td><td>14.61</td><td>32.48</td><td class="est">16.42</td><td class="est">–</td><td class="est">–</td></tr><tr><th>유보율<span class="unit">%</span></th><td>1,186.6</td><td>1,099.7</td><td>1,001.9</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>배당수익률<span class="unit">%</span></th><td>0.00</td><td>–</td><td>–</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>PER<span class="unit">배</span></th><td>–</td><td>–</td><td>–</td><td class="est">–</td><td class="est">–</td><td class="est">–</td></tr><tr><th>PBR<span class="unit">배</span></th><td>9.37</td><td>5.44</td><td>5.02</td><td class="est">5.48</td><td class="est">–</td><td class="est">–</td></tr></tbody></table></div>
+                </div>
+              </div>
+              <div class="r-note">
+                금액 단위 <b>억원</b>, 비율 <b>%</b>, EPS/BPS/DPS <b>원</b>, PER/PBR <b>배</b>.
+                <span class="flag">(E)</span> 추정치(컨센서스) · <span class="flag">(P)</span> 잠정실적.
+                <span class="hint-touch">표를 좌우로 밀면 지난 기간까지 볼 수 있습니다.</span>
+              </div>
+            </div>
+
+            <div class="r-notice">
+              <b>데이터 출처</b> · 일별 시세: KRX · 기업 개요/재무/컨센서스: FnGuide<br>
+              <b>기준</b> · 시세 2026-12-24 / 재무 2026-12-23 · 페이지 생성일 2026-12-24 16:04<br>
+              본 리포트는 공개 데이터를 정리한 참고 자료이며, 투자 권유나 매매 판단의 근거가 아닙니다. 모든 투자의 책임은 당사자에게 있습니다. 데이터의 정확성·완전성을 보장하지 않습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-flow">
+      <div class="container container-service margin-bottom-60px">
+        <div class="ad ad-content">
+          <div class="ad-in-display">
+
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7507574593260609"
+                 data-ad-slot="9705057757"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true">
+            </ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="footer-basis container" style="background: white url(/src/img/footer-bg.png) no-repeat right top;">
+      <div class="footer-container">
+        <div class="footer-info">
+          <a href="/" class="logo">
+            <img src="/src/img/logo-footer.png" alt="LAB￦ONS">
+          </a>
+          <p>본 홈페이지는 <b>개인 블로그</b>이며 여기서 취득한 어떤 정보도 법적인 효력을 갖지 못합니다. 모든 투자의 책임은 당사자에게 있습니다. 참고한 정보의 출처는 신뢰할 만하나, 열람 시점이나 제공처의 사정 따라 정보의 정확성이 달라질 수 있습니다.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-link">
+            <h4>주요 정보 출처</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="http://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd">한국거래소</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://dart.fss.or.kr/">전자공시시스템</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://finance.naver.com/">네이버증권</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://comp.fnguide.com/SVO2/ASP/SVD_main.asp?pGB=1&gicode=A005930&cID=&MenuYn=Y&ReportGB=&NewMenuID=11&stkGb=&strResearchYN=">에프앤가이드</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="https://news.einfomax.co.kr/">연합인포맥스</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-link">
+            <h4>서비스 바로가기</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i><a href="/">시장 지도</a></li>
+              <li><i class="bi bi-chevron-right"></i><a href="/bubble">종목 분포</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><strong><i class="bi bi-envelope-fill"></i></strong> snob.labwons@gmail.com </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; Copyright LAB<strong>￦</strong>ONS. All Rights Reserved
+      </div>
+      <div class="credits">Designed By. LAB￦ONS</div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
+
+<div class="r-tip" id="techTip" role="tooltip" aria-hidden="true"></div>
+
+</body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJFQ72Z8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<script>
+(function(){
+  var D = {"dates":["2025-12-24","2025-12-26","2025-12-29","2025-12-30","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-06","2026-10-07","2026-10-08","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"open":[66000.0,51600.0,50800.0,46800.0,53300.0,54500.0,56200.0,56500.0,50700.0,50700.0,58400.0,60000.0,61700.0,57100.0,56800.0,56200.0,63200.0,58400.0,58700.0,58800.0,68000.0,79000.0,83300.0,80300.0,82800.0,74200.0,72300.0,75000.0,86500.0,77700.0,81500.0,80500.0,77300.0,75500.0,78100.0,78000.0,85400.0,82300.0,89100.0,91600.0,89000.0,86900.0,87200.0,78900.0,75400.0,78300.0,86600.0,89500.0,85000.0,86600.0,85500.0,90200.0,85600.0,85400.0,83500.0,82600.0,78500.0,77100.0,76600.0,79700.0,77000.0,72200.0,70500.0,69200.0,72900.0,66700.0,65900.0,63400.0,67500.0,66500.0,62600.0,63100.0,64400.0,62100.0,62100.0,62800.0,61400.0,60800.0,58100.0,56400.0,59600.0,61400.0,68300.0,68200.0,72700.0,72400.0,69800.0,67400.0,65100.0,65000.0,67300.0,68200.0,67100.0,67900.0,60400.0,56300.0,55000.0,64000.0,68500.0,74500.0,75000.0,61700.0,57700.0,51700.0,48600.0,47500.0,49700.0,40500.0,38950.0,41000.0,40450.0,41650.0,42900.0,41000.0,43850.0,43850.0,42200.0,39700.0,36750.0,35550.0,36850.0,37200.0,32200.0,39500.0,35650.0,36800.0,33900.0,34350.0,34500.0,34900.0,34500.0,36600.0,42550.0,39850.0,36900.0,38700.0,36700.0,34950.0,36900.0,37750.0,37900.0,38000.0,37200.0,34550.0,31200.0,32100.0,37450.0,40950.0,44950.0,47400.0,48000.0,47050.0,49900.0,46950.0,44700.0,48400.0,42450.0,38750.0,39500.0,36250.0,34000.0,34350.0,34950.0,34750.0,33550.0,32850.0,34100.0,32500.0,32350.0,33200.0,34700.0,34000.0,35800.0,35350.0,32750.0,32350.0,30500.0,30050.0,27350.0,29600.0,29950.0,29700.0,29250.0,30300.0,30050.0,30200.0,30550.0,36800.0,36550.0,38700.0,37800.0,37400.0,33800.0,33150.0,33400.0,34050.0,43600.0,43600.0,42050.0,42450.0,38700.0,37450.0,36850.0,38250.0,43200.0,39400.0,38250.0,42850.0,42100.0,43600.0,39200.0,37200.0,37600.0,32850.0,35750.0,34200.0,34350.0,31050.0,32350.0,36450.0,36350.0,37650.0,41550.0,45800.0,42550.0,43700.0,50500.0,52200.0,51900.0,51700.0,49900.0,47900.0,45800.0,46700.0,49000.0,47000.0,42750.0,44050.0,45950.0,43350.0,43100.0,41950.0,41200.0,31050.0,30150.0],"high":[71000.0,54200.0,51200.0,52600.0,56200.0,59800.0,59300.0,57300.0,53900.0,55000.0,66000.0,65000.0,61800.0,59500.0,60700.0,63000.0,63300.0,60900.0,61100.0,64500.0,80800.0,86400.0,84200.0,84000.0,82800.0,78000.0,77200.0,90800.0,89300.0,83700.0,82200.0,81100.0,79100.0,79200.0,81200.0,85800.0,88900.0,87700.0,95900.0,93100.0,90800.0,94400.0,90400.0,80500.0,81300.0,91700.0,91000.0,90400.0,92500.0,92200.0,90100.0,91600.0,88800.0,88500.0,85300.0,82900.0,79000.0,81400.0,80200.0,82600.0,78300.0,72900.0,71700.0,71500.0,72900.0,68600.0,66000.0,65700.0,67900.0,66900.0,65400.0,65300.0,66200.0,62500.0,67400.0,62900.0,61500.0,60900.0,58900.0,61700.0,64900.0,68200.0,71500.0,73300.0,73300.0,74300.0,70700.0,69000.0,67300.0,68400.0,69600.0,71400.0,69200.0,68400.0,61000.0,57800.0,64200.0,68000.0,73400.0,78800.0,75000.0,61800.0,57800.0,52400.0,50900.0,51000.0,50200.0,42850.0,42000.0,41800.0,41100.0,43150.0,44550.0,44650.0,45050.0,44950.0,42600.0,39900.0,38700.0,36850.0,39850.0,37200.0,41000.0,39500.0,37500.0,36800.0,34850.0,35700.0,39000.0,36950.0,37900.0,44500.0,45050.0,40250.0,40800.0,39250.0,37700.0,36550.0,39450.0,38750.0,39400.0,38450.0,37250.0,36450.0,33100.0,38250.0,42450.0,45300.0,48000.0,49300.0,48300.0,51500.0,50700.0,47150.0,49100.0,48400.0,42500.0,40800.0,40600.0,36650.0,36400.0,34800.0,35300.0,35100.0,34050.0,33600.0,34100.0,33150.0,34300.0,35750.0,34800.0,37400.0,36400.0,35400.0,33300.0,32350.0,31700.0,30150.0,28700.0,30500.0,31100.0,30100.0,30700.0,31550.0,30750.0,31150.0,37850.0,37750.0,39150.0,39050.0,39250.0,38350.0,34450.0,36200.0,35950.0,44200.0,44850.0,44400.0,44950.0,42450.0,38850.0,39400.0,39350.0,47500.0,43575.0,40950.0,43850.0,44400.0,42400.0,46500.0,41500.0,39600.0,39750.0,38800.0,37000.0,37900.0,35450.0,33250.0,37500.0,37650.0,40150.0,41500.0,47800.0,46150.0,45250.0,49450.0,53600.0,55300.0,53600.0,52500.0,53300.0,49250.0,48500.0,49225.0,53500.0,47500.0,44950.0,47450.0,47000.0,43900.0,46100.0,45100.0,42000.0,31850.0,31000.0],"low":[48100.0,49100.0,46250.0,46600.0,51000.0,54000.0,53500.0,51000.0,50000.0,50600.0,55100.0,59400.0,55900.0,55600.0,53600.0,55200.0,58600.0,56900.0,57300.0,56500.0,64100.0,78400.0,79000.0,77300.0,76000.0,69000.0,72300.0,74400.0,80200.0,76100.0,75500.0,76950.0,73900.0,73500.0,75800.0,77800.0,81700.0,81000.0,86000.0,86950.0,84700.0,86000.0,82100.0,66000.0,71300.0,76800.0,81600.0,80600.0,85000.0,84500.0,84400.0,82100.0,83400.0,82400.0,81700.0,79300.0,72500.0,72700.0,75500.0,77000.0,74300.0,70500.0,65100.0,68400.0,64700.0,64700.0,62300.0,61200.0,65000.0,61200.0,61000.0,62300.0,59600.0,57400.0,59500.0,60400.0,59400.0,57800.0,54700.0,55600.0,58400.0,61100.0,65900.0,68100.0,70400.0,69200.0,67100.0,64300.0,63900.0,61100.0,63000.0,65500.0,63700.0,62000.0,53800.0,52000.0,54700.0,63700.0,67700.0,73400.0,60800.0,55300.0,51600.0,48550.0,47500.0,47200.0,45650.0,38000.0,38950.0,39500.0,37700.0,38800.0,39950.0,40000.0,41950.0,41850.0,38700.0,35750.0,35700.0,34350.0,36600.0,32350.0,32200.0,35000.0,35500.0,33800.0,31550.0,31800.0,33600.0,33450.0,34300.0,36050.0,39950.0,35400.0,36250.0,36900.0,35200.0,34550.0,35550.0,35900.0,36900.0,36550.0,34300.0,30700.0,29900.0,31400.0,36750.0,40850.0,44000.0,45500.0,44450.0,46400.0,46050.0,44350.0,44100.0,44950.0,37750.0,37550.0,37000.0,32850.0,33750.0,32350.0,33750.0,33200.0,32500.0,31500.0,32850.0,31700.0,31600.0,33000.0,33375.0,33650.0,35300.0,32450.0,32150.0,30500.0,30200.0,27100.0,27350.0,29000.0,29300.0,28800.0,29050.0,29450.0,29050.0,29850.0,30150.0,35450.0,36300.0,37350.0,36600.0,34600.0,32500.0,33100.0,31500.0,32550.0,41750.0,39900.0,41550.0,38450.0,36800.0,36400.0,36850.0,37800.0,39700.0,38300.0,38100.0,40100.0,39350.0,41800.0,37150.0,35500.0,32050.0,32700.0,33650.0,33650.0,31500.0,30350.0,32200.0,34800.0,36000.0,35450.0,41450.0,41500.0,42350.0,43700.0,49300.0,51000.0,49550.0,49100.0,46200.0,45500.0,44400.0,45050.0,46850.0,41450.0,42250.0,42550.0,43000.0,40950.0,41250.0,39850.0,40250.0,28950.0,28900.0],"close":[49600.0,49700.0,46250.0,51700.0,53500.0,56400.0,55700.0,51500.0,50000.0,54000.0,60000.0,61700.0,56800.0,56900.0,56500.0,62200.0,60000.0,57200.0,59000.0,62200.0,80800.0,82500.0,80300.0,82000.0,76000.0,69700.0,74600.0,87400.0,82000.0,79200.0,79400.0,77200.0,75000.0,78100.0,76500.0,85400.0,82200.0,86600.0,91100.0,88700.0,86900.0,89700.0,82100.0,67200.0,78600.0,91300.0,83200.0,84300.0,87800.0,87700.0,88700.0,83700.0,83800.0,85300.0,81700.0,81500.0,72600.0,75200.0,78900.0,78400.0,75300.0,71100.0,65600.0,70200.0,65100.0,65700.0,62900.0,63600.0,66600.0,61500.0,64600.0,63000.0,60400.0,61800.0,62300.0,61400.0,60100.0,58000.0,55600.0,59600.0,61000.0,67900.0,68200.0,72500.0,71200.0,69800.0,67400.0,64600.0,64100.0,66800.0,64800.0,66900.0,67000.0,63000.0,56800.0,56600.0,63000.0,67800.0,72800.0,74200.0,61700.0,56700.0,51900.0,50300.0,47950.0,49400.0,45650.0,38950.0,41050.0,40500.0,40600.0,41300.0,40350.0,44300.0,43650.0,42200.0,39700.0,37500.0,35850.0,36800.0,37200.0,33050.0,39500.0,35650.0,36850.0,33800.0,34250.0,34500.0,36450.0,34500.0,36750.0,42250.0,40350.0,36300.0,39350.0,37850.0,35850.0,35700.0,36300.0,38400.0,37000.0,37650.0,34500.0,32150.0,30100.0,37450.0,41400.0,44950.0,47350.0,46800.0,46200.0,49900.0,46400.0,44700.0,47400.0,45900.0,38850.0,38250.0,37100.0,33450.0,35050.0,34800.0,34750.0,33500.0,33450.0,33600.0,33350.0,32100.0,33300.0,34500.0,33750.0,36050.0,35350.0,33650.0,32550.0,30700.0,30550.0,27350.0,28650.0,29850.0,29700.0,29050.0,30200.0,30050.0,30300.0,30650.0,36700.0,36300.0,38400.0,38250.0,37500.0,34600.0,33550.0,34750.0,34000.0,43600.0,44000.0,41950.0,41950.0,38950.0,38000.0,36550.0,37100.0,43650.0,40450.0,39400.0,43300.0,41100.0,42200.0,42450.0,37950.0,37000.0,33300.0,36450.0,34200.0,33800.0,31850.0,32300.0,35650.0,37650.0,38600.0,40300.0,46400.0,42600.0,43250.0,48800.0,52200.0,51100.0,50800.0,49950.0,47400.0,46300.0,47550.0,48350.0,48700.0,41850.0,44000.0,46850.0,43300.0,42700.0,41500.0,40200.0,41150.0,30550.0,29650.0],"volume":[12578615.0,3063902.0,1306059.0,3114946.0,2003455.0,2886247.0,1721132.0,762329.0,548113.0,742288.0,4888882.0,2551530.0,900004.0,1031615.0,1322263.0,1505062.0,804594.0,657946.0,970554.0,1553063.0,6033334.0,2532134.0,1200446.0,1078610.0,1221982.0,889559.0,810528.0,2767378.0,795639.0,1140712.0,815944.0,533115.0,458787.0,521359.0,346849.0,971966.0,511922.0,731384.0,1842754.0,483160.0,518441.0,1062949.0,760583.0,847931.0,581127.0,953806.0,755913.0,827208.0,1025880.0,674936.0,537841.0,489927.0,400383.0,526954.0,352043.0,226461.0,377794.0,448733.0,277902.0,363568.0,201055.0,232897.0,619948.0,469246.0,454613.0,242058.0,297568.0,278707.0,261201.0,308221.0,257409.0,161924.0,392317.0,623891.0,911665.0,298849.0,382345.0,445058.0,630894.0,595112.0,595245.0,662334.0,513525.0,462027.0,294910.0,319619.0,397676.0,266883.0,206894.0,461507.0,307485.0,457338.0,276637.0,339305.0,507579.0,397914.0,506877.0,422723.0,659872.0,567564.0,861104.0,514113.0,427250.0,403966.0,247172.0,179662.0,215680.0,488534.0,206726.0,8.0,168667.0,325177.0,160589.0,231620.0,182841.0,358878.0,618064.0,220687.0,200216.0,135600.0,161026.0,270380.0,256502.0,184236.0,126855.0,122876.0,130873.0,166406.0,242972.0,140230.0,133429.0,279628.0,193402.0,172653.0,160703.0,139932.0,103384.0,122896.0,108556.0,111002.0,92274.0,85795.0,150419.0,237434.0,210154.0,235551.0,302856.0,260236.0,185225.0,145901.0,108914.0,268084.0,171248.0,210504.0,213839.0,135460.0,492289.0,259070.0,180046.0,239761.0,206117.0,169191.0,144858.0,135692.0,81448.0,90367.0,108573.0,162029.0,176057.0,191078.0,193581.0,272031.0,87922.0,269767.0,135496.0,140550.0,137710.0,488081.0,133042.0,313411.0,149184.0,147989.0,153157.0,144566.0,77154.0,89430.0,639816.0,203533.0,264810.0,155019.0,117983.0,162604.0,139187.0,114608.0,244912.0,1131579.0,493958.0,302212.0,388857.0,267457.0,157671.0,186245.0,246182.0,779473.0,289354.0,196109.0,327279.0,322822.0,269934.0,743615.0,398392.0,416525.0,932542.0,512191.0,259450.0,711730.0,227767.0,263244.0,405142.0,338381.0,410160.0,395605.0,610699.0,415947.0,297823.0,532729.0,480248.0,359938.0,317958.0,439781.0,537578.0,250864.0,387652.0,283214.0,1842878.0,495955.0,213226.0,330316.0,345434.0,261484.0,579594.0,777577.0,278215.0,2866539.0,668978.0],"ma5":[null,null,null,null,50150.0,51510.0,52710.0,53760.0,53420.0,53520.0,54240.0,55440.0,56500.0,57880.0,58380.0,58820.0,58480.0,58560.0,58980.0,60120.0,63840.0,68340.0,72960.0,77560.0,80320.0,78100.0,76520.0,77940.0,77940.0,78580.0,80520.0,81040.0,78560.0,77780.0,77240.0,78440.0,79440.0,81760.0,84360.0,86800.0,87100.0,88600.0,87700.0,82920.0,80900.0,81780.0,80480.0,80920.0,85040.0,86860.0,86340.0,86440.0,86340.0,85840.0,84640.0,83200.0,80980.0,79260.0,77980.0,77320.0,76080.0,75780.0,73860.0,72120.0,69460.0,67540.0,65900.0,65500.0,64780.0,64060.0,63840.0,63860.0,63220.0,62260.0,62420.0,61780.0,61200.0,60720.0,59480.0,58940.0,58860.0,60420.0,62460.0,65840.0,68160.0,69920.0,69820.0,69100.0,67420.0,66540.0,65540.0,65440.0,65920.0,65700.0,63700.0,62060.0,61280.0,61440.0,63400.0,66880.0,67900.0,66640.0,63460.0,58960.0,53710.0,51250.0,49040.0,46450.0,44600.0,43110.0,41350.0,40480.0,40760.0,41410.0,42040.0,42360.0,42040.0,41470.0,39780.0,38410.0,37410.0,36080.0,36480.0,36440.0,36450.0,35770.0,36010.0,35010.0,35170.0,34700.0,35290.0,36890.0,38060.0,38030.0,39000.0,39220.0,37940.0,37010.0,37010.0,36820.0,36650.0,37010.0,36770.0,35940.0,34280.0,34370.0,35120.0,37210.0,40250.0,43590.0,45340.0,47040.0,47330.0,46800.0,46920.0,46860.0,44650.0,43020.0,41500.0,38710.0,36540.0,35730.0,35030.0,34310.0,34310.0,34020.0,33730.0,33200.0,33160.0,33370.0,33400.0,33940.0,34590.0,34660.0,34270.0,33660.0,32560.0,30960.0,29960.0,29420.0,29220.0,28920.0,29490.0,29770.0,29860.0,30050.0,31580.0,32800.0,34470.0,36060.0,37430.0,37010.0,36460.0,35730.0,34880.0,36100.0,37980.0,39660.0,41100.0,42090.0,40970.0,39480.0,38510.0,38850.0,39150.0,39430.0,40780.0,41580.0,41290.0,41690.0,41400.0,40140.0,38580.0,37430.0,35780.0,34950.0,33920.0,33720.0,33560.0,34250.0,35210.0,36900.0,39720.0,41110.0,42230.0,44270.0,46650.0,47590.0,49230.0,50570.0,50290.0,49110.0,48400.0,47910.0,47660.0,46550.0,46090.0,45950.0,44940.0,43740.0,43670.0,42910.0,41770.0,39220.0,36610.0],"ma20":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,55542.0,57102.0,58742.0,60445.0,61960.0,63085.0,63750.0,64695.0,66490.0,68090.0,69350.0,70320.0,71095.0,72005.0,73065.0,74065.0,75225.0,76335.0,77805.0,79410.0,80735.0,81040.0,81400.0,81490.0,80750.0,80880.0,81960.0,82390.0,82235.0,82525.0,82950.0,83415.0,83740.0,84180.0,84540.0,84800.0,84605.0,84125.0,83555.0,82945.0,82430.0,81850.0,80920.0,80095.0,80245.0,79570.0,78290.0,77275.0,76240.0,75180.0,73870.0,72665.0,71630.0,70460.0,69285.0,68315.0,67310.0,66685.0,65825.0,64660.0,63720.0,63005.0,62845.0,62975.0,63090.0,63395.0,63600.0,63825.0,63875.0,63750.0,64015.0,64025.0,64220.0,64550.0,64610.0,64335.0,64095.0,64240.0,64730.0,65590.0,66320.0,66355.0,65795.0,64980.0,63870.0,62708.0,61688.0,60600.0,59318.0,58165.0,56850.0,55640.0,54360.0,53028.0,52092.0,51435.0,50715.0,49550.0,48035.0,46188.0,44318.0,43092.0,41910.0,41290.0,40558.0,40002.0,39222.0,38652.0,38430.0,38200.0,37900.0,37708.0,37755.0,37755.0,37355.0,37140.0,36922.0,36730.0,36640.0,36662.0,36742.0,36732.0,36962.0,36712.0,36538.0,36200.0,36382.0,36740.0,37262.0,37808.0,38422.0,38895.0,39278.0,39580.0,40000.0,40402.0,40805.0,40955.0,41082.0,41122.0,40875.0,40778.0,40635.0,40648.0,40715.0,40882.0,40690.0,40288.0,39645.0,38942.0,38328.0,37705.0,37012.0,36460.0,35908.0,35165.0,34405.0,33990.0,33445.0,33022.0,32842.0,32575.0,32288.0,32060.0,31888.0,31730.0,31582.0,31750.0,31960.0,32215.0,32402.0,32590.0,32518.0,32428.0,32482.0,32555.0,33200.0,33872.0,34602.0,35268.0,35722.0,36138.0,36512.0,36858.0,37538.0,38045.0,38482.0,38812.0,39052.0,39242.0,39452.0,39475.0,39595.0,39582.0,39668.0,39678.0,39188.0,38580.0,38098.0,37782.0,37718.0,37748.0,37935.0,38400.0,38348.0,38488.0,38958.0,39402.0,39902.0,40332.0,40708.0,41180.0,41645.0,42358.0,42952.0,43678.0,44080.0,44688.0,45415.0,45798.0,46050.0,46195.0,46190.0,45928.0,45325.0,44645.0],"ma60":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,72902.0,73331.0,73688.0,74010.0,74318.0,74512.0,74667.0,74787.0,74988.0,75265.0,75390.0,75467.0,75488.0,75548.0,75630.0,75727.0,75713.0,75715.0,75728.0,75672.0,75628.0,75298.0,75055.0,74853.0,74695.0,74615.0,74617.0,74497.0,74117.0,73818.0,73612.0,73368.0,73197.0,73063.0,72812.0,72483.0,72003.0,71683.0,71370.0,71065.0,70823.0,70403.0,69853.0,69350.0,69068.0,68558.0,67859.0,67233.0,66478.0,65698.0,64912.0,64110.0,63403.0,62679.0,61996.0,61362.0,60707.0,60158.0,59530.0,58812.0,58119.0,57484.0,56850.0,56415.0,55839.0,55368.0,54837.0,54359.0,53874.0,53372.0,52922.0,52458.0,52112.0,51778.0,51352.0,50970.0,50578.0,50173.0,49802.0,49480.0,49127.0,48727.0,48222.0,47661.0,46988.0,46303.0,45764.0,45331.0,45003.0,44724.0,44391.0,44081.0,43798.0,43454.0,43149.0,42992.0,42814.0,42412.0,41919.0,41324.0,40645.0,40201.0,39836.0,39550.0,39270.0,39028.0,38765.0,38560.0,38446.0,38317.0,38217.0,38102.0,38015.0,37932.0,37754.0,37569.0,37378.0,37225.0,37056.0,36936.0,36820.0,36695.0,36628.0,36473.0,36380.0,36271.0,36218.0,36259.0,36289.0,36322.0,36384.0,36397.0,36269.0,36156.0,36130.0,36041.0,36137.0,36272.0,36377.0,36471.0,36480.0,36497.0,36478.0,36522.0,36713.0,36886.0,36918.0,36950.0,36886.0,36800.0,36728.0,36590.0,36375.0,36157.0,36019.0,35799.0,35598.0,35481.0,35382.0,35358.0,35428.0,35487.0,35578.0,35772.0,35924.0,36088.0,36341.0,36655.0,36972.0,37263.0,37521.0,37748.0,37919.0,38122.0,38368.0,38637.0,38822.0,39047.0,39372.0,39616.0,39830.0,40027.0,40212.0,40395.0,40403.0,40392.0],"ma120":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,65511.0,65408.0,65269.0,65212.0,65079.0,64940.0,64752.0,64573.0,64431.0,64318.0,64156.0,63962.0,63800.0,63663.0,63491.0,63348.0,63145.0,62944.0,62765.0,62576.0,62378.0,62012.0,61639.0,61257.0,60842.0,60459.0,60190.0,59914.0,59560.0,59271.0,59001.0,58725.0,58497.0,58259.0,57980.0,57738.0,57409.0,57048.0,56645.0,56195.0,55734.0,55302.0,54845.0,54450.0,54169.0,53793.0,53312.0,52897.0,52462.0,52008.0,51564.0,51106.0,50709.0,50305.0,49875.0,49465.0,49042.0,48692.0,48293.0,47874.0,47470.0,47090.0,46739.0,46444.0,46110.0,45820.0,45528.0,45309.0,45082.0,44847.0,44653.0,44427.0,44190.0,43967.0,43741.0,43505.0,43357.0,43223.0,43089.0,42975.0,42803.0,42612.0,42350.0,42091.0,41851.0,41595.0,41341.0,41140.0,40945.0,40762.0,40559.0,40335.0,40086.0,39805.0,39584.0,39396.0,39206.0,38946.0,38650.0,38341.0,38036.0,37844.0,37707.0,37661.0,37597.0,37558.0,37553.0,37608.0,37709.0,37790.0,37869.0,37925.0,37967.0,38027.0,38061.0,38103.0,38100.0,38136.0,38214.0,38276.0,38325.0,38361.0,38420.0,38434.0,38392.0,38332.0],"bbu":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64601.0,70989.0,76067.0,79161.0,82423.0,84032.0,84650.0,85762.0,88833.0,90061.0,90829.0,91774.0,92367.0,92287.0,92266.0,91733.0,92669.0,92544.0,92016.0,91911.0,91092.0,91740.0,92738.0,92820.0,93672.0,93660.0,94425.0,94394.0,94055.0,94590.0,95115.0,95712.0,95702.0,95451.0,95466.0,95182.0,95081.0,95808.0,95798.0,94834.0,94169.0,93792.0,93165.0,94019.0,93666.0,94524.0,93391.0,93599.0,93261.0,91826.0,90492.0,88275.0,86918.0,85422.0,83043.0,81139.0,78938.0,78451.0,77490.0,75493.0,72731.0,70340.0,69582.0,70013.0,70653.0,71712.0,72326.0,72698.0,72753.0,72541.0,72839.0,72852.0,73120.0,73347.0,73348.0,73672.0,73953.0,73943.0,74108.0,74609.0,75640.0,75599.0,75913.0,76692.0,76678.0,76799.0,76512.0,76723.0,77862.0,78184.0,77858.0,77450.0,76380.0,75052.0,73931.0,73458.0,72956.0,71535.0,68929.0,64352.0,57608.0,54063.0,51804.0,50096.0,48653.0,47494.0,45834.0,44906.0,44936.0,44645.0,44446.0,44151.0,44316.0,44316.0,43209.0,42331.0,41585.0,41233.0,41150.0,41161.0,41305.0,41291.0,41208.0,40920.0,41176.0,41616.0,41708.0,42394.0,43847.0,45706.0,47075.0,48142.0,49616.0,50371.0,50901.0,51762.0,52344.0,52309.0,52253.0,52230.0,52426.0,52489.0,52563.0,52550.0,52438.0,52078.0,52242.0,52265.0,51928.0,50987.0,49953.0,48904.0,46723.0,45178.0,43831.0,41199.0,38283.0,37647.0,37613.0,37334.0,37363.0,37174.0,37011.0,36725.0,36582.0,36416.0,36209.0,36839.0,37423.0,38340.0,39007.0,39541.0,39351.0,39156.0,39268.0,39373.0,41478.0,43288.0,44145.0,44911.0,45157.0,45199.0,44970.0,44804.0,45365.0,45218.0,44816.0,45422.0,45628.0,45950.0,46285.0,46284.0,46136.0,46170.0,46044.0,46019.0,45751.0,45490.0,45338.0,44872.0,44787.0,44826.0,45076.0,46420.0,46242.0,46622.0,48252.0,50214.0,51847.0,53164.0,54186.0,54899.0,55397.0,55778.0,56328.0,56642.0,56270.0,55514.0,54653.0,53957.0,53464.0,53117.0,53129.0,53204.0,55152.0,56604.0],"bbm":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,55542.0,57102.0,58742.0,60445.0,61960.0,63085.0,63750.0,64695.0,66490.0,68090.0,69350.0,70320.0,71095.0,72005.0,73065.0,74065.0,75225.0,76335.0,77805.0,79410.0,80735.0,81040.0,81400.0,81490.0,80750.0,80880.0,81960.0,82390.0,82235.0,82525.0,82950.0,83415.0,83740.0,84180.0,84540.0,84800.0,84605.0,84125.0,83555.0,82945.0,82430.0,81850.0,80920.0,80095.0,80245.0,79570.0,78290.0,77275.0,76240.0,75180.0,73870.0,72665.0,71630.0,70460.0,69285.0,68315.0,67310.0,66685.0,65825.0,64660.0,63720.0,63005.0,62845.0,62975.0,63090.0,63395.0,63600.0,63825.0,63875.0,63750.0,64015.0,64025.0,64220.0,64550.0,64610.0,64335.0,64095.0,64240.0,64730.0,65590.0,66320.0,66355.0,65795.0,64980.0,63870.0,62708.0,61688.0,60600.0,59318.0,58165.0,56850.0,55640.0,54360.0,53028.0,52092.0,51435.0,50715.0,49550.0,48035.0,46188.0,44318.0,43092.0,41910.0,41290.0,40558.0,40002.0,39222.0,38652.0,38430.0,38200.0,37900.0,37708.0,37755.0,37755.0,37355.0,37140.0,36922.0,36730.0,36640.0,36662.0,36742.0,36732.0,36962.0,36712.0,36538.0,36200.0,36382.0,36740.0,37262.0,37808.0,38422.0,38895.0,39278.0,39580.0,40000.0,40402.0,40805.0,40955.0,41082.0,41122.0,40875.0,40778.0,40635.0,40648.0,40715.0,40882.0,40690.0,40288.0,39645.0,38942.0,38328.0,37705.0,37012.0,36460.0,35908.0,35165.0,34405.0,33990.0,33445.0,33022.0,32842.0,32575.0,32288.0,32060.0,31888.0,31730.0,31582.0,31750.0,31960.0,32215.0,32402.0,32590.0,32518.0,32428.0,32482.0,32555.0,33200.0,33872.0,34602.0,35268.0,35722.0,36138.0,36512.0,36858.0,37538.0,38045.0,38482.0,38812.0,39052.0,39242.0,39452.0,39475.0,39595.0,39582.0,39668.0,39678.0,39188.0,38580.0,38098.0,37782.0,37718.0,37748.0,37935.0,38400.0,38348.0,38488.0,38958.0,39402.0,39902.0,40332.0,40708.0,41180.0,41645.0,42358.0,42952.0,43678.0,44080.0,44688.0,45415.0,45798.0,46050.0,46195.0,46190.0,45928.0,45325.0,44645.0],"bbl":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,46484.0,43216.0,41418.0,41729.0,41497.0,42138.0,42850.0,43628.0,44147.0,46119.0,47871.0,48866.0,49823.0,51723.0,53864.0,56397.0,57781.0,60126.0,63594.0,66909.0,70378.0,70340.0,70062.0,70160.0,67828.0,68100.0,69495.0,70386.0,70415.0,70460.0,70785.0,71118.0,71778.0,72909.0,73614.0,74418.0,74129.0,72442.0,71312.0,71056.0,70691.0,69908.0,68675.0,66171.0,66824.0,64616.0,63189.0,60951.0,59219.0,58534.0,57248.0,57055.0,56342.0,55498.0,55527.0,55491.0,55682.0,54919.0,54160.0,53827.0,54709.0,55670.0,56108.0,55937.0,55527.0,55078.0,54874.0,54952.0,54997.0,54959.0,55191.0,55198.0,55320.0,55753.0,55872.0,54998.0,54237.0,54537.0,55352.0,56571.0,57000.0,57111.0,55677.0,53268.0,51062.0,48616.0,46863.0,44477.0,40773.0,38146.0,35842.0,33830.0,32340.0,31003.0,30254.0,29412.0,28474.0,27565.0,27141.0,28023.0,31027.0,32122.0,32016.0,32484.0,32462.0,32511.0,32611.0,32399.0,31924.0,31755.0,31354.0,31264.0,31194.0,31194.0,31501.0,31949.0,32260.0,32227.0,32130.0,32164.0,32180.0,32174.0,32717.0,32505.0,31899.0,30784.0,31057.0,31086.0,30678.0,29909.0,29770.0,29648.0,28939.0,28789.0,29099.0,29043.0,29266.0,29601.0,29912.0,30015.0,29324.0,29066.0,28707.0,28745.0,28992.0,29687.0,29138.0,28310.0,27362.0,26898.0,26702.0,26506.0,27302.0,27742.0,27984.0,29131.0,30527.0,30333.0,29277.0,28711.0,28322.0,27976.0,27564.0,27395.0,27193.0,27044.0,26956.0,26661.0,26497.0,26090.0,25798.0,25639.0,25684.0,25699.0,25697.0,25737.0,24922.0,24457.0,25060.0,25624.0,26288.0,27076.0,28055.0,28911.0,29710.0,30872.0,32149.0,32203.0,32477.0,32535.0,32620.0,32666.0,33054.0,32995.0,33291.0,33336.0,32624.0,31670.0,30857.0,30693.0,30648.0,30669.0,30794.0,30380.0,30453.0,30353.0,29663.0,28591.0,27958.0,27501.0,27229.0,27461.0,27893.0,28937.0,29577.0,30713.0,31890.0,33861.0,36177.0,37638.0,38636.0,39273.0,39251.0,38651.0,35498.0,32686.0],"rsi":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,59.27,65.04,61.43,57.08,59.08,62.44,75.19,76.0,72.72,73.66,65.09,57.52,61.29,69.03,63.28,60.47,60.61,58.26,55.92,58.45,56.65,63.41,59.8,62.93,65.85,63.0,60.87,62.97,54.43,42.31,51.25,58.9,53.17,53.83,55.94,55.86,56.52,52.31,52.39,53.59,50.31,50.13,42.67,45.24,48.75,48.3,45.49,41.93,37.77,42.88,39.05,39.73,37.62,38.5,42.26,38.0,41.84,40.45,38.22,40.13,40.84,39.93,38.59,36.47,34.15,40.88,43.08,52.44,52.8,57.79,55.87,53.79,50.35,46.59,45.93,50.04,47.18,50.39,50.54,44.58,37.26,37.04,47.35,53.49,58.88,60.27,45.5,41.16,37.46,36.29,34.58,36.57,33.72,29.32,32.3,31.92,32.08,33.24,32.43,39.05,38.38,36.87,34.36,32.27,30.77,32.72,33.56,29.42,41.5,37.39,39.41,36.21,37.02,37.5,41.22,38.74,43.01,51.85,49.02,43.56,48.24,46.21,43.58,43.38,44.48,48.25,46.0,47.23,42.23,38.91,36.24,49.6,55.05,59.31,61.93,60.96,59.86,64.16,57.85,55.01,58.49,55.9,45.68,44.93,43.45,39.06,41.84,41.52,41.45,39.7,39.63,39.98,39.57,37.48,40.71,43.84,42.34,48.21,46.65,43.02,40.81,37.33,37.05,31.67,35.75,39.35,39.06,37.74,41.5,41.15,42.03,43.3,59.74,58.53,62.79,62.3,59.78,51.16,48.43,51.6,49.55,67.41,67.92,62.52,62.52,55.1,52.95,49.76,50.97,62.5,55.62,53.54,59.59,55.22,56.92,57.32,48.63,47.01,41.25,47.18,43.78,43.19,40.3,41.28,48.07,51.66,53.32,56.2,64.65,57.24,58.13,64.81,68.17,65.97,65.36,63.54,58.32,56.17,58.06,59.27,59.82,46.64,50.34,54.81,48.9,47.96,46.05,44.01,45.9,32.66,31.82],"macd":[0.0,8.0,-261.1,-34.1,287.6,767.8,1079.4,976.2,764.6,909.1,1490.6,2064.9,2100.4,2112.2,2065.5,2460.1,2565.7,2395.8,2379.0,2594.0,4216.7,5575.6,6401.2,7110.7,7106.9,6520.3,6377.4,7213.8,7356.1,7160.5,6941.5,6515.3,5931.7,5654.2,5244.6,5574.0,5513.2,5753.8,6235.7,6350.7,6224.8,6278.7,5643.0,3892.1,3385.3,3962.8,3724.0,3582.1,3709.4,3758.9,3834.5,3451.3,3119.6,2943.9,2485.5,2082.1,1032.3,405.5,204.9,5.6,-398.0,-1044.7,-1978.2,-2320.0,-2968.3,-3394.5,-3913.1,-4219.0,-4171.2,-4493.1,-4446.8,-4487.5,-4675.6,-4658.1,-4551.3,-4487.6,-4490.3,-4608.7,-4840.5,-4647.8,-4332.1,-3485.1,-2757.8,-1813.5,-1156.7,-740.6,-597.6,-702.2,-816.0,-680.4,-726.0,-586.0,-461.6,-677.9,-1334.3,-1849.3,-1721.2,-1218.3,-411.5,336.9,-77.7,-800.5,-1740.6,-2584.9,-3404.5,-3892.1,-4528.9,-5510.7,-6049.6,-6446.7,-6676.4,-6724.5,-6761.3,-6397.9,-6092.2,-5898.9,-5879.7,-5973.1,-6109.9,-6071.6,-5940.6,-6101.2,-5643.0,-5526.9,-5277.1,-5264.6,-5159.0,-4997.4,-4658.4,-4495.2,-4136.6,-3369.8,-2882.2,-2790.4,-2443.4,-2263.3,-2256.0,-2236.5,-2147.9,-1886.4,-1771.8,-1609.9,-1716.1,-1967.1,-2304.9,-1957.0,-1347.0,-570.5,235.8,820.9,1222.1,1817.7,1984.4,1956.8,2128.3,2118.7,1524.6,994.0,475.1,-227.9,-648.5,-990.6,-1251.3,-1541.1,-1754.5,-1889.7,-1994.1,-2152.8,-2157.0,-2039.9,-1984.8,-1735.5,-1576.2,-1569.1,-1633.4,-1812.7,-1944.5,-2280.9,-2414.7,-2396.4,-2366.6,-2368.2,-2250.7,-2145.0,-2017.8,-1867.2,-1245.3,-775.8,-231.6,185.5,450.3,421.3,310.0,315.0,255.5,971.8,1553.8,1828.6,2023.0,1913.0,1729.2,1449.8,1258.3,1616.4,1623.3,1526.4,1744.2,1719.5,1768.3,1806.3,1456.5,1090.1,495.4,275.2,-80.0,-389.3,-782.7,-1046.2,-973.4,-745.8,-483.1,-136.2,623.7,908.9,1173.8,1810.7,2560.3,3030.6,3340.7,3477.7,3342.0,3109.9,2992.3,2929.9,2875.5,2253.7,1912.3,1850.5,1497.7,1156.4,780.1,372.7,125.0,-916.1,-1793.1],"signal":[0.0,1.6,-50.9,-47.6,19.5,169.1,351.2,476.2,533.9,608.9,785.3,1041.2,1253.0,1424.9,1553.0,1734.4,1900.7,1999.7,2075.6,2179.3,2586.8,3184.5,3827.8,4484.4,5008.9,5311.2,5524.4,5862.3,6161.1,6360.9,6477.1,6484.7,6374.1,6230.1,6033.0,5941.2,5855.6,5835.2,5915.3,6002.4,6046.9,6093.2,6003.2,5581.0,5141.9,4906.0,4669.6,4452.1,4303.6,4194.6,4122.6,3988.3,3814.6,3640.5,3409.5,3144.0,2721.7,2258.4,1847.7,1479.3,1103.8,674.1,143.7,-349.1,-872.9,-1377.2,-1884.4,-2351.3,-2715.3,-3070.9,-3346.1,-3574.3,-3794.6,-3967.3,-4084.1,-4164.8,-4229.9,-4305.7,-4412.6,-4459.7,-4434.2,-4244.3,-3947.0,-3520.3,-3047.6,-2586.2,-2188.5,-1891.2,-1676.2,-1477.0,-1326.8,-1178.7,-1035.2,-963.8,-1037.9,-1200.2,-1304.4,-1287.2,-1112.0,-822.3,-673.3,-698.8,-907.1,-1242.7,-1675.1,-2118.5,-2600.5,-3182.6,-3756.0,-4294.1,-4770.6,-5161.4,-5481.3,-5664.7,-5750.2,-5779.9,-5799.9,-5834.5,-5889.6,-5926.0,-5928.9,-5963.4,-5899.3,-5824.8,-5715.3,-5625.2,-5531.9,-5425.0,-5271.7,-5116.4,-4920.4,-4610.3,-4264.7,-3969.8,-3664.6,-3384.3,-3158.6,-2974.2,-2808.9,-2624.4,-2453.9,-2285.1,-2171.3,-2130.5,-2165.4,-2123.7,-1968.3,-1688.8,-1303.9,-878.9,-458.7,-3.4,394.1,706.7,991.0,1216.5,1278.1,1221.3,1072.1,812.1,520.0,217.8,-76.0,-369.0,-646.1,-894.8,-1114.7,-1322.3,-1489.2,-1599.4,-1676.4,-1688.3,-1665.8,-1646.5,-1643.9,-1677.6,-1731.0,-1841.0,-1955.7,-2043.9,-2108.4,-2160.4,-2178.4,-2171.7,-2141.0,-2086.2,-1918.0,-1689.6,-1398.0,-1081.3,-775.0,-535.7,-366.6,-230.2,-133.1,87.9,381.1,670.6,941.1,1135.5,1254.2,1293.3,1286.3,1352.3,1406.5,1430.5,1493.3,1538.5,1584.5,1628.8,1594.4,1493.5,1293.9,1090.2,856.1,607.0,329.1,54.0,-151.5,-270.3,-312.9,-277.5,-97.3,103.9,317.9,616.5,1005.2,1410.3,1796.4,2132.6,2374.5,2521.6,2615.7,2678.6,2717.9,2625.1,2482.5,2356.1,2184.4,1978.8,1739.1,1465.8,1197.6,774.9,261.3],"hist":[0.0,6.4,-210.1,13.4,268.2,598.7,728.2,500.0,230.7,300.2,705.4,1023.7,847.4,687.4,512.5,725.7,665.0,396.1,303.5,414.8,1629.9,2391.0,2573.3,2626.3,2098.0,1209.2,853.0,1351.5,1195.1,799.5,464.4,30.6,-442.4,-576.0,-788.4,-367.2,-342.4,-81.5,320.3,348.3,178.0,185.4,-360.2,-1688.9,-1756.5,-943.2,-945.7,-870.0,-594.2,-435.8,-288.1,-537.1,-695.0,-696.5,-924.0,-1061.9,-1689.3,-1852.9,-1642.8,-1473.7,-1501.8,-1718.8,-2121.8,-1971.0,-2095.4,-2017.3,-2028.7,-1867.7,-1455.9,-1422.2,-1100.8,-913.1,-881.0,-690.8,-467.2,-322.8,-260.4,-303.1,-427.8,-188.1,102.0,759.3,1189.3,1706.8,1890.9,1845.6,1590.8,1189.0,860.2,796.6,600.8,592.7,573.7,285.8,-296.4,-649.2,-416.8,68.9,700.5,1159.1,595.6,-101.7,-833.5,-1342.2,-1729.4,-1773.6,-1928.3,-2328.1,-2293.6,-2152.6,-1905.8,-1563.1,-1279.9,-733.3,-342.1,-119.0,-79.8,-138.6,-220.3,-145.6,-11.6,-137.8,256.3,298.0,438.1,360.5,372.9,427.6,613.3,621.2,783.8,1240.5,1382.5,1179.4,1221.2,1121.0,902.7,737.7,661.1,738.0,682.1,675.2,455.2,163.4,-139.6,166.7,621.4,1118.2,1539.6,1699.8,1680.8,1821.1,1590.3,1250.1,1137.3,902.1,246.5,-227.3,-596.9,-1040.0,-1168.5,-1208.5,-1175.3,-1172.0,-1108.4,-994.9,-879.4,-830.5,-667.7,-440.5,-308.3,-47.2,89.6,77.4,10.5,-135.1,-213.5,-439.9,-459.0,-352.5,-258.2,-207.8,-72.3,26.8,123.2,219.0,672.7,913.8,1166.4,1266.8,1225.3,957.0,676.6,545.3,388.6,883.9,1172.8,1158.0,1082.0,777.5,475.0,156.5,-28.0,264.1,216.8,95.9,251.0,181.0,183.8,177.5,-137.8,-403.4,-798.5,-815.0,-936.1,-996.3,-1111.8,-1100.2,-821.9,-475.4,-170.2,141.3,721.0,804.9,855.9,1194.2,1555.0,1620.3,1544.3,1345.1,967.5,588.3,376.6,251.3,157.5,-371.4,-570.2,-505.7,-686.7,-822.4,-959.0,-1093.1,-1072.6,-1691.0,-2054.4],"vol20":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2245630.0,1918366.0,1891778.0,1886497.0,1784680.0,1745606.0,1645772.0,1600242.0,1700494.0,1712871.0,1732792.0,1529145.0,1428224.0,1406163.0,1380650.0,1331880.0,1305225.0,1290591.0,1294263.0,1337873.0,1284378.0,1008633.0,935174.0,913181.0,901647.0,869604.0,872817.0,870086.0,773077.0,784590.0,761301.0,747396.0,745236.0,742316.0,742596.0,742855.0,705580.0,698874.0,684741.0,606499.0,600519.0,584650.0,543147.0,536115.0,517181.0,510855.0,475268.0,452351.0,424926.0,386692.0,368356.0,354334.0,337934.0,337531.0,342378.0,370359.0,373978.0,374206.0,374022.0,391672.0,403249.0,422958.0,444430.0,439109.0,438748.0,430763.0,434641.0,439646.0,439055.0,436340.0,444004.0,446508.0,461279.0,455495.0,441265.0,421061.0,426014.0,432241.0,431124.0,432573.0,431196.0,444489.0,437078.0,432764.0,429861.0,427474.0,420476.0,411376.0,422459.0,422450.0,399375.0,392435.0,385826.0,380024.0,374640.0,358403.0,356451.0,362010.0,351909.0,328926.0,307328.0,272324.0,260137.0,251600.0,240613.0,234597.0,231758.0,227518.0,211411.0,213224.0,220235.0,218473.0,216195.0,217836.0,214888.0,213781.0,202834.0,177100.0,172210.0,167627.0,166397.0,162959.0,153730.0,148426.0,151086.0,155251.0,160885.0,169484.0,174175.0,171288.0,171572.0,170346.0,169769.0,168661.0,170553.0,173210.0,172987.0,192432.0,199241.0,202815.0,209253.0,214945.0,219115.0,218837.0,213750.0,207314.0,200055.0,190341.0,185431.0,184972.0,187231.0,191465.0,191662.0,187496.0,190459.0,186542.0,186796.0,169067.0,180518.0,178168.0,181850.0,179003.0,177943.0,178358.0,178802.0,178587.0,178540.0,205103.0,207178.0,211615.0,209812.0,206033.0,200561.0,203124.0,195366.0,200837.0,250389.0,268201.0,258908.0,271698.0,269401.0,269825.0,271738.0,276389.0,308134.0,318744.0,324078.0,308452.0,314416.0,314672.0,344102.0,358122.0,370819.0,410486.0,430365.0,431092.0,410100.0,396790.0,394842.0,395656.0,399202.0,411827.0,422295.0,440521.0,422344.0,422768.0,439599.0,447247.0,449103.0,451504.0,436313.0,443272.0,434989.0,407744.0,396296.0,475467.0,464678.0,463951.0,467305.0,464319.0,460474.0,468946.0,488045.0,471421.0,593950.0,612508.0],"name":"리브스메드","ticker":"491000"};
+  var CFG = {
+    plotlyLocal: '/src/js/plotly-2.35.2-r0.1.min.js',
+    plotlyCdn: 'https://cdn.plot.ly/plotly-2.35.2.min.js',
+    lwcLocal: '/src/js/lightweight-charts-5.3.0.standalone.production.js',
+    lwcCdns: ['https://unpkg.com/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js', 'https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js'],
+    font: '"NanumGothic","Nanum Gothic","Open Sans",sans-serif'
+  };
+  var el = document.getElementById('chart');
+  var fb = document.getElementById('chartFallback');
+  if (!el) { return; }
+
+  var UP = '#C92A2A', DOWN = '#1861A8';
+  var MA1 = '#012970', MA2 = '#4154f1', MA3 = '#20c997';
+  var BB = '#c9d1e0', GRID = '#eef1f5', GRID2 = '#f5f7fb', AXIS = '#e6eaf2';
+  var N = (D.dates || []).length;
+
+  var mode = '';            // '' | 'plotly' | 'lwc'
+  var bootToken = 0;
+  var figLWC = null;
+  var figRO = null;
+  var resizeLWC = null;
+  var plotlyDrawn = false;
+  var retryTimer = null;
+
+  function isMobile(){ return window.matchMedia('(max-width: 767px)').matches; }
+
+  function showFallback(msg){
+    if (fb){ fb.style.display = 'block'; if (msg) { fb.textContent = msg; } }
+    el.style.display = 'none';
+  }
+
+  function reset(){
+    bootToken++;
+    if (figRO){ try { figRO.disconnect(); } catch(e){} }
+    figRO = null;
+    if (figLWC){ try { figLWC.remove(); } catch(e){} }
+    figLWC = null;
+    resizeLWC = null;
+    if (plotlyDrawn && window.Plotly){ try { Plotly.purge(el); } catch(e){} }
+    plotlyDrawn = false;
+    el.innerHTML = '';
+    el.style.display = '';
+    if (fb) { fb.style.display = 'none'; }
+  }
+
+  function loadScript(urls, ok, fail){
+    var i = 0;
+    function next(){
+      if (i >= urls.length){ fail(); return; }
+      var s = document.createElement('script');
+      s.src = urls[i++];
+      s.async = true;
+      s.onload = function(){ ok(); };
+      s.onerror = function(){
+        if (s.parentNode) { s.parentNode.removeChild(s); }
+        next();
+      };
+      document.head.appendChild(s);
+    }
+    next();
+  }
+
+  /* ---------------- 값 포맷 ---------------- */
+  function nf(v, d){
+    if (v === null || v === undefined || !isFinite(v)) { return '–'; }
+    var f = d || 0;
+    return Number(v).toLocaleString('ko-KR', {minimumFractionDigits: f, maximumFractionDigits: f});
+  }
+  function pct(v){
+    if (v === null || v === undefined || !isFinite(v)) { return '–'; }
+    return (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+  }
+  function tone(v){
+    if (v === null || v === undefined || !isFinite(v) || v === 0) { return 'flat'; }
+    return v > 0 ? 'up' : 'down';
+  }
+  function isNum(v){ return v !== null && v !== undefined && isFinite(v); }
+
+  /* ======================================================================
+     데스크톱(>= 768px): Plotly
+     ====================================================================== */
+  function drawPlotly(){
+    if (typeof Plotly === 'undefined') { render('lwc', 1); return; }
+    try {
+      plotlyDrawn = true;
+      var volMan = D.volume.map(function(v){ return v === null ? null : v / 10000; });
+      var volAvgMan = D.vol20.map(function(v){ return v === null ? null : v / 10000; });
+      var barColor = D.close.map(function(c, i){
+        var o = D.open[i];
+        if (c === null || o === null) { return '#c9cedb'; }
+        return c >= o ? UP : DOWN;
+      });
+      var histColor = D.hist.map(function(v){
+        if (v === null) { return '#c9cedb'; }
+        return v >= 0 ? UP : DOWN;
+      });
+
+      var traces = [
+        {type:'candlestick', x:D.dates, open:D.open, high:D.high, low:D.low, close:D.close,
+          name:'주가', xaxis:'x', yaxis:'y',
+          increasing:{line:{color:UP,width:1}, fillcolor:UP},
+          decreasing:{line:{color:DOWN,width:1}, fillcolor:DOWN},
+          hoverlabel:{namelength:0}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.bbu, name:'BB 상단', xaxis:'x', yaxis:'y',
+          line:{color:'#c9d1e0', width:1, dash:'dot'}, hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.bbl, name:'BB 하단', xaxis:'x', yaxis:'y',
+          line:{color:'#c9d1e0', width:1, dash:'dot'}, fill:'tonexty',
+          fillcolor:'rgba(1,41,112,0.05)', hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma20, name:'MA20', xaxis:'x', yaxis:'y',
+          line:{color:MA1, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma60, name:'MA60', xaxis:'x', yaxis:'y',
+          line:{color:MA2, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.ma120, name:'MA120', xaxis:'x', yaxis:'y',
+          line:{color:MA3, width:1.4}},
+        {type:'bar', x:D.dates, y:volMan, name:'거래량', xaxis:'x2', yaxis:'y2',
+          marker:{color:barColor}, hovertemplate:'%{x|%Y-%m-%d}<br>%{y:,.0f}만주<extra></extra>'},
+        {type:'scatter', mode:'lines', x:D.dates, y:volAvgMan, name:'20일 평균', xaxis:'x2', yaxis:'y2',
+          line:{color:'#8a90a6', width:1, dash:'dot'}, hovertemplate:'20일 평균 %{y:,.0f}만주<extra></extra>'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.rsi, name:'RSI(14)', xaxis:'x3', yaxis:'y3',
+          line:{color:'#7c4dff', width:1.4}},
+        {type:'bar', x:D.dates, y:D.hist, name:'MACD Hist', xaxis:'x4', yaxis:'y4',
+          marker:{color:histColor}, opacity:0.55, hoverinfo:'skip'},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.macd, name:'MACD', xaxis:'x4', yaxis:'y4',
+          line:{color:MA1, width:1.4}},
+        {type:'scatter', mode:'lines', x:D.dates, y:D.signal, name:'Signal', xaxis:'x4', yaxis:'y4',
+          line:{color:'#eb6b34', width:1.4}}
+      ];
+
+      var isNarrow = window.innerWidth < 768;
+      var n = D.dates.length;
+      var from = isNarrow ? Math.max(0, n - 90) : Math.max(0, n - 140);
+      var xr = [D.dates[from], D.dates[n - 1]];
+      // #chart 의 CSS 높이(60dvh)를 그대로 쓴다. 높이가 0으로 읽히면 60dvh 로 계산.
+      var chartH = el.clientHeight || Math.round(window.innerHeight * 0.6);
+
+      var baseX = {type:'date', gridcolor:GRID, zeroline:false, showspikes:true,
+                    spikecolor:'#98a3b8', spikethickness:1, spikedash:'dot', spikemode:'across'};
+
+      var layout = {
+        height: chartH,
+        margin: {l: isNarrow ? 58 : 29, r:isNarrow ? 50 : 64, t:44, b:36},
+        paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+        font:{family:CFG.font, size:11, color:'#444444'},
+        showlegend:false,
+        dragmode: isNarrow ? false : 'pan',
+        hovermode:'x',
+        hoverlabel:{bgcolor:'#fff', bordercolor:'#d9dde8', font:{size:11, color:'#222222'}},
+        xaxis: Object.assign({}, baseX, {domain:[0,1], anchor:'y', showticklabels:false,
+          range:xr, rangeslider:{visible:false},
+          rangeselector:{x:0, y:1.06, xanchor:'left', yanchor:'top', font:{size:10},
+            bgcolor:'#f4f6fb', activecolor:'#e3e9f6', bordercolor:'#e2e8f2',
+            buttons:[{count:1,label:'1M',step:'month',stepmode:'backward'},
+                     {count:3,label:'3M',step:'month',stepmode:'backward'},
+                     {count:6,label:'6M',step:'month',stepmode:'backward'},
+                     {count:1,label:'1Y',step:'year',stepmode:'backward'},
+                     {step:'all',label:'전체'}]}}),
+        yaxis: {domain:[0.517,1], anchor:'x',
+          gridcolor:GRID, zeroline:false, tickformat:',.0f', side:'right', tickfont:{size:10}},
+        xaxis2: Object.assign({}, baseX, {domain:[0,1], anchor:'y2', matches:'x', showticklabels:false, range:xr}),
+        yaxis2: {domain:[0.3965,0.477], anchor:'x2',
+          gridcolor:GRID, zeroline:false, tickformat:',.0f', side:'right', tickfont:{size:10}},
+        xaxis3: Object.assign({}, baseX, {domain:[0,1], anchor:'y3', matches:'x', showticklabels:false, range:xr}),
+        yaxis3: {domain:[0.23575,0.3565], anchor:'x3',
+          gridcolor:GRID, zeroline:false, range:[0,100], tickvals:[0,30,50,70,100],
+          side:'right', tickfont:{size:10}},
+        xaxis4: Object.assign({}, baseX, {domain:[0,1], anchor:'y4', matches:'x', range:xr,
+          tickformat:'%y.%m', tickfont:{size:10}}),
+        yaxis4: {domain:[0.075,0.19575], anchor:'x4',
+          gridcolor:GRID, zeroline:false, side:'right', tickfont:{size:10}},
+        annotations: [
+          {xref:'paper', yref:'paper', x:0, y:1.004, xanchor:'left', yanchor:'bottom', text:'주가(원) · 일봉',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.481, xanchor:'left', yanchor:'bottom', text:'거래량(만주)',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.3605, xanchor:'left', yanchor:'bottom', text:'RSI(14)',
+            showarrow:false, font:{size:10.5, color:'#888888'}},
+          {xref:'paper', yref:'paper', x:0, y:0.19975, xanchor:'left', yanchor:'bottom', text:'MACD(12, 26, 9)',
+            showarrow:false, font:{size:10.5, color:'#888888'}}
+        ],
+        shapes: [
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y3', y0:70, y1:70,
+            line:{color:'#f0b8b5', width:1, dash:'dot'}},
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y3', y0:30, y1:30,
+            line:{color:'#b9d0f7', width:1, dash:'dot'}},
+          {type:'line', xref:'paper', x0:0, x1:1, yref:'y4', y0:0, y1:0,
+            line:{color:'#dfe3ec', width:1}}
+        ]
+      };
+
+      Plotly.newPlot(el, traces, layout,
+        {responsive:true, displaylogo:false, scrollZoom: !isNarrow,
+          modeBarButtonsToRemove:['select2d','lasso2d','autoScale2d','toggleSpikelines']});
+    } catch (e) {
+      console.error(e);
+      render('lwc', 1);
+    }
+  }
+
+  /* ======================================================================
+     모바일(< 768px): TradingView Lightweight Charts (Apache-2.0)
+     ====================================================================== */
+  var READOUT_HTML =
+    '<div class="lwc-read">' +
+      '<div class="lwc-read-top"><span class="lwc-date" data-k="date">–</span>' +
+        '<span class="lwc-mark"><b class="lwc-close" data-k="close">–</b>' +
+        '<i class="lwc-pct flat" data-k="pct">–</i></span></div>' +
+      '<div class="lwc-grid">' +
+        '<span><i class="k">시가</i><b class="v" data-k="open">–</b></span>' +
+        '<span><i class="k">고가</i><b class="v" data-k="high">–</b></span>' +
+        '<span><i class="k">저가</i><b class="v" data-k="low">–</b></span>' +
+        '<span><i class="k">거래량</i><b class="v" data-k="volume">–</b></span>' +
+        '<span><i class="k">MA20</i><b class="v" data-k="ma20">–</b></span>' +
+        '<span><i class="k">RSI14</i><b class="v" data-k="rsi">–</b></span>' +
+        '<span><i class="k">MACD</i><b class="v" data-k="macd">–</b></span>' +
+        '<span><i class="k">Signal</i><b class="v" data-k="signal">–</b></span>' +
+      '</div>' +
+    '</div>';
+
+  function drawLWC(){
+    var LWC = window.LightweightCharts;
+    if (!LWC) { render('plotly', 1); return; }
+
+    var root = document.createElement('div');
+    root.className = 'lwc-root';
+    root.innerHTML = READOUT_HTML;
+    var ranges = document.createElement('div');
+    ranges.className = 'lwc-ranges';
+    var host = document.createElement('div');
+    host.className = 'lwc-chart';
+    root.appendChild(ranges);
+    root.appendChild(host);
+    el.appendChild(root);
+
+    var nodes = {};
+    Array.prototype.forEach.call(root.querySelectorAll('[data-k]'), function(n){
+      nodes[n.getAttribute('data-k')] = n;
+    });
+
+    try {
+      figLWC = LWC.createChart(host, {
+        width: 320,
+        height: 400,
+        layout: {
+          background: {type:'solid', color:'#ffffff'},
+          textColor: '#666666',
+          fontSize: 10,
+          fontFamily: CFG.font,
+          attributionLogo: false,
+          panes: {separatorColor:'#e8ecf4', separatorHoverColor:'#cfd8e8', enableResize:false}
+        },
+        grid: {vertLines:{color:GRID2}, horzLines:{color:GRID}},
+        crosshair: {
+          mode: 1,
+          vertLine: {color:'#98a3b8', width:1, style:2, labelBackgroundColor:'#5b6b86'},
+          horzLine: {color:'#98a3b8', width:1, style:2, labelBackgroundColor:'#5b6b86'}
+        },
+        rightPriceScale: {borderColor:AXIS, scaleMargins:{top:0.12, bottom:0.08}, entireTextOnly:true},
+        timeScale: {borderColor:AXIS, rightOffset:2, barSpacing:5, minBarSpacing:0.8,
+                    fixLeftEdge:true, lockVisibleTimeRangeOnResize:true},
+        handleScroll: {mouseWheel:true, pressedMouseMove:true, horzTouchDrag:true, vertTouchDrag:true},
+        handleScale: {axisPressedMouseMove:{time:true, price:false}, mouseWheel:true, pinch:true},
+        kineticScroll: {touch:true, mouse:true},
+        localization: {
+          locale: 'ko-KR',
+          priceFormatter: function(p){
+            return Number(p).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          }
+        }
+      });
+    } catch (e) {
+      console.error(e);
+      render('plotly', 1);
+      return;
+    }
+
+    var chart = figLWC;
+    var total = D.dates.length;
+
+    /* ---- 데이터 준비 ---- */
+    var ohlc = [], volData = [], ma20d = [], ma60d = [], ma120d = [],
+        bbUd = [], bbLd = [], rsiD = [], macdD = [], sigD = [], histD = [];
+    var i;
+    for (i = 0; i < total; i++) {
+      var t = D.dates[i];
+      var o = D.open[i], h = D.high[i], l = D.low[i], c = D.close[i];
+      if (isNum(o) && isNum(h) && isNum(l) && isNum(c)) {
+        ohlc.push({time:t, open:o, high:h, low:l, close:c});
+      }
+      if (isNum(D.volume[i])) {
+        volData.push({time:t, value: D.volume[i] / 10000,
+          color: (isNum(o) && isNum(c) && c < o) ? 'rgba(24,97,168,0.55)' : 'rgba(201,42,42,0.55)'});
+      }
+      if (isNum(D.ma20[i]))  { ma20d.push({time:t, value:D.ma20[i]}); }
+      if (isNum(D.ma60[i]))  { ma60d.push({time:t, value:D.ma60[i]}); }
+      if (isNum(D.ma120[i])) { ma120d.push({time:t, value:D.ma120[i]}); }
+      if (isNum(D.bbu[i]))   { bbUd.push({time:t, value:D.bbu[i]}); }
+      if (isNum(D.bbl[i]))   { bbLd.push({time:t, value:D.bbl[i]}); }
+      if (isNum(D.rsi[i]))   { rsiD.push({time:t, value:D.rsi[i]}); }
+      if (isNum(D.macd[i]))  { macdD.push({time:t, value:D.macd[i]}); }
+      if (isNum(D.signal[i])){ sigD.push({time:t, value:D.signal[i]}); }
+      if (isNum(D.hist[i]))  {
+        histD.push({time:t, value:D.hist[i],
+          color: D.hist[i] >= 0 ? 'rgba(201,42,42,0.45)' : 'rgba(24,97,168,0.45)'});
+      }
+    }
+
+    var IDX = {};
+    for (i = 0; i < total; i++) { IDX[D.dates[i]] = i; }
+
+    /* ---- 0: 캔들 + 이평 + 볼린저 ---- */
+    var sCandle = chart.addSeries(LWC.CandlestickSeries, {
+      upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN,
+      wickUpColor: UP, wickDownColor: DOWN,
+      priceLineVisible: false, lastValueVisible: true
+    }, 0);
+    sCandle.setData(ohlc);
+
+    function line(seriesDef, data, color, width, style, title){
+      var s = chart.addSeries(seriesDef, {
+        color: color, lineWidth: width, lineStyle: style || 0,
+        priceLineVisible: false, lastValueVisible: false,
+        crosshairMarkerVisible: false, title: title || ''
+      }, 0);
+      s.setData(data);
+      return s;
+    }
+    line(LWC.LineSeries, bbUd, BB, 1, 1, '');
+    line(LWC.LineSeries, bbLd, BB, 1, 1, '');
+    line(LWC.LineSeries, ma20d, MA1, 2, 0, '');
+    line(LWC.LineSeries, ma60d, MA2, 2, 0, '');
+    line(LWC.LineSeries, ma120d, MA3, 2, 0, '');
+
+    /* ---- 1: 거래량 ---- */
+    var sVol = chart.addSeries(LWC.HistogramSeries, {
+      priceFormat: {type:'custom', formatter: function(v){ return nf(v, 0); }, minMove: 0.01},
+      priceLineVisible: false, lastValueVisible: false, base: 0
+    }, 1);
+    sVol.setData(volData);
+
+    /* ---- 2: RSI(14) ---- */
+    var sRsi = chart.addSeries(LWC.LineSeries, {
+      color: '#7c4dff', lineWidth: 2,
+      priceFormat: {type:'price', precision:1, minMove:0.1},
+      priceLineVisible: false, lastValueVisible: true,
+      crosshairMarkerRadius: 3,
+      autoscaleInfoProvider: function(){ return {priceRange: {minValue: 0, maxValue: 100}}; }
+    }, 2);
+    sRsi.setData(rsiD);
+    sRsi.createPriceLine({price:70, color:'#f0b8b5', lineWidth:1, lineStyle:1,
+      axisLabelVisible:false, title:''});
+    sRsi.createPriceLine({price:30, color:'#b9d0f7', lineWidth:1, lineStyle:1,
+      axisLabelVisible:false, title:''});
+
+    /* ---- 3: MACD ---- */
+    var macdFmt = {type:'price', precision:0, minMove:1};
+    var sHist = chart.addSeries(LWC.HistogramSeries, {
+      priceFormat: macdFmt, priceLineVisible: false, lastValueVisible: false, base: 0
+    }, 3);
+    sHist.setData(histD);
+    var sMacd = chart.addSeries(LWC.LineSeries, {
+      color: MA1, lineWidth: 2, priceFormat: macdFmt,
+      priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+    }, 3);
+    sMacd.setData(macdD);
+    var sSig = chart.addSeries(LWC.LineSeries, {
+      color: '#eb6b34', lineWidth: 2, priceFormat: macdFmt,
+      priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+    }, 3);
+    sSig.setData(sigD);
+
+    /* ---- 패널 제목 (커서 오버레이) ---- */
+    function tagPane(idx, label){
+      try {
+        var p = chart.panes()[idx];
+        if (!p || !p.getHTMLElement) { return; }
+        var pe = p.getHTMLElement();
+        if (!pe || pe.querySelector('.lwc-tag')) { return; }
+        if (getComputedStyle(pe).position === 'static') { pe.style.position = 'relative'; }
+        var tg = document.createElement('span');
+        tg.className = 'lwc-tag';
+        tg.textContent = label;
+        pe.appendChild(tg);
+      } catch (e) { /* noop */ }
+    }
+    function tagPanes(){
+      tagPane(1, '거래량(만주)');
+      tagPane(2, 'RSI(14)');
+      tagPane(3, 'MACD(12, 26, 9)');
+    }
+    tagPanes();
+
+    /* ---- 패널 비율 ---- */
+    try {
+      var panes = chart.panes();
+      var stretch = [3.05, 0.75, 0.78, 0.95];
+      for (i = 0; i < panes.length && i < stretch.length; i++) {
+        if (panes[i].setStretchFactor) { panes[i].setStretchFactor(stretch[i]); }
+      }
+    } catch (e) { /* 구버전 무시 */ }
+
+    /* ---- 값 표시 바 ---- */
+    function paint(idx){
+      if (!total) { return; }
+      if (idx === null || idx === undefined || idx < 0 || idx >= total) { idx = total - 1; }
+      var c = D.close[idx], o = D.open[idx], h = D.high[idx], l = D.low[idx];
+      var prev = idx > 0 ? D.close[idx - 1] : null;
+      var ch = (isNum(prev) && isNum(c) && prev !== 0) ? (c - prev) / prev * 100 : null;
+      nodes.date.textContent = D.dates[idx].replace(/-/g, '.');
+      nodes.close.textContent = isNum(c) ? nf(c) + '원' : '–';
+      nodes.pct.textContent = pct(ch);
+      nodes.pct.className = 'lwc-pct ' + tone(ch);
+      nodes.open.textContent = nf(o);
+      nodes.high.textContent = nf(h);
+      nodes.low.textContent = nf(l);
+      nodes.volume.textContent = isNum(D.volume[idx]) ? nf(D.volume[idx] / 10000, 0) + '만' : '–';
+      nodes.ma20.textContent = nf(D.ma20[idx]);
+      nodes.rsi.textContent = isNum(D.rsi[idx]) ? nf(D.rsi[idx], 1) : '–';
+      nodes.macd.textContent = nf(D.macd[idx]);
+      nodes.signal.textContent = nf(D.signal[idx]);
+    }
+
+    function timeKey(t){
+      if (t === null || t === undefined) { return null; }
+      if (typeof t === 'string') { return t; }
+      if (typeof t === 'number') { return new Date(t * 1000).toISOString().slice(0, 10); }
+      if (t && t.year) {
+        var mm = t.month < 10 ? '0' + t.month : '' + t.month;
+        var dd = t.day < 10 ? '0' + t.day : '' + t.day;
+        return t.year + '-' + mm + '-' + dd;
+      }
+      return null;
+    }
+
+    chart.subscribeCrosshairMove(function(param){
+      var idx = null;
+      if (param && param.time) {
+        var k = timeKey(param.time);
+        if (k !== null && IDX[k] !== undefined) { idx = IDX[k]; }
+      }
+      paint(idx === null ? total - 1 : idx);
+    });
+
+    /* ---- 기간 버튼 ---- */
+    function cutoff(months){
+      if (!months || !total) { return 0; }
+      var last = D.dates[total - 1].split('-');
+      var d = new Date(+last[0], +last[1] - 1, +last[2]);
+      d.setMonth(d.getMonth() - months);
+      for (var k = 0; k < total; k++) {
+        var p = D.dates[k].split('-');
+        if (new Date(+p[0], +p[1] - 1, +p[2]) >= d) { return k; }
+      }
+      return 0;
+    }
+
+    var RANGES = [['1M', 1, '최근 1개월'], ['3M', 3, '최근 3개월'], ['6M', 6, '최근 6개월'],
+                  ['1Y', 12, '최근 1년'], ['전체', 0, '전체 기간']];
+    function setRange(months, btn){
+      try {
+        if (!months) {
+          chart.timeScale().fitContent();
+        } else {
+          var i0 = cutoff(months);
+          chart.timeScale().setVisibleLogicalRange({from: i0 - 0.5, to: total - 0.5 + 2});
+        }
+      } catch (e) { console.error(e); }
+      Array.prototype.forEach.call(ranges.children, function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      paint(total - 1);
+    }
+
+    RANGES.forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = r[0];
+      b.setAttribute('aria-pressed', 'false');
+      if (r[2]) { b.setAttribute('aria-label', r[2]); }
+      b.addEventListener('click', function(){ setRange(r[1], b); });
+      ranges.appendChild(b);
+    });
+
+    /* 컨테이너 크기 추적: 라이트차트는 패널 구분선 높이까지 더해 배치하므로
+       (패널수-1)px 만큼 여유를 두고 맞춘다. 폰트 로딩·회전에도 시간축이 잘리지 않는다. */
+    var fitRaf = null;
+    function fit(){
+      var w = Math.max(220, host.clientWidth || el.clientWidth || 320);
+      var h = Math.max(220, (host.clientHeight || 480) - 1);
+      try { chart.applyOptions({width: w, height: h}); } catch (e) {}
+    }
+    function scheduleFit(){
+      if (fitRaf) { return; }
+      fitRaf = window.requestAnimationFrame(function(){ fitRaf = null; fit(); tagPanes(); });
+    }
+    resizeLWC = function(){ fit(); tagPanes(); };
+    try {
+      figRO = new ResizeObserver(scheduleFit);
+      figRO.observe(host);
+    } catch (e) {
+      window.addEventListener('resize', scheduleFit);
+    }
+    fit();
+
+    var firstBtn = ranges.children[1] || ranges.children[0];
+    setRange(3, firstBtn);
+
+    /* 크로스헤어 기본 위치: 최근 봉 */
+    setTimeout(function(){
+      try { chart.timeScale().scrollToRealTime(); } catch (e) {}
+    }, 30);
+  }
+
+  /* ======================================================================
+     모드 선택 / 반응형
+     ====================================================================== */
+  function render(kind, depth){
+    depth = depth || 0;
+    if (depth > 1) {
+      showFallback('차트를 표시할 수 없습니다. (차트 라이브러리를 불러오지 못했습니다)');
+      return;
+    }
+    reset();
+    mode = kind;
+    var token = bootToken;
+
+    if (kind === 'plotly') {
+      if (window.Plotly) { drawPlotly(); return; }
+      loadScript([CFG.plotlyLocal, CFG.plotlyCdn], function(){
+        if (token !== bootToken) { return; }
+        if (window.Plotly) { drawPlotly(); } else { render('lwc', depth + 1); }
+      }, function(){
+        if (token === bootToken) { render('lwc', depth + 1); }
+      });
+      return;
+    }
+
+    if (window.LightweightCharts) { drawLWC(); return; }
+    loadScript([CFG.lwcLocal].concat(CFG.lwcCdns), function(){
+      if (token !== bootToken) { return; }
+      if (window.LightweightCharts) { drawLWC(); } else { render('plotly', depth + 1); }
+    }, function(){
+      if (token === bootToken) { render('plotly', depth + 1); }
+    });
+  }
+
+  function currentMode(){ return mode; }
+
+  function onBreakpointChange(){
+    var want = isMobile() ? 'lwc' : 'plotly';
+    if (want !== currentMode()) { render(want); }
+  }
+
+  var mq = window.matchMedia('(max-width: 767px)');
+  if (mq.addEventListener) { mq.addEventListener('change', onBreakpointChange); }
+  else if (mq.addListener) { mq.addListener(onBreakpointChange); }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(function(){
+      if (isMobile() !== (mode === 'lwc')) { onBreakpointChange(); return; }
+      if (mode === 'lwc' && resizeLWC) { resizeLWC(); }
+      else if (mode === 'plotly' && window.Plotly) { try { Plotly.Plots.resize(el); } catch (e) {} }
+    }, 180);
+  });
+
+  render(isMobile() ? 'lwc' : 'plotly');
+})();
+</script>
+
+
+<script>
+(function(){
+  var root = document.querySelector('.r-tech6');
+  var tip = document.getElementById('techTip');
+  if (!root || !tip) return;
+
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.r-tc'));
+  var active = null, pinned = false, pressTimer = 0, swallowClick = false;
+  var M = 8, GAP = 10;  // 화면 가장자리 여백 / 카드와 팝오버 사이 간격
+
+  function place(card){
+    tip.style.left = '0px';
+    tip.style.top = '0px';
+    var r = card.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var cx = r.left + r.width / 2;
+    var left = Math.max(M, Math.min(cx - tw / 2, vw - tw - M));
+    var top = r.bottom + GAP, above = false;
+    if (top + th > vh - M){
+      var up = r.top - GAP - th;
+      if (up >= M){ top = up; above = true; }
+      else { top = Math.max(M, vh - th - M); }
+    }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.setProperty('--ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
+    tip.classList.toggle('above', above);
+  }
+
+  function show(card, pin){
+    var src = card.querySelector('.r-tc-tp');
+    if (!src) return;
+    if (active && active !== card) active.setAttribute('aria-expanded', 'false');
+    tip.innerHTML = src.innerHTML;
+    tip.classList.add('on');
+    tip.setAttribute('aria-hidden', 'false');
+    card.setAttribute('aria-expanded', 'true');
+    active = card;
+    pinned = !!pin;
+    place(card);
+  }
+
+  function hide(){
+    if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    if (!active) return;
+    active.setAttribute('aria-expanded', 'false');
+    active = null;
+    pinned = false;
+    swallowClick = false;
+    tip.classList.remove('on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('pointerenter', function(e){
+      if (e.pointerType === 'mouse') show(card, false);
+    });
+    card.addEventListener('pointerleave', function(e){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+      if (e.pointerType === 'mouse' && !pinned) hide();
+    });
+    card.addEventListener('focus', function(){
+      if (active !== card) show(card, pinned);
+    });
+    card.addEventListener('blur', function(){
+      if (!pinned) hide();
+    });
+    // 모바일: 꾹 누르기(380ms) 만으로도 열린다. 짧은 탭은 아래 click 이 토글한다.
+    card.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse') return;
+      if (pressTimer) clearTimeout(pressTimer);
+      pressTimer = setTimeout(function(){
+        pressTimer = 0;
+        show(card, true);
+        swallowClick = true;  // 꾹 누르기 뒤에 오는 click 이 곧바로 닫지 않게
+        setTimeout(function(){ swallowClick = false; }, 800);
+        if (navigator.vibrate){ try { navigator.vibrate(8); } catch (err) {} }
+      }, 380);
+    });
+    card.addEventListener('pointerup', function(){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    });
+    card.addEventListener('pointercancel', function(){
+      if (pressTimer){ clearTimeout(pressTimer); pressTimer = 0; }
+    });
+    card.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    card.addEventListener('click', function(){
+      if (swallowClick){ swallowClick = false; return; }
+      if (active === card && pinned) hide(); else show(card, true);
+    });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+        e.preventDefault();
+        if (active === card && pinned) hide(); else show(card, true);
+      } else if (e.key === 'Escape'){
+        hide();
+      }
+    });
+  });
+
+  // 바깥을 누르면 닫기 (카드 안 클릭은 카드 핸들러가 처리)
+  document.addEventListener('click', function(e){
+    if (!active) return;
+    var el = e.target;
+    if (el && el.closest && el.closest('.r-tc')) return;
+    if (el === tip) return;
+    hide();
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') hide();
+  });
+
+  function reposition(){ if (active) place(active); }
+  window.addEventListener('scroll', reposition, { passive: true });
+  window.addEventListener('resize', reposition);
+  window.addEventListener('orientationchange', function(){ setTimeout(reposition, 220); });
+})();
+</script>
+
+</html>
